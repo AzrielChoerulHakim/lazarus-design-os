@@ -2,6 +2,9 @@
 
 **The signature of Lazarus is the quality of the thinking, not a signature palette.** A lawyer, ceramicist and machine-learning researcher must not get the same hero and card grid with different typefaces.
 
+## Official visual families and execution authority
+The seven [locked directions](data/visual-directions.json), sourced from Lazarus Dev's current public catalogue, are the approved families for new designs. Choose client-specific form, palette, type and interaction within the selected family; the seven directions are not copies of source assets. Maintain existing identities during scoped tasks unless the owner explicitly approves conversion. The [Execution SOP](docs/EXECUTION_SOP.md) governs all implementation and delivery.
+
 ## 1. Evidence is the design material
 Rank primary sources: verified portfolio work, CV, photography and context; then audience research; then project constraints; finally reference imagery. If a CV has little evidence, choose a focused information architecture instead of manufacturing a portfolio.
 

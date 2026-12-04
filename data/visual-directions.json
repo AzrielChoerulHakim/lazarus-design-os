@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "policy": "locked-seven; only owner-authorized changes may alter membership, names or order",
+  "source": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "commit": "4449c6d469da5045dc083ef798000ec9453e7c85",
+    "landingPath": "index.html",
+    "section": "desain",
+    "site": "https://azrielchoerulhakim.github.io/lazarusdev/"
+  },
+  "directions": [
+    {
+      "id": "foreshore",
+      "name": "Foreshore",
+      "order": 1,
+      "character": "Technical environment / evidence",
+      "mechanism": "Procedural field and meaningful data instruments",
+      "use": "Data, research, analytical portfolios",
+      "fallback": "Semantic data and static field; no fictitious telemetry",
+      "route": "desain/foreshore.html"
+    },
+    {
+      "id": "halfmile",
+      "name": "Halfmile",
+      "order": 2,
+      "character": "Kinetic process storytelling",
+      "mechanism": "Scroll-synchronized route and stages",
+      "use": "Processes, logistics, journeys, services",
+      "fallback": "Linear steps and direct access; no forced scroll",
+      "route": "desain/halfmile.html"
+    },
+    {
+      "id": "ninth-meridian",
+      "name": "Ninth Meridian",
+      "order": 3,
+      "character": "Cinematic photographic narrative",
+      "mechanism": "Frame expansion and aperture/iris reveal",
+      "use": "Photography, architecture, image-led work",
+      "fallback": "Visible images and captions without motion",
+      "route": "desain/ninth-meridian.html"
+    },
+    {
+      "id": "cullet",
+      "name": "Cullet",
+      "order": 4,
+      "character": "Organic material transformation",
+      "mechanism": "Shared progress drives contour, curve and readout",
+      "use": "Craft, process, fabrication, graphic design",
+      "fallback": "Readable stages and manual controls; no invented measurements",
+      "route": "desain/cullet.html"
+    },
+    {
+      "id": "mode",
+      "name": "MØDE",
+      "order": 5,
+      "character": "Editorial / curatorial composition",
+      "mechanism": "Media-led collection and explicit modal state",
+      "use": "Creative collections, products, editorial portfolios",
+      "fallback": "Poster or static gallery, keyboard and focus handling",
+      "route": "desain/mode.html"
+    },
+    {
+      "id": "pencil-sketch",
+      "name": "Pencil Sketch Loader",
+      "order": 6,
+      "character": "Handcrafted geometric reveal",
+      "mechanism": "Draw actual layout geometry; content-first transition",
+      "use": "Architecture, illustration, making",
+      "fallback": "Immediate content; no artificial loading delay",
+      "route": "desain/pencil-sketch.html"
+    },
+    {
+      "id": "orbit-timeline",
+      "name": "Orbit Timeline",
+      "order": 7,
+      "character": "Radial chronology",
+      "mechanism": "Click and scroll share a single chapter state",
+      "use": "Milestones, professional histories, narratives",
+      "fallback": "Linear semantic chronology and direct chapter navigation",
+      "route": "desain/orbit-timeline.html"
+    }
+  ]
+}

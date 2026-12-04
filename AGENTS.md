@@ -1,5 +1,8 @@
 # LAZARUS DESIGN OS — AGENT RULES
 
+## Mandatory execution entrypoint (2026-12-05)
+Read and follow [Official Execution SOP](docs/EXECUTION_SOP.md) for every coding task. The seven [locked visual directions](data/visual-directions.json) are the official catalogue; no new families without owner authorization. New designs compare those families with client-specific structures, not seven invented styles. For existing-site fixes, maintenance and scoped enhancements, preserve the approved direction and use the scoped execution record instead of restarting the full design process. The SOP governs scope, skills, evidence, and delivery; older full-design instructions below apply when a new design or explicitly authorized full redesign is requested. Run `scripts/execution-gate.mjs` before implementation and before claiming release readiness.
+
 ## Purpose
 This repository is a **decision system** for creating client-specific websites, not a house visual template. The intended result must not read as default AI-generated UI. This is not a guarantee: originality is assessed against the actual client brief and rendered result.
 
@@ -31,7 +34,7 @@ Trace dominant decisions to verified fact IDs. Define one client-specific signat
 ## Mandatory design process
 - Identify **verified client truths** (names/dates/projects/claims only when supported by the source).
 - Write a **one-sentence identity thesis** that makes an unusually specific site concept defensible.
-- Develop **seven genuinely different client-specific concept directions** before implementation. Each must have its own information architecture, narrative/composition, type strategy, imagery treatment, interaction model and documented tradeoff. These are seven design proposals, **not seven copied Atlas looks**, not seven colorways, and not seven full coded websites. Select one based on the client's evidence and intended users.
+- Compare **the seven locked visual families as genuinely distinct client-specific concept adaptations** before full new-design implementation. Each must have its own information architecture, narrative/composition, type strategy, imagery treatment, interaction model and documented tradeoff. These are seven design proposals, **not seven copied Atlas looks**, not seven colorways, and not seven full coded websites. Select one based on the client's evidence and intended users.
 - Choose one with evidence. Record the discarded alternatives and why in `DESIGN_DECISIONS.md`.
 - Study 0–2 relevant reference **mechanisms** using `lazarus-reference-atlas` and `data/reference-mechanisms.json`. A simple page may need none. Record evidence, source basis, recognizable signatures to exclude, fallback and mechanism-level QA with `docs/REFERENCE_ENGINEERING.md`. If original code is not available, use technical notes only; don't pretend to have inspected the source.
 - **Scrolling systems gate (if motion or scroll interaction is considered):** use `lazarus-scroll-director` and `data/scroll-systems.json`. Select zero or one dominant plus at most one supporting system, and keep **two high-salience mechanisms maximum project-wide**, including Reference Atlas. Record verified facts, reason for rejection, static/mobile/reduced-motion treatment and `scroll-plan.json`; check with `scripts/scroll-director.mjs`. A scroll effect is not a substitute for content strategy.

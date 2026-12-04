@@ -1,5 +1,7 @@
 # Lazarus Design OS instructions for coding assistants
 
+Start every task with [Official Execution SOP](../docs/EXECUTION_SOP.md) and [locked visual registry](../data/visual-directions.json). Classify scope, pin revisions, select only relevant skills, preserve existing identity, validate the execution record and verify source/QA before claiming release. The full design requirements below apply to new designs and authorized full redesigns; focused fixes use scoped QA.
+
 Before generating frontend components, read [AGENTS.md](../AGENTS.md), [DESIGN.md](../DESIGN.md), [docs/WORKFLOW.md](../docs/WORKFLOW.md), **[docs/TYPOGRAPHY_SYSTEM.md](../docs/TYPOGRAPHY_SYSTEM.md), [docs/TYPOGRAPHY_QA.md](../docs/TYPOGRAPHY_QA.md)**, and [docs/ANTI_GENERIC_AUDIT.md](../docs/ANTI_GENERIC_AUDIT.md).
 
 Typography release gate: each of seven concepts has a distinct reading grammar; selected concept needs three grayscale specimens with identical verified client text and a completed TYPE_SPEC.md before UI code. Check font licensing/fallback, actual text at 320/390/640/768/1024/1440, 200% resize, 320px reflow, text spacing override and contrast. Use `lazarus-type-director` skill.

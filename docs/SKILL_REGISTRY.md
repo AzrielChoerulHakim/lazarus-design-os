@@ -1,5 +1,7 @@
 # GitHub skills · evaluated shortlist
 
+For current installed-plugin routing and conflict resolution, the normative entrypoint is [Execution SOP](EXECUTION_SOP.md). The shortlist below remains optional research; do not run duplicate engineering or builder workflows.
+
 These are **third-party instructions**, not dependencies, not official Apple software, and not copied into this repo. Their license, relevance and future changes need review before vendoring. Read specific sections; do not blindly import all instructions or default CSS tokens.
 
 | Skill | Repository source | Role at Lazarus | Main danger |

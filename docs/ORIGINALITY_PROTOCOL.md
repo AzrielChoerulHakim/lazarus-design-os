@@ -6,7 +6,7 @@ Lazarus's signature is a standard of authorship. It is not a house palette, a se
 
 1. Identify what the visitor needs to **do**, what the client can **prove**, and which material is missing. Keep uncertain facts out of published claims.
 2. Write a thesis that explains why this particular content needs this particular structure. “Premium, modern, elegant” is not a thesis.
-3. Develop seven structural proposals. Compare **content order, reading grammar and interaction**, not seven moodboards. Keep recognizable navigation when it helps the reader; difference is not a reason to make a task harder.
+3. For a new design, develop seven client-specific structural proposals mapped to the seven [official visual families](../data/visual-directions.json). For scoped existing-site work follow the [Execution SOP](EXECUTION_SOP.md) instead of repeating discovery. Compare **content order, reading grammar and interaction**, not seven moodboards. Keep recognizable navigation when it helps the reader; difference is not a reason to make a task harder.
 4. Name one signature decision grounded in a verified fact: a way of comparing work, showing a process, annotating an artifact, or reading a body of knowledge. Describe the reader benefit and the usable fallback. A quiet site can have a strong signature.
 5. Select a direction with its cost. Reject the other six for specific reasons. Use the same genuine words in three typographic specimens before building the chosen direction.
 

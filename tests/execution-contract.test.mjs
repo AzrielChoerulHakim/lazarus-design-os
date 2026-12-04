@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createExecutionPlan, requiredChecks, validateExecution } from '../lib/execution-contract.mjs';
+const catalogue = JSON.parse(fs.readFileSync(new URL('../data/visual-directions.json', import.meta.url), 'utf8'));
+const ids = catalogue.directions.map(d => d.id);
+const validate = (r, extra = {}) => validateExecution(r, { directionIds: ids, ...extra });
+const fixture = () => {
+ const r = createExecutionPlan();
+ r.project = { repository: 'test/client', baseCommit: 'a'.repeat(40), osRevision: 'b'.repeat(40) };
+ r.task = { type: 'bugfix', objective: 'Fix header overflow', surfaces: ['ui'], paths: ['styles.css'], preserve: ['Existing content'], acceptance: ['No overflow'] };
+ r.visual = { ...r.visual, directionId: 'halfmile', priorDirectionId: 'halfmile', rationale: 'Maintain current journey' };
+ r.skills = [{name:'lazarus-execution',role:'orchestration',status:'manual',reason:'Follow SOP'}];
+ r.delivery = {mode:'branch',authorization:''};
+ return r;
+};
+test('catalogue is exactly the seven approved directions, in order', () => {
+ assert.deepEqual(ids, ['foreshore','halfmile','ninth-meridian','cullet','mode','pencil-sketch','orbit-timeline']);
+ assert.equal(catalogue.directions[4].name,'MØDE');
+ assert.ok(catalogue.directions.every((d,i)=>d.order===i+1&&d.route==='desain/'+d.id+'.html'&&d.fallback));
+});
+test('malformed, blank and unauthorized direct-main records fail closed', () => {
+ for(const r of [null,[],{},createExecutionPlan()]) assert.ok(validate(r).length);
+ const r=fixture(); assert.deepEqual(validate(r),[]);
+ r.delivery.mode='direct-main'; assert.ok(validate(r).some(e=>e.code==='authorization'));
+ r.delivery.authorization='Owner requested direct main'; assert.deepEqual(validate(r),[]);
+});
+test('maintenance keeps existing direction unless change is explicitly authorized', () => {
+ const r=fixture(); r.visual.directionId='cullet';
+ assert.ok(validate(r).some(e=>e.code==='direction-change'));
+ r.visual.changeAuthorization='Owner requested Cullet'; assert.deepEqual(validate(r),[]);
+ r.visual.directionId='eighth'; assert.ok(validate(r).some(e=>e.code==='direction'));
+});
+test('new design maps all seven directions to the actual contract selection', () => {
+ const r=fixture(); r.task.type='new-design';r.visual.designContract='design-contract.json';
+ r.visual.conceptMap=ids.map((directionId,i)=>({directionId,conceptId:String(i),reason:'Task-specific comparison'}));
+ const design={concepts:ids.map((_,i)=>({id:String(i)})),selection:{conceptId:'1'}};
+ assert.deepEqual(validate(r,{design}),[]);
+ design.selection.conceptId='2';assert.ok(validate(r,{design}).some(e=>e.code==='concept-selection'));
+ r.visual.conceptMap[0].directionId='halfmile';assert.ok(validate(r,{design}).some(e=>e.code==='concept-map'));
+});
+test('release blocks missing, failed and unsafe evidence; motion checks are additive', () => {
+ const r=fixture();r.task.surfaces.push('motion');
+ assert.ok(requiredChecks(r).includes('motion-fallback'));
+ assert.ok(validate(r,{stage:'release'}).some(e=>e.code==='required-check'));
+ r.qa={commit:'c'.repeat(40),environment:'Fixture',limitations:[],checks:requiredChecks(r).map(id=>({id,status:'pass',notes:'Fixture only',evidence:'qa/test.txt'}))};
+ assert.deepEqual(validate(r,{stage:'release'}),[]);
+ r.qa.checks[0].evidence='qa/../src/a.js';assert.ok(validate(r,{stage:'release'}).some(e=>e.code==='evidence'));
+ r.qa.checks[1].status='fail';assert.ok(validate(r,{stage:'release'}).some(e=>e.code==='failed-check'));
+});
+test('docs-only maintenance does not force a redesign; duplicate active roles fail', () => {
+ const r=fixture();r.task.type='maintenance';r.task.surfaces=['docs'];r.visual=createExecutionPlan().visual;
+ assert.deepEqual(validate(r),[]);assert.deepEqual(requiredChecks(r),['scope-diff','project-checks','acceptance-review']);
+ r.skills.push({name:'other',role:'orchestration',status:'loaded',reason:'Duplicate'});assert.ok(validate(r).some(e=>e.code==='duplicate-role'));
+});

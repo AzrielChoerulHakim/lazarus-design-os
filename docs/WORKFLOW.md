@@ -1,5 +1,7 @@
 # Client website production workflow
 
+This is the full new-design workflow. For visual revisions, features, bugfixes and maintenance, follow the scoped route in [Execution SOP](EXECUTION_SOP.md) instead of repeating full discovery. The [locked seven families](../data/visual-directions.json) govern new design selection.
+
 Use the [originality protocol](ORIGINALITY_PROTOCOL.md) throughout. Record decisions in the executable [design contract](DESIGN_CONTRACT.md); the command-line checks enforce completeness without pretending to judge aesthetic quality.
 
 ## 0 — Intake / evidence
@@ -9,7 +11,7 @@ Read CV, authentic photos, work samples, client's audience, client goals and exi
 Write the identity thesis: `This website takes the form of ____ because the client uniquely ____ and their audience needs ____.` Define the one main job of the homepage, necessary secondary tasks and content density.
 
 ## 2 — Diverge before decorating
-Explore **seven genuinely different concept directions** based on the client's evidence and audience. For each: a distinct information architecture, rough layout, typography strategy, image strategy, main interaction and major tradeoff. These are seven developed concept proposals (text/wireframes), **not seven production implementations** and **not a mandatory 1:1 mapping to the seven Reference Atlas studies**. Avoid superficial color-only variations. Compare all seven, choose one for implementation with reasons, and document why alternatives were rejected.
+Compare **seven genuinely different client-specific adaptations of the seven official visual families** based on the client's evidence and audience. For each: a distinct information architecture, rough layout, typography strategy, image strategy, main interaction and major tradeoff. These are seven developed concept proposals (text/wireframes), **not seven production implementations** and **must map 1:1 to the official family IDs in the execution plan, without copying the Reference Atlas studies**. Avoid superficial color-only variations. Compare all seven, choose one for implementation with reasons, and document why alternatives were rejected.
 
 ## 2.5 — Typography before UI code (mandatory)
 Read [Typography Direction System](TYPOGRAPHY_SYSTEM.md) and use the internal `lazarus-type-director` skill if available. Write a **typographic thesis for every one of the seven directions**: role hierarchy, reading mode, actual-copy arrangement and failure mode. For the selected direction, make **three monochrome typography-only specimens using the same real content**, compare their scan paths, long-name behavior and legibility. Complete [TYPE_SPEC](../templates/TYPE_SPEC.md), including font licenses, optical/number features, language coverage, fallback and responsive behavior. Choose based on audience task — do not start by selecting a font pair, Apple UI kit or display size. **No full UI implementation until this gate is completed.**

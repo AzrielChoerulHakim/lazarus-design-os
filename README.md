@@ -3,6 +3,9 @@
 
 > **Borrow the method. Never the look.** Our goal is not to make every site look like Apple. Our goal is Apple-level *intentionality and craft* applied to a visual identity that belongs to each client.
 
+## Official execution SOP (2026-12-05)
+**Start every coding task with [Execution SOP](docs/EXECUTION_SOP.md)** and the [locked seven visual directions](data/visual-directions.json). The execution gate classifies work, checks scope, prevents unauthorized direction changes, routes skills and requires source-bound QA. Existing design/scroll/reference validators remain in force for relevant tasks; scoped fixes do not restart full design exploration. Use `node scripts/execution-gate.mjs catalog`, `init /client/execution-plan.json` and `check /client/execution-plan.json --stage plan|release`. The concept explorer below is a historical design research instrument, not a second official catalogue.
+
 ## Why it exists
 Most AI-generated websites fail through **structural sameness** as well as visual sameness: identical hero → cards → CTA sequences, default typography, decorative scroll effects, interchangeable copy, and no evidence of the client's identity. Different colors are not different creative directions. This repository turns research, design principles, technique references, and QA into a repeatable workflow.
 

@@ -1,5 +1,7 @@
 # Use the executable design contract
 
+For new designs the [execution gate](EXECUTION_SOP.md) requires a one-to-one mapping between this contract's seven client-specific concept IDs and the seven locked catalogue IDs, and verifies that their selections agree. The v1 schema and historical contracts stay compatible. Scoped edits need the execution record but do not require rebuilding a historical design contract.
+
 The contract connects evidence → seven proposals → selected structure → signature decision → type specimens + client voice + mobile composition → rendered QA. It complements the written rationale; it does not replace actual design work.
 
 ## Start a client project

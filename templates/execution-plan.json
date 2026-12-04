@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "repository": "",
+    "baseCommit": "",
+    "osRevision": ""
+  },
+  "task": {
+    "type": "",
+    "objective": "",
+    "surfaces": [],
+    "paths": [],
+    "preserve": [],
+    "acceptance": []
+  },
+  "visual": {
+    "directionId": "",
+    "existingIdentity": "",
+    "priorDirectionId": "",
+    "rationale": "",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [],
+  "delivery": {
+    "mode": "",
+    "authorization": ""
+  },
+  "qa": {
+    "commit": "",
+    "environment": "",
+    "checks": [],
+    "limitations": []
+  }
+}
