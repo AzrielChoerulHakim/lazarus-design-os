@@ -63,7 +63,7 @@ A CSS/Playwright report can **flag candidates for visual inspection**; it cannot
 
 1. **Hierarchy test:** without photos or colors, can three readers identify the actual topic and next useful action in 5–10 seconds?
 2. **Name swap:** could another client replace the name with no structural change? Where is the original professional evidence?
-3. **Monotony:** are all seven concept specimens the same sans-plus-italic-serif headline dressed differently?
+3. **Monotony:** are the three type specimens the same sans-plus-italic-serif headline dressed differently?
 4. **Body endurance:** can a reader finish several authentic paragraphs without compressed lines, extremely wide measures, pale gray text or awkward reflow?
 5. **Redundancy:** how many small all-caps labels can be deleted without information loss?
 6. **Font failure:** does the site work without webfonts? Did line breaks or controls collapse?

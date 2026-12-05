@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "policy": "Reading grammars, not visual directions, CSS themes or font presets.",
+  "tasks": [
+    "scan",
+    "read",
+    "compare",
+    "navigate",
+    "explore",
+    "follow",
+    "decide",
+    "verify"
+  ],
+  "grammars": [
+    {
+      "id": "editorial-column",
+      "name": "Editorial Column",
+      "tasks": [
+        "read",
+        "verify"
+      ],
+      "lead": "Argument first; headline, deck, sustained reading",
+      "composition": "Single fluid measure; subordinate notes",
+      "roles": "Body, heading, citation",
+      "mobile": "Stack notes after anchors",
+      "avoid": "Giant hero, wide prose, tiny citations"
+    },
+    {
+      "id": "archival-dossier",
+      "name": "Archival Dossier",
+      "tasks": [
+        "verify",
+        "scan",
+        "compare"
+      ],
+      "lead": "Evidence first",
+      "composition": "Indexed records, source and date relationships",
+      "roles": "Record title, metadata, date",
+      "mobile": "Stack labels with values",
+      "avoid": "Decorative stamps and micro-mono"
+    },
+    {
+      "id": "kinetic-sequence",
+      "name": "Kinetic Sequence",
+      "tasks": [
+        "follow",
+        "explore"
+      ],
+      "lead": "Process first",
+      "composition": "Sequential chapters and persistent orientation",
+      "roles": "Chapter, explanation",
+      "mobile": "Linear sequence without motion",
+      "avoid": "Text hidden by animation"
+    },
+    {
+      "id": "specimen-gallery",
+      "name": "Specimen Gallery",
+      "tasks": [
+        "explore",
+        "compare"
+      ],
+      "lead": "Artifact first",
+      "composition": "Caption-led gallery with varying emphasis",
+      "roles": "Work title, medium, detail",
+      "mobile": "Keep caption adjacent to artifact",
+      "avoid": "Identical cards and overlay titles"
+    },
+    {
+      "id": "technical-instrument",
+      "name": "Technical Instrument",
+      "tasks": [
+        "compare",
+        "verify",
+        "scan"
+      ],
+      "lead": "Data first",
+      "composition": "Aligned units and meaningful density",
+      "roles": "Values, units, annotations",
+      "mobile": "Linear accessible data alternative",
+      "avoid": "Fake telemetry and tiny terminal text"
+    },
+    {
+      "id": "wayfinding-index",
+      "name": "Wayfinding Index",
+      "tasks": [
+        "navigate",
+        "scan"
+      ],
+      "lead": "Destination first",
+      "composition": "Indexed hierarchy and succinct controls",
+      "roles": "Navigation, section, action",
+      "mobile": "Wrap labels; expose usable index",
+      "avoid": "Decorative navigation"
+    },
+    {
+      "id": "manifesto-poster",
+      "name": "Manifesto Poster",
+      "tasks": [
+        "read",
+        "decide"
+      ],
+      "lead": "Grounded claim first",
+      "composition": "Asymmetric scale-led line rhythm",
+      "roles": "Display, argument, action",
+      "mobile": "Recompose lines without cropping",
+      "avoid": "Interchangeable slogans"
+    },
+    {
+      "id": "dialogue-annotation",
+      "name": "Dialogue & Annotation",
+      "tasks": [
+        "read",
+        "verify",
+        "explore"
+      ],
+      "lead": "Source and interpretation",
+      "composition": "Main text with anchored commentary",
+      "roles": "Quote, body, annotation",
+      "mobile": "Interleave notes after passages",
+      "avoid": "Invented quotes and unanchored notes"
+    },
+    {
+      "id": "chronological-ledger",
+      "name": "Chronological Ledger",
+      "tasks": [
+        "follow",
+        "scan",
+        "verify"
+      ],
+      "lead": "Time first",
+      "composition": "Aligned dates and milestone descriptions",
+      "roles": "Date, event, context",
+      "mobile": "Keep dates attached to events",
+      "avoid": "Invented milestones"
+    },
+    {
+      "id": "utility-task",
+      "name": "Utility Task",
+      "tasks": [
+        "decide",
+        "navigate",
+        "scan"
+      ],
+      "lead": "Next useful action first",
+      "composition": "Task-first groups and control hierarchy",
+      "roles": "Label, action, status",
+      "mobile": "Preserve labels and touch actions",
+      "avoid": "Generic dashboard and empty display"
+    },
+    {
+      "id": "comparative-spread",
+      "name": "Comparative Spread",
+      "tasks": [
+        "compare",
+        "decide",
+        "verify"
+      ],
+      "lead": "Differences first",
+      "composition": "Aligned attributes and paired reading paths",
+      "roles": "Comparable headings, labels, values",
+      "mobile": "Repeat context in stacked comparisons",
+      "avoid": "False symmetry and missing labels"
+    },
+    {
+      "id": "lyrical-narrative",
+      "name": "Lyrical Narrative",
+      "tasks": [
+        "read",
+        "explore",
+        "follow"
+      ],
+      "lead": "Authentic narrative first",
+      "composition": "Breathing spaces and intentional pacing",
+      "roles": "Expressive title, calm body",
+      "mobile": "Maintain sequence without forced breaks",
+      "avoid": "Random italics and filler poetry"
+    },
+    {
+      "id": "modular-publication",
+      "name": "Modular Publication",
+      "tasks": [
+        "scan",
+        "navigate",
+        "explore"
+      ],
+      "lead": "Real stories first",
+      "composition": "Variable modules by importance and taxonomy",
+      "roles": "Headline, summary, source",
+      "mobile": "Preserve priority and reading order",
+      "avoid": "Repeated card grid and badges"
+    },
+    {
+      "id": "annotated-diagram",
+      "name": "Annotated Diagram",
+      "tasks": [
+        "explore",
+        "verify",
+        "compare"
+      ],
+      "lead": "Relationships first",
+      "composition": "Text anchored to real spatial objects",
+      "roles": "Legend, caption, labels",
+      "mobile": "Linear transcript or list",
+      "avoid": "Floating meaningless labels"
+    }
+  ]
+}

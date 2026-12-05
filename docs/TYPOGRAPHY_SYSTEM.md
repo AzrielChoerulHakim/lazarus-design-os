@@ -26,6 +26,8 @@ Before choosing a typeface, record:
 
 ## 3. Explore typography within the selected direction
 
+The [Typography Engine](TYPOGRAPHY_ENGINE.md) adds fourteen independently combinable reading grammars. The official execution plan/release gates require `typography.grammarPlan` for full new designs. This is a decision record linked to the existing three same-copy specimens, not three new websites or a second set of font proofs. Scoped revisions preserve approved type unless a type change is authorized.
+
 For the selected design direction, specify a typographic **grammar**, not merely a font name:
 1. What content leads: name, proof, task, time, publication, artifact, or question?
 2. How does text occupy space: annotated dossier, inline index, long reading column, diagram labels, split narrative, or captioned images?

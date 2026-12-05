@@ -8,6 +8,7 @@ import { createExecutionPlan,requiredChecks } from '../lib/execution-contract.mj
 import { createAntiGenericReport,ANTI_GENERIC_PATH } from '../lib/anti-generic-contract.mjs';
 import { CHECKS,REVIEWS,VIEWPORTS,MOBILE_REVIEW_WIDTHS } from '../lib/design-contract.mjs';
 import { exampleContract } from '../direction-room/example.mjs';
+import { typographyFixture } from './fixtures/typography.mjs';
 
 const cli=path.resolve(import.meta.dirname,'../scripts/execution-gate.mjs');
 function fixture(t,full=false){
@@ -23,6 +24,7 @@ function fixture(t,full=false){
  if(full){
   design=exampleContract();design.concepts=design.concepts.filter(c=>c.id===design.selection.conceptId);
   design.typography={spec:'proof/type.md',contentSource:'Synthetic fixture copy',specimens:['A','B','C'].map(id=>({id,path:'proof/'+id+'.html',content:'Same verified copy.'})),chosenId:'C',reason:'Fixture',fontRights:'System font fixture',fallback:'sans-serif'};
+  design.typography.grammarPlan=typographyFixture(design.typography);
   design.voice.spec='proof/voice.md';design.mobile.spec='proof/mobile.md';
   for(const p of [design.typography.spec,...design.typography.specimens.map(s=>s.path),design.voice.spec,design.mobile.spec])write(p);
  }
@@ -65,6 +67,9 @@ test('scoped release requires a valid structured report and safe existing screen
 });
 test('full design release accepts legitimate post-review audit metadata without exempting runtime changes',t=>{
  const f=fixture(t,true);f.pass();
+ const design=JSON.parse(fs.readFileSync(path.join(f.root,'design-contract.json'),'utf8'));
+ const original=design.typography.grammarPlan;delete design.typography.grammarPlan;f.write('design-contract.json',design);f.fail(/type-plan/);
+ design.typography.grammarPlan=original;f.write('design-contract.json',design);f.pass();
  f.report.commit='d'.repeat(40);f.save();f.fail(/audit-commit/);
  f.report.commit=f.record.qa.commit;f.save();
  f.write('index.html','<h1>Unreviewed change</h1>');f.fail(/Changes since reviewed commit/);

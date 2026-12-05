@@ -13,13 +13,15 @@ Risk / what this typography could make harder: ______.
 
 ## B. Three monochrome specimens, same genuine words
 
+For full design, link each specimen ID to a distinct reading grammar from `data/typography-grammars.json` in `design-contract.json` → `typography.grammarPlan`. Record the actual composition, reading order, hierarchy, rationale and risk. The existing three specimens are reused; no extra prototypes.
+
 Use the **same authentic** headline, role, full paragraph, numeric data, long labels and CTA in all three; no imagery or color to disguise differences. Link screenshots / prototypes. Three alternatives may use one family if the grammar is meaningfully different.
 
 | Specimen | Reading flow, layout and hierarchy | Faces / weights / line behavior | Client reason | Risk | Screenshot |
 |---|---|---|---|---|---|
-| A — restrained | | | | | |
-| B — voice-led | | | | | |
-| C — density-led | | | | | |
+| A — chosen grammar ID | | | | | |
+| B — chosen grammar ID | | | | | |
+| C — chosen grammar ID | | | | | |
 
 **Chosen specimen:**  
 **What was rejected, and why:**  

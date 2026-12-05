@@ -12,6 +12,8 @@ Design OS is a skill integration for coding agents, not a website product. Begin
 
 **Mandatory visual release gate:** for UI/motion tasks, use [the structured anti-generic audit](docs/ANTI_GENERIC_AUDIT.md), [template](templates/anti-generic.json), and official execution release gate. All twelve dimensions must pass with actual screenshot evidence; no numeric aesthetic score or fabricated review.
 
+**Typography Engine:** fourteen context-driven [reading grammars](docs/TYPOGRAPHY_ENGINE.md), task-tag shortlisting and a validated `typography.grammarPlan` for full new designs. No fixed font pairs, no extra website concepts.
+
 ## Why it exists
 Most AI-generated websites fail through **structural sameness** as well as visual sameness: identical hero → cards → CTA sequences, default typography, decorative scroll effects, interchangeable copy, and no evidence of the client's identity. Different colors are not different creative directions. This repository turns research, design principles, technique references, and QA into a repeatable workflow.
 

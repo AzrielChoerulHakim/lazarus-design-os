@@ -49,7 +49,21 @@
     "chosenId": "",
     "reason": "",
     "fontRights": "",
-    "fallback": ""
+    "fallback": "",
+    "grammarPlan": {
+      "schemaVersion": 1,
+      "readerTask": "",
+      "taskTags": [],
+      "thesis": "",
+      "contentSource": "",
+      "language": "",
+      "specimens": [],
+      "roles": [],
+      "comparison": {
+        "status": "unavailable",
+        "notes": ""
+      }
+    }
   },
   "voice": {
     "spec": "",

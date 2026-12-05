@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createTypographyPlan,validateTypographyCatalogue,suggestGrammars,validateTypographyPlan } from '../lib/typography-engine.mjs';
+import { typographyFixture } from './fixtures/typography.mjs';
+const catalogue=JSON.parse(fs.readFileSync(new URL('../data/typography-grammars.json',import.meta.url),'utf8'));
+const typography={contentSource:'Client fixture',chosenId:'A',specimens:['A','B','C'].map(id=>({id,content:'Same words',path:id+'.html'}))};
+const check=p=>validateTypographyPlan(p,{catalogue,typography});
+test('catalogue has fourteen independent grammars and rejects invalid entries',()=>{assert.equal(catalogue.grammars.length,14);assert.deepEqual(validateTypographyCatalogue(catalogue),[]);const c=JSON.parse(JSON.stringify(catalogue));c.grammars[1].id=c.grammars[0].id;assert.ok(validateTypographyCatalogue(c).length);});
+test('reader task suggestions are deterministic and context-dependent',()=>{const a=suggestGrammars(catalogue,['read']),b=suggestGrammars(catalogue,['compare']);assert.notEqual(a[0].id,b[0].id);assert.deepEqual(a,suggestGrammars(catalogue,['read']));assert.throws(()=>suggestGrammars(catalogue,['unknown']));assert.throws(()=>suggestGrammars(catalogue,[]));});
+test('valid plan passes, blank and malformed plans fail closed',()=>{assert.deepEqual(check(typographyFixture(typography)),[]);for(const p of [null,[],{},createTypographyPlan(),{...typographyFixture(typography),roles:[null]}])assert.ok(check(p).length);});
+test('duplicate grammar and cosmetic font swaps fail',()=>{const p=typographyFixture(typography);p.specimens[1].grammarId=p.specimens[0].grammarId;assert.ok(check(p).some(e=>e.code==='type-grammar'));p.specimens[1].grammarId='archival-dossier';for(const k of ['readingOrder','composition','hierarchy'])p.specimens[1][k]=p.specimens[0][k].toUpperCase()+'!';assert.ok(check(p).some(e=>e.code==='type-duplicate'));});
+test('wrong mapping, source, missing role and license block',()=>{const p=typographyFixture(typography);p.specimens[0].specimenId='Z';p.specimens[1].grammarId='unknown';p.contentSource='Other';p.roles[0].license='';p.roles=p.roles.filter(r=>r.id!=='body');const codes=check(p).map(e=>e.code);for(const c of ['type-specimen','type-grammar','type-source','type-role','type-role-field'])assert.ok(codes.includes(c));});
+test('one font family can serve three grammars',()=>{const p=typographyFixture(typography);assert.equal(new Set(p.roles.map(r=>r.family)).size,1);assert.deepEqual(check(p),[]);});
