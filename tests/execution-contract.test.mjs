@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { DIRECTION_IDS, validateDirectionCatalogue } from '../lib/visual-direction-lock.mjs';
 import { createExecutionPlan, requiredChecks, validateExecution } from '../lib/execution-contract.mjs';
 const catalogue = JSON.parse(fs.readFileSync(new URL('../data/visual-directions.json', import.meta.url), 'utf8'));
 const ids = catalogue.directions.map(d => d.id);
-const validate = (r, extra = {}) => validateExecution(r, { directionIds: ids, ...extra });
+const validate = (r, extra = {}) => validateExecution(r, extra);
 const fixture = () => {
  const r = createExecutionPlan();
  r.project = { repository: 'test/client', baseCommit: 'a'.repeat(40), osRevision: 'b'.repeat(40) };
@@ -65,4 +66,31 @@ test('direct selection requires one mapped concept, not seven; wrong or unapprov
  assert.ok(validate(r,{design}).some(e=>e.code==='concept-map'));
  r.visual.conceptMap=[];
  assert.ok(validate(r,{design}).some(e=>e.code==='concept-map'));
+});
+
+test('locked catalogue rejects additions, reordering, renamed identities, altered routes and missing provenance', () => {
+ assert.deepEqual(validateDirectionCatalogue(catalogue),[]);
+ assert.deepEqual(DIRECTION_IDS,ids);
+ for(const mutate of [
+  c=>c.directions.push({...c.directions[0],id:'eighth'}),
+  c=>c.directions.reverse(),
+  c=>c.directions[0].name='Renamed',
+  c=>c.directions[0].route='desain/other.html',
+  c=>c.directions[0].fallback='',
+  c=>c.source.repository='other/repo',
+  c=>c.source.commit='main'
+ ]){const c=structuredClone(catalogue);mutate(c);assert.ok(validateDirectionCatalogue(c).length);}
+});
+test('direct validator cannot accept an injected eighth family or bypass a known lock with existing', () => {
+ const r=fixture();r.visual.directionId='eighth';r.visual.changeAuthorization='Owner request';
+ assert.ok(validateExecution(r,{directionIds:['eighth','halfmile']}).some(e=>e.code==='direction'));
+ r.visual.directionId='existing';r.visual.existingIdentity='Unspecified legacy site';
+ assert.ok(validate(r).some(e=>e.code==='direction'));
+});
+test('full redesign of an existing identity still requires explicit direction change authorization', () => {
+ const r=fixture();r.task.type='new-design';r.visual.designContract='design-contract.json';
+ r.visual.directionId='cullet';r.visual.conceptMap=[{directionId:'cullet',conceptId:'A',reason:'Material-led work'}];
+ const design={concepts:[{id:'A'}],selection:{conceptId:'A'}};
+ assert.ok(validate(r,{design}).some(e=>e.code==='direction-change'));
+ r.visual.changeAuthorization='User requested Cullet';assert.deepEqual(validate(r,{design}),[]);
 });

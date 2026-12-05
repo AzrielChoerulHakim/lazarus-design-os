@@ -199,7 +199,7 @@ $('#import-file').addEventListener('change', async event => {
     if (file.size > 1024 * 1024) throw new Error('Ukuran maksimum JSON adalah 1 MiB.');
     const imported = JSON.parse(await file.text()); const errors = shapeErrors(imported);
     if (errors.length) throw new Error(errors.slice(0, 3).join(' · '));
-    if (!imported.concepts.length || new Set(imported.concepts.map(c => c.id)).size !== 7 || imported.concepts.some(c => !c.id.trim())) throw new Error('Editor membutuhkan minimal satu konsep dengan ID unik.');
+    if (!imported.concepts.length || new Set(imported.concepts.map(c => c.id.normalize('NFKC').toLocaleLowerCase('en').replace(/[^\p{L}\p{N}]+/gu, ' ').trim())).size !== imported.concepts.length || imported.concepts.some(c => !c.id.trim())) throw new Error('Editor membutuhkan minimal satu konsep dengan ID unik.');
     if (canReplace()) replace(imported, `Dibuka: ${file.name}. Bagian typography dan qa tetap dipertahankan saat diekspor.`);
   } catch (error) { announce(`File tidak dibuka: ${error.message}`, true); }
 });

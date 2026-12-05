@@ -1,0 +1,25 @@
+---
+name: lazarus-design-os
+description: Agent-first creative engineering operating system for implementing, revising, debugging and shipping Lazarus Dev client websites. Use when a task invokes Lazarus Dev or Lazarus Design OS.
+---
+# Lazarus Design OS
+This is an agent skill entrypoint, not a website theme. Read this file and [AGENTS.md](AGENTS.md), then [the execution SOP](docs/EXECUTION_SOP.md). Pin the repository revision; do not treat a GitHub URL as an installed skill. If access fails, disclose it and do not claim compliance.
+
+## 1. Classify the task
+Read the actual target repository and user scope. For a new design or authorized full redesign, choose one of the [seven locked families](data/visual-directions.json). Respect an explicit choice; otherwise select on the basis of verified client facts and audience tasks. Record one real client concept and its mapping. No mandatory alternatives. For revisions and fixes, preserve the existing direction unless the user authorizes conversion.
+
+## 2. Load only relevant specialists
+| Trigger | Read |
+| --- | --- |
+| New or changed UI, typography, illustration | [Anti-generic](.github/skills/lazarus-anti-generic/SKILL.md), [Type director](.github/skills/lazarus-type-director/SKILL.md), [Mobile integrity](.github/skills/lazarus-mobile-integrity/SKILL.md) |
+| New or changed public copy | [Voice director](.github/skills/lazarus-voice-director/SKILL.md) |
+| Meaningful interaction and motion | [Apple craft](.github/skills/lazarus-apple-craft/SKILL.md); [Reference Atlas](.github/skills/lazarus-reference-atlas/SKILL.md) if selecting mechanisms; [Scroll Director](.github/skills/lazarus-scroll-director/SKILL.md) if scroll-linked |
+| Backend, tooling, bugfix or maintenance without UI changes | Execution SOP and relevant repository tests; do not load full design discovery |
+| Delivery | Execution gate and all applicable evidence gates |
+
+Follow the specialists' linked documentation, not third-party visual defaults. External plugins are optional capabilities, not automatically installed or a prerequisite. Use one primary workflow per responsibility. No external client-data transfer without authorization.
+
+## 3. Execute
+Create the scope record and apply the applicable validators; implement in the actual target, run relevant tests and inspect affected UI. Preserve safety, facts, accessibility and existing behavior. Review diffs, respect explicit commit/deploy authorization, and report the exact SHA, evidence, failed/unavailable checks and remaining limitations. Never claim a release is ready merely because a validator accepted a record.
+
+The labs in this repository are optional research tools. Do not redesign them as a substitute for a client task.

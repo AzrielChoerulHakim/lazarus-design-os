@@ -5,7 +5,7 @@
 
 ## Agent-first operating system (2026-12-05)
 
-Design OS is a skill integration for coding agents, not a website product. Begin with `AGENTS.md` and `.github/skills/lazarus-execution/SKILL.md`, pin the revision, load relevant specialists only, and apply the executable contracts to the target repository. HTML labs are optional teaching instruments; their appearance is not the product objective. Select one of seven locked families; no mandatory seven-concept exercise.
+Design OS is a skill integration for coding agents, not a website product. Begin with the portable [master skill](SKILL.md) and `AGENTS.md`, pin the revision, load relevant specialists only, and apply the executable contracts to the target repository. HTML labs are optional teaching instruments; their appearance is not the product objective. Select one of seven locked families; no mandatory seven-concept exercise.
 
 ## Official execution SOP (2026-12-05)
 **Start every coding task with [Execution SOP](docs/EXECUTION_SOP.md)** and the [locked seven visual directions](data/visual-directions.json). The execution gate classifies work, checks scope, prevents unauthorized direction changes, routes skills and requires source-bound QA. Existing design/scroll/reference validators remain in force for relevant tasks; scoped fixes do not restart full design exploration. Use `node scripts/execution-gate.mjs catalog`, `init /client/execution-plan.json` and `check /client/execution-plan.json --stage plan|release`. The concept explorer below is a historical design research instrument, not a second official catalogue.

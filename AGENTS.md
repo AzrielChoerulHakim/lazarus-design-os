@@ -6,7 +6,8 @@ Read and follow [Official Execution SOP](docs/EXECUTION_SOP.md) for every coding
 ## Purpose
 This repository is an **agent-first skill integration and executable decision system** for producing client websites. The demonstration website is a secondary research lab, not the product or a client template. The intended result must not read as default AI-generated UI. This is not a guarantee: originality is assessed against the actual client brief and rendered result.
 
-## Required reading, in order
+## Required reading, by scope
+Use [the portable master skill](SKILL.md) for contextual loading. Items 1–3 establish scope and facts; items 4–7 apply to affected visual surfaces, and reference/scroll reading is conditional. Pure backend, tooling and maintenance tasks do not repeat visual discovery.
 1. The client's actual CV, imagery, real work, audience, and the existing project code.
 2. [DESIGN.md](DESIGN.md) and [docs/WORKFLOW.md](docs/WORKFLOW.md).
 3. [docs/RESEARCH_EVIDENCE.md](docs/RESEARCH_EVIDENCE.md) to understand what is evidence versus our hypothesis.

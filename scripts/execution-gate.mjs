@@ -4,7 +4,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createExecutionPlan, validateExecution } from '../lib/execution-contract.mjs';
-const catalogue = JSON.parse(fs.readFileSync(new URL('../data/visual-directions.json', import.meta.url),'utf8'));
+import { validateDirectionCatalogue } from '../lib/visual-direction-lock.mjs';
 const [command,file,...args]=process.argv.slice(2);
 const help='Usage: execution-gate.mjs catalog | init FILE | check FILE [--stage plan|release]';
 const git=(root,...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
@@ -14,6 +14,9 @@ function inside(root,relative){
  return p;
 }
 try{
+ const catalogue=JSON.parse(fs.readFileSync(new URL('../data/visual-directions.json',import.meta.url),'utf8'));
+ const catalogueErrors=validateDirectionCatalogue(catalogue);
+ if(catalogueErrors.length)throw new Error('Invalid locked catalogue: '+catalogueErrors.join('; '));
  if(!command||command==='--help'){console.log(help);}
  else if(command==='catalog'&&!file){console.log(JSON.stringify(catalogue,null,2));}
  else if(command==='init'&&file&&!args.length){fs.writeFileSync(file,JSON.stringify(createExecutionPlan(),null,2)+'\n',{flag:'wx'});console.log('Created '+file);}
@@ -27,7 +30,7 @@ try{
      designPath=inside(root,data.visual.designContract);
      design=JSON.parse(fs.readFileSync(designPath,'utf8'));
    }
-   const issues=validateExecution(data,{stage,directionIds:catalogue.directions.map(d=>d.id),design});
+   const issues=validateExecution(data,{stage,design});
    if(issues.length){console.error(JSON.stringify({stage,status:'incomplete',issues},null,2));process.exitCode=1;}
    else{
      if(stage==='release'){
