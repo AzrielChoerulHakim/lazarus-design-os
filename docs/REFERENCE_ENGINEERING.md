@@ -1,4 +1,4 @@
-# Lazarus Reference Engineering · V1
+# Lazarus Reference Engineering · V2
 
 **From reference study to independent engineering decision.** This is a companion to the existing [Reference Atlas](REFERENCE_ATLAS.md), [Originality Protocol](ORIGINALITY_PROTOCOL.md) and executable `design-contract.json`. It introduces mechanism selection, a traceable decision artifact, original technical utilities and a dedicated test gate. It is **not** another visual direction library.
 
@@ -42,8 +42,16 @@
 - No copied source code, footage, fonts, imagery, color tokens, component skins or branded layouts from the seven studies.
 - No required cinematic hero or pinned scroll. The simple document is the baseline.
 - No fabricated screenshots, performance metrics, verified data or claims of originality percentages.
-- No automatic integration with the pre-existing design-contract schema or release gate: use the **companion validator**. This avoids breaking the repository's V4 contract until integration has its own migration and regression review.
+- No replacement of the existing design-contract schema. The companion plan is now automatically checked by the official execution gate; the historical standalone CLI remains usable.
 - No claim of physical-device, cross-browser, accessibility or copyright certification. Those require further verification per client.
+
+## Integrated agent execution (phase 05)
+
+For full new designs and tasks changing motion, write the canonical root `reference-engineering-plan.json` before running the execution plan gate. Zero mechanisms is valid: record a reason and a rejected alternative. For scoped UI work, create the plan when introducing or changing a reference mechanism; an existing canonical plan is automatically checked. Nonvisual tasks skip reference discovery and review. Do not repeat research for an unchanged mechanism; reuse its recorded decision and capture current release evidence.
+
+The execution release gate requires the reference QA SHA to equal the execution QA SHA and all checks to pass, including extra recorded checks. Store shared, nonempty evidence under `qa/` with safe relative paths; no aliases to runtime files. The plan and linked QA artifacts can be recorded after the reviewed source commit; never use them as runtime inputs. Existing standalone records can be migrated without redoing the design, but stale or missing QA cannot authorize a new release.
+
+If `scroll-plan.json` exists, the execution gate automatically invokes its existing decision validator with the reference plan, including the two-mechanism combined budget. Count any effect once and do not reimplement the same behavior through two systems. Scroll-specific release validation remains separately required under Scroll Director until its dedicated phase. No new visual family, source archive or reference mechanism has been added. All twelve mechanism IDs and universal checks are preserved.
 
 ## Reference engineering anti-patterns
 

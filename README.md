@@ -14,6 +14,8 @@ Design OS is a skill integration for coding agents, not a website product. Begin
 
 **Typography Engine:** fourteen context-driven [reading grammars](docs/TYPOGRAPHY_ENGINE.md), task-tag shortlisting and a validated `typography.grammarPlan` for full new designs. No fixed font pairs, no extra website concepts.
 
+**Reference Engineering:** the twelve existing mechanisms remain intact. The execution gate checks the canonical reference plan, exact source-bound QA and combined two-mechanism budget with Scroll Director. See [Reference Engineering](docs/REFERENCE_ENGINEERING.md).
+
 ## Why it exists
 Most AI-generated websites fail through **structural sameness** as well as visual sameness: identical hero → cards → CTA sequences, default typography, decorative scroll effects, interchangeable copy, and no evidence of the client's identity. Different colors are not different creative directions. This repository turns research, design principles, technique references, and QA into a repeatable workflow.
 

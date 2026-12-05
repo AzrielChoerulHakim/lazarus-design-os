@@ -9,6 +9,7 @@ import { ANTI_GENERIC_PATH } from '../lib/anti-generic-contract.mjs';
 import { verifyAuditArtifacts } from '../lib/anti-generic-evidence.mjs';
 import { artifactPaths, safeRelativePath } from '../lib/design-contract.mjs';
 import { validateTypographyPlan } from '../lib/typography-engine.mjs';
+import { inspectReferenceExecution } from '../lib/reference-execution.mjs';
 const [command,file,...args]=process.argv.slice(2);
 const help='Usage: execution-gate.mjs catalog | init FILE | check FILE [--stage plan|release]';
 const git=(root,...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
@@ -45,6 +46,8 @@ try{
      const typeCatalogue=JSON.parse(fs.readFileSync(new URL('../data/typography-grammars.json',import.meta.url),'utf8'));
      issues.push(...validateTypographyPlan(design?.typography?.grammarPlan,{catalogue:typeCatalogue,typography:design?.typography}));
    }
+   const referenceReview=inspectReferenceExecution(root,data,{stage});
+   issues.push(...referenceReview.issues);
    if(issues.length){console.error(JSON.stringify({stage,status:'incomplete',issues},null,2));process.exitCode=1;}
    else{
      if(stage==='release'){
@@ -52,7 +55,7 @@ try{
        const reviewed=data.qa.commit,base=data.project.baseCommit;
        if(git(root,'rev-parse',reviewed+'^{commit}')!==reviewed||git(root,'rev-parse',base+'^{commit}')!==base)throw new Error('Pinned commits unavailable');
        git(root,'merge-base','--is-ancestor',base,reviewed);
-       const evidence=new Set(data.qa.checks.filter(c=>c.status==='pass').map(c=>c.evidence));
+       const evidence=new Set([...data.qa.checks.filter(c=>c.status==='pass').map(c=>c.evidence),...referenceReview.artifacts]);
        if(antiGeneric){verifyAuditArtifacts(root,antiGeneric);for(const s of antiGeneric.screenshots)evidence.add(s.path);}
        // Full-design QA can reuse existing declared screenshots/reports; do not exempt type specs or runtime source.
        if(designPath){

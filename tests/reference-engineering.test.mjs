@@ -165,3 +165,20 @@ test('two teaching demos retain semantic text without JavaScript',()=>{
     assert.doesNotMatch(js,/XMLHttpRequest|fetch\(|localStorage|sessionStorage/);
   }
 });
+
+test('all twelve IDs, universal checks and safe registry shapes are preserved',()=>{
+ const broken=structuredClone(reg);broken.mechanisms.pop();assert.ok(validateRegistry(broken).length);
+ broken.mechanisms[0]=null;assert.ok(validateRegistry(broken).length);
+ const copy=structuredClone(reg);copy.universalReleaseChecks.pop();assert.ok(validateRegistry(copy).length);
+});
+test('unmatched task, duplicate signature and malformed selections fail',()=>{
+ const a=validFixture();a.project.readerJobs=['read-profile'];assert.equal(validatePlan(a,reg).complete,false);
+ const b=validFixture();b.selections[0].nonTransferable=['Blue!','blue'];assert.equal(validatePlan(b,reg).complete,false);
+ const c=validFixture();c.selections=null;c.noMechanismReason='This is a long reason for using no effects';assert.equal(validatePlan(c,reg).complete,false);
+});
+test('exact commit and additional unresolved QA block release',t=>{
+ const {root,plan}=evidenceDir(t);
+ assert.equal(validatePlan(plan,reg,{stage:'release',root,expectedCommit:'b'.repeat(40)}).complete,false);
+ plan.qa.checks.push({id:'additional',status:'fail'});assert.equal(validatePlan(plan,reg,{stage:'release',root}).complete,false);
+ assert.equal(safeEvidenceFile(root,'proof/../proof/keyboard.txt'),false);
+});

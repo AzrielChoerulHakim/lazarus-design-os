@@ -10,6 +10,7 @@ import { createAntiGenericReport,ANTI_GENERIC_PATH } from '../lib/anti-generic-c
 import { CHECKS,REVIEWS,VIEWPORTS,MOBILE_REVIEW_WIDTHS } from '../lib/design-contract.mjs';
 import { exampleContract } from '../direction-room/example.mjs';
 import { typographyFixture } from './fixtures/typography.mjs';
+import { createPlan, RELEASE_CHECKS } from '../lib/reference-engineering.mjs';
 
 const cli=path.resolve(import.meta.dirname,'../scripts/execution-gate.mjs');
 function fixture(t,full=false){
@@ -52,12 +53,18 @@ function fixture(t,full=false){
  }
  attachMobileFixture(report,design);
  for(const shot of report.screenshots)write(shot.path);
+ const reference=createPlan();
+ reference.project={name:'Fixture',audience:'Fixture readers',goal:'Read the profile',readerJobs:['read-profile'],constraints:'Semantic document'};
+ reference.noMechanismReason='The profile needs no special mechanism.';
+ reference.rejectedAlternatives=[{mechanismId:'progressive-chapter',reason:'No pinned traversal needed.'}];
+ reference.qa={reviewedCommit:commit,environment:'Fixture browser',checks:RELEASE_CHECKS.map(id=>({id,status:'pass',notes:'Synthetic observation for test only',evidencePath:'qa/check.txt'}))};
+ if(full)write('reference-engineering-plan.json',reference);
  const save=()=>{write('execution-plan.json',record);write(ANTI_GENERIC_PATH,report);};
  save();
  const run=()=>spawnSync(process.execPath,[cli,'check',path.join(root,'execution-plan.json'),'--stage','release'],{encoding:'utf8'});
  const pass=()=>{const r=run();assert.equal(r.status,0,r.stdout+'\n'+r.stderr);};
  const fail=(re)=>{const r=run();assert.notEqual(r.status,0);assert.match(r.stdout+'\n'+r.stderr,re);};
- return {root,write,record,report,save,pass,fail};
+ return {root,write,record,report,reference,save,pass,fail};
 }
 test('scoped release requires a valid structured report and safe existing screenshot artifacts',t=>{
  const f=fixture(t);f.pass();
@@ -78,4 +85,13 @@ test('full design release accepts legitimate post-review audit metadata without 
  f.report.commit='d'.repeat(40);f.save();f.fail(/audit-commit/);
  f.report.commit=f.record.qa.commit;f.save();
  f.write('index.html','<h1>Unreviewed change</h1>');f.fail(/Changes since reviewed commit/);
+});
+
+test('reference release is automatic for full designs, permits zero selection and rejects stale proof',t=>{
+ const f=fixture(t,true);f.pass();
+ fs.unlinkSync(path.join(f.root,'reference-engineering-plan.json'));f.fail(/reference-plan/);
+ f.write('reference-engineering-plan.json',f.reference);f.pass();
+ f.reference.qa.reviewedCommit='d'.repeat(40);f.write('reference-engineering-plan.json',f.reference);f.fail(/Reference QA reviewed commit/);
+ f.reference.qa.reviewedCommit=f.record.qa.commit;
+ f.reference.qa.checks[0].evidencePath='index.html';f.write('reference-engineering-plan.json',f.reference);f.fail(/reference-evidence/);
 });

@@ -1,10 +1,10 @@
 # Client adoption guide
 
-This is an **additive, nonbreaking** overlay for Lazarus Design OS v4. It replaces the existing `.github/skills/lazarus-reference-atlas/SKILL.md` **in place** and introduces new files. No core Design OS schema is changed. The mechanism skill remains discoverable via the existing reference skill name.
+The current agent-first integration preserves the existing reference plan schema and skill name. The official execution gate automatically discovers `reference-engineering-plan.json` in the client repository root. Full designs and motion changes require a decision (zero selections allowed); scoped UI tasks with existing plans validate them, and new reference mechanisms require a plan.
 
-## Copy to Lazarus Design OS repo root
+## Source policy
 
-The ZIP contains repository-root-relative paths; extract at the root, inspect the differences and commit yourself. It contains **no** original reference-prototype source or media. Source file hashes are documentation, not license grants. Keep original author rights and permissions separate.
+The repository contains **no** original reference-prototype source or media. Source file hashes are documentation, not license grants. Keep original author rights and permissions separate.
 
 ## Quick start
 
@@ -78,7 +78,7 @@ For release, `qa.reviewedCommit` must be a 40-character source SHA; `qa.environm
 
 Supply `--root` explicitly for `release`. Every declared evidence file must exist, be nonempty and stay within the client root. An existence check does not prove the observation was performed. Replace all illustrative copy before asserting a real `pass`.
 
-## CI integration (optional after review)
+## CI integration (automatic in official execution gate)
 
 Add to the client repository's existing quality workflow **after** the standard `design-gate.mjs` checks and site build:
 
@@ -87,7 +87,7 @@ node /path/to/lazarus-design-os/scripts/reference-engineering.mjs check \
   ./reference-engineering-plan.json --stage release --root .
 ```
 
-A `decision` stage is useful before implementation. The main OS `brief`, `design`, `release`, typography, mobile and originality reviews remain mandatory. No automatic merging with `design-contract.json` has been attempted; such a change needs a tested schema migration.
+A `decision` stage is useful before implementation. The main OS `brief`, `design`, `release`, typography, mobile and originality reviews remain mandatory. No merge into `design-contract.json` is necessary. Run `node scripts/execution-gate.mjs check /client/execution-plan.json --stage plan` and `--stage release`. The latter requires exact matching QA SHA and non-aliased evidence under `qa/`, and checks the combined reference/scroll budget when both records exist. Standalone reference CLI remains useful for focused validation.
 
 ## Portable interfaces
 
@@ -95,4 +95,4 @@ Use `lib/scroll-progress.mjs` only when scroll-driven reading is genuinely helpf
 
 ## Deliberate zero-mechanism outcome
 
-If a client's best solution is a straightforward semantic profile, you may record `selections: []` and a specific `noMechanismReason` of at least 20 characters. Provide the actual reader job, verified evidence and at least one rejected alternative. The optional companion `release` check still requires universal truth, rights, mobile and accessibility evidence. Do not force an animation just to make use of the catalog.
+If a client's best solution is a straightforward semantic profile, you may record `selections: []` and a specific `noMechanismReason` of at least 20 characters. Provide the actual reader job, verified evidence and at least one rejected alternative. The integrated `release` check still requires universal truth, rights, mobile and accessibility evidence. Do not force an animation just to make use of the catalog.

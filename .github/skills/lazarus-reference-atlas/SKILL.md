@@ -27,13 +27,15 @@ description: Evidence-led reference engineering. Use when choosing, implementing
 - `node scripts/reference-engineering.mjs init /path/to/client/reference-engineering-plan.json`
 - Fill verified evidence IDs and tags, project reader jobs, selected mechanism(s), rationale, audience benefit, implementation, fallback, excluded source signatures and at least one rejected alternative.
 - `node scripts/reference-engineering.mjs check /path/to/client/reference-engineering-plan.json --stage decision`
-- Keep this companion record alongside `design-contract.json`. It does not replace the `brief`, `design` or `release` gates in `scripts/design-gate.mjs`.
+- Keep this companion record alongside `design-contract.json`. It does not replace the design gate. Full new designs and motion changes require the canonical root plan even for zero mechanisms; scoped UI work records new or changed mechanisms and reuses existing decisions. The official execution gate automatically checks the plan and the combined budget with `scroll-plan.json` when present.
 
 ## 5. Test instead of asserting
 - Follow universal and mechanism-specific checks in `docs/reference-engineering/QA_MATRIX.md`; review actual 320/390 mobile sections and desktop render in the OS's existing typography/mobile QA.
-- Record observed result, evidence path and reviewed source SHA, then run `node scripts/reference-engineering.mjs check /path/to/client/reference-engineering-plan.json --stage release --root /path/to/client`.
+- Record observed result, non-aliased evidence under `qa/` (reuse existing evidence), and the exact execution QA source SHA, then run `node scripts/reference-engineering.mjs check /path/to/client/reference-engineering-plan.json --stage release --root /path/to/client`.
 - Stop on misleading data, unlicensed source carryovers, unusable no-JS content, keyboard failure, absent reduced-motion fallback, content clipped on mobile or unsynchronized state. Report NOT TESTED when something was not tested; it cannot count as a passing release.
 - **Passing validation is evidence-record completeness, not originality, rights verification, WCAG certification or production readiness.** Independent aesthetic judgment remains mandatory.
+
+For delivery run the official execution release gate; a separate reference CLI pass alone does not authorize release.
 
 ## Output contract
 Deliver the chosen mechanism rationale, original source-independent code, explicit fallback, `reference-engineering-plan.json`, tested viewport and interaction evidence, and unresolved limitations. Never publish the seven original historical sources/media from the private archives as part of this skill.

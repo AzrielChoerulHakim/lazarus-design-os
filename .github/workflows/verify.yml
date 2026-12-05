@@ -17,6 +17,7 @@ jobs:
       - run: node --test tests/anti-generic-contract.test.mjs tests/anti-generic-release.test.mjs
       - run: node --test tests/typography-engine.test.mjs
       - run: node --test tests/mobile-integrity-contract.test.mjs
+      - run: node --test tests/reference-engineering.test.mjs tests/scroll-director.test.mjs tests/reference-execution.test.mjs
       - run: node scripts/typography-engine.mjs suggest read,verify
       - run: node --check scripts/execution-gate.mjs
       - run: node --check scripts/mobile-visual-audit.mjs
