@@ -11,6 +11,7 @@ import { CHECKS,REVIEWS,VIEWPORTS,MOBILE_REVIEW_WIDTHS } from '../lib/design-con
 import { exampleContract } from '../direction-room/example.mjs';
 import { typographyFixture } from './fixtures/typography.mjs';
 import { attachRoutingFixture } from './fixtures/orchestration.mjs';
+import { createEngineeringRecord } from '../lib/engineering-contract.mjs';
 import { createPlan, RELEASE_CHECKS } from '../lib/reference-engineering.mjs';
 import { createScrollPlan, COMMON_CHECKS } from '../lib/scroll-director.mjs';
 
@@ -21,7 +22,7 @@ function fixture(t,full=false){
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a8n8AAAAASUVORK5CYII=','base64');
  const write=(p,content)=>{const target=path.join(root,p);fs.mkdirSync(path.dirname(target),{recursive:true});if(content===undefined)content=p.endsWith('.png')?png:'Synthetic test artifact, not real QA';fs.writeFileSync(target,Buffer.isBuffer(content)||typeof content==='string'?content:JSON.stringify(content));};
  const git=(...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
- git('init');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+ git('init');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');git('remote','add','origin','https://github.com/test/client.git');
  write('index.html','<h1>Base</h1>');git('add','.');git('commit','-m','Baseline');const baseCommit=git('rev-parse','HEAD');
  write('index.html','<h1>Changed fixture</h1>');
  let design=null;
@@ -34,13 +35,14 @@ function fixture(t,full=false){
  }
  git('add','.');git('commit','-m','Reviewed source');const commit=git('rev-parse','HEAD');
  const record=createExecutionPlan();
- record.project={repository:'test/client',baseCommit,osRevision:'b'.repeat(40)};
+ record.project={repository:'test/client',baseCommit,osRevision:execFileSync('git',['-C',path.resolve(import.meta.dirname,'..'),'rev-parse','HEAD'],{encoding:'utf8'}).trim()};
  record.task={type:full?'new-design':'bugfix',objective:'Fixture visual change',surfaces:['ui'],paths:['index.html',...(full?['proof/']:[])],preserve:['Fixture content'],acceptance:['Fixture outcome']};
  record.visual={...record.visual,directionId:'halfmile',priorDirectionId:full?'':'halfmile',rationale:'Fixture direction'};
  if(full){record.visual.designContract='design-contract.json';record.visual.conceptMap=[{conceptId:design.selection.conceptId,directionId:'halfmile',reason:'Fixture mapping'}];}
  record.delivery={mode:'branch',authorization:''};
  attachRoutingFixture(record);
  record.qa={commit,environment:'Fixture',limitations:[],checks:requiredChecks(record).map(id=>({id,status:'pass',notes:'Fixture only',evidence:id==='anti-generic'?ANTI_GENERIC_PATH:'qa/check.txt'}))};
+ record.engineering={...createEngineeringRecord(),risks:[{risk:'Synthetic fixture risk',mitigation:'Synthetic mitigation'}],rollback:{sourceCommit:baseCommit,procedure:'Fixture revert',trigger:'Fixture regression',dataRecovery:'No data mutation'},regression:{mode:'existing-regression',reason:'Synthetic fixture regression',evidence:'qa/check.txt'},commands:[{command:'node --test fixture',environment:'Synthetic Node',commit,outcome:'pass',exitCode:0,evidence:'qa/check.txt'}],security:{notes:'Synthetic fixture security review',evidence:'qa/check.txt'}};
  const report=createAntiGenericReport();
  Object.assign(report,{project:record.project.repository,commit,scope:'Fixture',reviewer:'Fixture',environment:'Fixture',comparison:{status:'unavailable',notes:'Fixture has no previous work'}});
  report.screenshots=(full?VIEWPORTS:[320,390,1440]).map(width=>({width,height:900,surface:'/',path:'qa/shot-'+width+'.png'}));
@@ -64,8 +66,8 @@ function fixture(t,full=false){
  if(full){write('reference-engineering-plan.json',reference);write('scroll-plan.json',scroll);}
  const save=()=>{write('execution-plan.json',record);write(ANTI_GENERIC_PATH,report);};
  save();
- const run=()=>spawnSync(process.execPath,[cli,'check',path.join(root,'execution-plan.json'),'--stage','release'],{encoding:'utf8'});
- const pass=()=>{const r=run();assert.equal(r.status,0,r.stdout+'\n'+r.stderr);};
+ const run=(stage='release')=>spawnSync(process.execPath,[cli,'check',path.join(root,'execution-plan.json'),'--stage',stage],{encoding:'utf8'});
+ const pass=(stage='release')=>{const r=run(stage);assert.equal(r.status,0,r.stdout+'\n'+r.stderr);};
  const fail=(re)=>{const r=run();assert.notEqual(r.status,0);assert.match(r.stdout+'\n'+r.stderr,re);};
  return {root,write,record,report,reference,scroll,save,pass,fail};
 }
@@ -102,3 +104,7 @@ test('reference release is automatic for full designs, permits zero selection an
 test('scroll release requires current SHA and actual observed evidence, including deliberate zero effects',t=>{const f=fixture(t,true);f.pass();fs.unlinkSync(path.join(f.root,'scroll-plan.json'));f.fail(/scroll-plan/);f.write('scroll-plan.json',f.scroll);f.pass();f.scroll.qa.reviewedCommit='d'.repeat(40);f.write('scroll-plan.json',f.scroll);f.fail(/Scroll QA reviewed commit/);f.scroll.qa.reviewedCommit=f.record.qa.commit;f.scroll.qa.checks[0].notes='';f.write('scroll-plan.json',f.scroll);f.fail(/observed notes/);f.scroll.qa.checks[0].notes='Synthetic observed test fixture';f.scroll.qa.checks[0].evidencePath='index.html';f.write('scroll-plan.json',f.scroll);f.fail(/scroll-evidence/);});
 
 test('official release requires valid plugin routing and prevents duplicate builders or unapproved external actions',t=>{const f=fixture(t);f.pass();delete f.record.orchestrationVersion;f.save();f.fail(/routing-version/);f.record.orchestrationVersion=1;f.save();f.pass();f.record.skills.push({name:'engineering-suite-build',role:'engineering',status:'loaded',basis:'Synthetic fixture',reason:'Synthetic fixture',actions:[{kind:'read',target:f.record.project.repository}]});f.save();f.fail(/duplicate-role|routing-duplicate/);f.record.skills.pop();f.record.skills.push({name:'figma',role:'design-workspace',status:'loaded',basis:'Synthetic fixture',reason:'Synthetic fixture',actions:[{kind:'external-transfer',target:'Synthetic fixture workspace'}]});f.save();f.fail(/routing-authorization/);f.record.skills.pop();f.save();f.pass();});
+
+test('official gate requires the actual OS revision and engineering evidence',t=>{const f=fixture(t);f.pass();const original=f.record.project.osRevision;f.record.project.osRevision='b'.repeat(40);f.save();f.fail(/OS revision/);f.record.project.osRevision=original;f.record.engineering.commands[0].exitCode=1;f.save();f.fail(/engineering-command/);f.record.engineering.commands[0].exitCode=0;f.save();f.pass();});
+
+test('predeploy validates source without claiming production smoke; final release requires receipt',t=>{const f=fixture(t,true);f.record.task.surfaces.push('deployment');attachRoutingFixture(f.record);f.record.skills.find(r=>r.role==='deployment').actions.push({kind:'deploy',target:'fixture-project',authorization:'Synthetic approval'});f.record.engineering.deployment={target:'fixture-project',authorization:'Synthetic approval',rollbackTarget:'fixture-prior',smokePlan:'Inspect live fixture route'};f.save();f.pass('predeploy');f.fail(/deployment-smoke|engineering-deployment/);f.record.engineering.deployment={...f.record.engineering.deployment,sourceCommit:f.record.qa.commit,status:'verified',deploymentId:'fixture-deployment',observation:'Synthetic smoke observation',evidence:'qa/check.txt'};f.record.qa.checks.push({id:'deployment-smoke',status:'pass',notes:'Synthetic fixture',evidence:'qa/check.txt'});f.save();f.pass();});

@@ -3,11 +3,15 @@ on:
   push:
     branches: [main, 'codex/**']
   pull_request:
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -17,7 +21,7 @@ jobs:
       - run: node --test tests/anti-generic-contract.test.mjs tests/anti-generic-release.test.mjs
       - run: node --test tests/typography-engine.test.mjs
       - run: node --test tests/mobile-integrity-contract.test.mjs
-      - run: node --test tests/plugin-orchestration.test.mjs
+      - run: node --test tests/plugin-orchestration.test.mjs tests/release-source.test.mjs
       - run: node scripts/plugin-orchestration.mjs suggest templates/execution-plan.json
       - run: node --test tests/reference-engineering.test.mjs tests/scroll-director.test.mjs tests/reference-execution.test.mjs tests/scroll-choreography.test.mjs
       - run: node scripts/typography-engine.mjs suggest read,verify

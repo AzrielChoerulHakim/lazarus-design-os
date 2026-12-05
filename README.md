@@ -18,6 +18,8 @@ Design OS is a skill integration for coding agents, not a website product. Begin
 
 **Plugin Orchestration:** [contextual routing](docs/PLUGIN_ORCHESTRATION.md) assigns one owner per responsibility, records actual capability discovery and scoped actions in the existing execution plan, and validates it at plan/release. No automatic installation or external handoff.
 
+**Engineering & Release Protocol:** [source-bound engineering](docs/ENGINEERING_RELEASE_PROTOCOL.md) validates actual OS checkout, client repository/commit history, scope, staged and unstaged deltas, safe evidence, regression records, observed commands and rollback readiness. A source commit is not a deployment.
+
 ## Why it exists
 Most AI-generated websites fail through **structural sameness** as well as visual sameness: identical hero → cards → CTA sequences, default typography, decorative scroll effects, interchangeable copy, and no evidence of the client's identity. Different colors are not different creative directions. This repository turns research, design principles, technique references, and QA into a repeatable workflow.
 

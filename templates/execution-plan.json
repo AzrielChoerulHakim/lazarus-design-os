@@ -33,5 +33,26 @@
     "environment": "",
     "checks": [],
     "limitations": []
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [],
+    "rollback": {
+      "sourceCommit": "",
+      "procedure": "",
+      "trigger": "",
+      "dataRecovery": ""
+    },
+    "regression": {
+      "mode": "",
+      "reason": "",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "",
+      "evidence": ""
+    },
+    "deployment": null
   }
 }
