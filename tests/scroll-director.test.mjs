@@ -133,12 +133,12 @@ const valid = (p, options = {}) => validateScrollPlan(p, registry, options);
  test('release gate requires all common and specific checks with real proof',()=>{
   const t=fs.mkdtempSync(path.join(os.tmpdir(),'scroll-director-release-'));
   try {
-    const p=plan();p.qa.reviewedCommit='abcdef1234567';p.qa.environment='Chromium desktop and emulated narrow viewports';
+    const p=plan();p.qa.reviewedCommit='a'.repeat(40);p.qa.environment='Chromium desktop and emulated narrow viewports';
     const item=registry.systems.find(x=>x.id==='sticky-evidence-exchange');
     const checks=new Set([...COMMON_CHECKS,...item.qa]);
     fs.mkdirSync(path.join(t,'qa'));
     fs.writeFileSync(path.join(t,'qa','observation.log'),'Observed verified manual/browser QA evidence');
-    p.qa.checks=[...checks].map(id=>({id,status:'pass',evidencePath:'qa/observation.log'}));
+    p.qa.checks=[...checks].map(id=>({id,status:'pass',evidencePath:'qa/observation.log',notes:'Synthetic observed fixture for regression testing'}));
     assert.equal(valid(p,{stage:'release',root:t}).complete,true);
     p.qa.checks[0].evidencePath='../README.md';
     assert.equal(valid(p,{stage:'release',root:t}).complete,false);
@@ -169,3 +169,5 @@ const valid = (p, options = {}) => validateScrollPlan(p, registry, options);
     assert.match(out,/COMPLETE/);
   } finally {fs.rmSync(tmp,{recursive:true,force:true})}
  });
+
+test('malformed selection array, deleted system and invalid registry fail closed',()=>{const p=plan();p.selections=null;p.noScrollReason='No scrolling effects needed for this fixture';assert.equal(valid(p).complete,false);const r=structuredClone(registry);r.systems[0]=null;assert.ok(validateScrollRegistry(r).length);assert.equal(validateScrollPlan(plan(),r).complete,false);});

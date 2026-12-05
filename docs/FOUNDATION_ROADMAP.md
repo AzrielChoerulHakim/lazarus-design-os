@@ -22,3 +22,5 @@ Phase 02 at `8512f85b6c7c927ba25d37270e98401dc5639086`: [Verify Design OS succee
 Phase 03 at `c649a57f3a352bda813517ecaca536af8a5651e2`: [Verify Design OS succeeded](https://github.com/AzrielChoerulHakim/lazarus-design-os/actions/runs/47546649385). Phase 04 adds bounded browser geometry diagnostics and a structured mobile state/section evidence gate. Verify its exact CI run before phase 05.
 
 Phase 04 at `f8e3a4faa53dfb25fa21552195a5e180ff5b818c`: [Verify Design OS succeeded](https://github.com/AzrielChoerulHakim/lazarus-design-os/actions/runs/47552118300). Phase 05 integrates the existing twelve reference mechanisms with execution decision/release gates and the existing scroll budget; check its exact CI run before phase 06.
+
+Phase 05 at `193795ae4b7a427b2774860eadf4dfb287418491`: [Verify Design OS succeeded](https://github.com/AzrielChoerulHakim/lazarus-design-os/actions/runs/47553725361). Phase 06 preserves the fifteen systems, adds six optional choreography recipes and tested original primitives, and integrates scroll release with exact QA provenance. Check its exact CI run before phase 07.

@@ -52,7 +52,7 @@ The second form enforces a **combined count <=2**. If one plan conceptually dupl
 
 ## Phase C — release
 
-Fill `qa.reviewedCommit` with actual seven-to-forty-character commit SHA; `qa.environment` with tested browsers/device context; and every `qa.checks` item as `{ "id": "mobile-320", "status": "pass", "evidencePath": "qa/mobile/section01-320.png" }`. Each passed check needs a real nonempty file *inside the client root*, never a URL, bare assertion or symlink outside it. Required IDs are the universal `COMMON_CHECKS` plus each selected pattern's registry `qa` array.
+Fill `qa.reviewedCommit` with actual full 40-character commit SHA; `qa.environment` with tested browsers/device context; and every `qa.checks` item as `{ "id": "mobile-320", "status": "pass", "evidencePath": "qa/mobile/section01-320.png", "notes": "Observed actual section and interaction; record specific result." }`. Each passed check needs a real nonempty file *inside the client root*, never a URL, bare assertion or symlink outside it. Required IDs are the universal `COMMON_CHECKS` plus each selected pattern's registry `qa` array.
 
 ```sh
 node scripts/scroll-director.mjs check /client/scroll-plan.json \
@@ -60,4 +60,4 @@ node scripts/scroll-director.mjs check /client/scroll-plan.json \
   --reference-plan /client/reference-engineering-plan.json
 ```
 
-Do not mark tests as passing when not run. A syntactically valid plan is not itself verified browser QA. The scroll plan is a companion record to `design-contract.json`, not a replacement for its existing brief/design/release gates.
+Do not mark tests as passing when not run. A syntactically valid plan is not itself verified browser QA. The scroll plan is a companion record, automatically checked by the official execution gate at plan and release. Full designs and motion changes require the root plan, even if zero effects are selected. Release requires exact matching execution SHA and non-aliased `qa/` evidence. Existing shortened SHAs and missing notes must be updated from actual observations, not fabricated. For choreography see [CHOREOGRAPHY.md](CHOREOGRAPHY.md).

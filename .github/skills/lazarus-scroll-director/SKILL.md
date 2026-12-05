@@ -27,6 +27,9 @@ Read, in order:
 5. Reject at least one superficially plausible alternative, naming the *specific* UX/data reason. Provide a nonanimated composition with equal content value before committing to animation.
 6. Record the client plan via `node scripts/scroll-director.mjs init /path/to/client/scroll-plan.json`, fill verified source IDs, intended state, platform, anti-imitation exclusions and each fallback; run `check --stage decision` before the effects are coded. Where an Atlas plan exists, pass `--reference-plan /path/to/reference-engineering-plan.json` to check the combined mechanism budget.
 
+## Choreography enrichment
+For narrative, characters or complex scene continuity, read `docs/scroll-systems/CHOREOGRAPHY.md`. Choose an optional recipe within the selected system; write real beat IDs, reader questions, entry/hold/exit, fixed versus changing elements, static/mobile alternatives and recovery behavior. Use the original `lib/scroll-choreography.mjs` primitives if justified. A persistent actor may cross sections, but preserve stable geometry, safe resting anchors, non-obstruction and reduced-motion fallback; one canonical progress source and bounded event-driven work. Do not add spectacle or independent high-salience mechanisms outside the existing two-pattern limit.
+
 ## Engineering requirements
 
 - **Input and state:** Distinguish scroll-triggered (discrete on entry) from scroll-linked (continuous progress). Choose one canonical normalized progress or section ID. Derive all visible readouts and states from it; preserve state while scrolling upward. Geometry must be recomputed after images, fonts and responsive changes. Never call layout measurement separately for every animated property.
@@ -61,7 +64,7 @@ node scripts/scroll-director.mjs check /path/to/client/scroll-plan.json \
   --reference-plan /path/to/client/reference-engineering-plan.json
 ```
 
-If no Reference Engineering plan exists, omit `--reference-plan` and **manually** inspect the combined two-pattern budget. `docs/scroll-systems/QA_MATRIX.md` defines mandatory and conditional checks. A `pass` status is allowed only when an actual observed nonempty evidence file exists inside the client root. Untested = not approved. The validator checks documentary completeness, **not performance, WCAG conformity, actual originality or user value**.
+Full designs and motion changes record the canonical root `scroll-plan.json` even for zero systems. The official execution gate automatically validates both plan files and the combined budget at plan and release. At release the exact full QA SHA must match execution QA, every check includes concrete observed notes and shared non-aliased evidence under `qa/`. Standalone CLI is for focused validation. `docs/scroll-systems/QA_MATRIX.md` defines mandatory and conditional checks. A `pass` status is allowed only when an actual observed nonempty evidence file exists inside the client root. Untested = not approved. The validator checks documentary completeness, **not performance, WCAG conformity, actual originality or user value**.
 
 ## Required deliverables
 

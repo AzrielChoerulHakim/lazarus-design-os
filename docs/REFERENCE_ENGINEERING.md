@@ -51,7 +51,7 @@ For full new designs and tasks changing motion, write the canonical root `refere
 
 The execution release gate requires the reference QA SHA to equal the execution QA SHA and all checks to pass, including extra recorded checks. Store shared, nonempty evidence under `qa/` with safe relative paths; no aliases to runtime files. The plan and linked QA artifacts can be recorded after the reviewed source commit; never use them as runtime inputs. Existing standalone records can be migrated without redoing the design, but stale or missing QA cannot authorize a new release.
 
-If `scroll-plan.json` exists, the execution gate automatically invokes its existing decision validator with the reference plan, including the two-mechanism combined budget. Count any effect once and do not reimplement the same behavior through two systems. Scroll-specific release validation remains separately required under Scroll Director until its dedicated phase. No new visual family, source archive or reference mechanism has been added. All twelve mechanism IDs and universal checks are preserved.
+If `scroll-plan.json` exists, the execution gate automatically invokes its decision or release validator with the reference plan, including the two-mechanism combined budget. Count any effect once and do not reimplement the same behavior through two systems. Scroll-specific release validation is now integrated and requires matching QA SHA and evidence. No new visual family, source archive or reference mechanism has been added. All twelve mechanism IDs and universal checks are preserved.
 
 ## Reference engineering anti-patterns
 

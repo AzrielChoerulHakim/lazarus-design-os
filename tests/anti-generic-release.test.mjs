@@ -11,6 +11,7 @@ import { CHECKS,REVIEWS,VIEWPORTS,MOBILE_REVIEW_WIDTHS } from '../lib/design-con
 import { exampleContract } from '../direction-room/example.mjs';
 import { typographyFixture } from './fixtures/typography.mjs';
 import { createPlan, RELEASE_CHECKS } from '../lib/reference-engineering.mjs';
+import { createScrollPlan, COMMON_CHECKS } from '../lib/scroll-director.mjs';
 
 const cli=path.resolve(import.meta.dirname,'../scripts/execution-gate.mjs');
 function fixture(t,full=false){
@@ -58,13 +59,14 @@ function fixture(t,full=false){
  reference.noMechanismReason='The profile needs no special mechanism.';
  reference.rejectedAlternatives=[{mechanismId:'progressive-chapter',reason:'No pinned traversal needed.'}];
  reference.qa={reviewedCommit:commit,environment:'Fixture browser',checks:RELEASE_CHECKS.map(id=>({id,status:'pass',notes:'Synthetic observation for test only',evidencePath:'qa/check.txt'}))};
- if(full)write('reference-engineering-plan.json',reference);
+ const scroll=createScrollPlan();scroll.project={name:'Fixture client',audience:'Fixture readers',readerJobs:['read-longform'],constraints:'Semantic document baseline',baseline:'semantic-document'};scroll.noScrollReason='Normal document flow is enough for this fixture.';scroll.rejected=[{systemId:'sticky-evidence-exchange',reason:'No sticky narrative needed for fixture.'}];scroll.qa={reviewedCommit:commit,environment:'Fixture browser',checks:COMMON_CHECKS.map(id=>({id,status:'pass',notes:'Synthetic observed test fixture',evidencePath:'qa/check.txt'}))};
+ if(full){write('reference-engineering-plan.json',reference);write('scroll-plan.json',scroll);}
  const save=()=>{write('execution-plan.json',record);write(ANTI_GENERIC_PATH,report);};
  save();
  const run=()=>spawnSync(process.execPath,[cli,'check',path.join(root,'execution-plan.json'),'--stage','release'],{encoding:'utf8'});
  const pass=()=>{const r=run();assert.equal(r.status,0,r.stdout+'\n'+r.stderr);};
  const fail=(re)=>{const r=run();assert.notEqual(r.status,0);assert.match(r.stdout+'\n'+r.stderr,re);};
- return {root,write,record,report,reference,save,pass,fail};
+ return {root,write,record,report,reference,scroll,save,pass,fail};
 }
 test('scoped release requires a valid structured report and safe existing screenshot artifacts',t=>{
  const f=fixture(t);f.pass();
@@ -95,3 +97,5 @@ test('reference release is automatic for full designs, permits zero selection an
  f.reference.qa.reviewedCommit=f.record.qa.commit;
  f.reference.qa.checks[0].evidencePath='index.html';f.write('reference-engineering-plan.json',f.reference);f.fail(/reference-evidence/);
 });
+
+test('scroll release requires current SHA and actual observed evidence, including deliberate zero effects',t=>{const f=fixture(t,true);f.pass();fs.unlinkSync(path.join(f.root,'scroll-plan.json'));f.fail(/scroll-plan/);f.write('scroll-plan.json',f.scroll);f.pass();f.scroll.qa.reviewedCommit='d'.repeat(40);f.write('scroll-plan.json',f.scroll);f.fail(/Scroll QA reviewed commit/);f.scroll.qa.reviewedCommit=f.record.qa.commit;f.scroll.qa.checks[0].notes='';f.write('scroll-plan.json',f.scroll);f.fail(/observed notes/);f.scroll.qa.checks[0].notes='Synthetic observed test fixture';f.scroll.qa.checks[0].evidencePath='index.html';f.write('scroll-plan.json',f.scroll);f.fail(/scroll-evidence/);});

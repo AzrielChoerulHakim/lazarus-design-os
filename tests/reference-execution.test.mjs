@@ -25,7 +25,7 @@ test('new designs require a decision; scoped static maintenance avoids repeated 
  const f=fixture(t);assert.ok(inspectReferenceExecution(f.root,f.record).issues.some(i=>i.code==='reference-plan'));
  f.record.task={type:'bugfix',surfaces:['ui']};assert.deepEqual(inspectReferenceExecution(f.root,f.record).issues,[]);
  f.record.task.surfaces=['motion'];assert.ok(inspectReferenceExecution(f.root,f.record).issues.some(i=>i.code==='reference-plan'));
- f.save('reference-engineering-plan.json',f.reference);assert.deepEqual(inspectReferenceExecution(f.root,f.record).issues,[]);
+ f.save('reference-engineering-plan.json',f.reference);assert.ok(inspectReferenceExecution(f.root,f.record).issues.some(i=>i.code==='scroll-plan'));f.scroll.selections=[];f.scroll.noScrollReason='Simple document flow serves the entire reader task.';f.save('scroll-plan.json',f.scroll);assert.deepEqual(inspectReferenceExecution(f.root,f.record).issues,[]);
 });
 test('combined budget is checked automatically from canonical plans',t=>{
  const f=fixture(t);f.save('reference-engineering-plan.json',f.reference);f.save('scroll-plan.json',f.scroll);

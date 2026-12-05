@@ -36,6 +36,9 @@ The Scroll Director is an *interaction language selector*, not a visual style li
 - **Figma Sites parallax ≠ every depth transform.** Figma documentation includes scroll behavior and distinct cursor parallax; the registry does not infer source code from a prototype description. No source screenshot is evidence of runtime fluidity.
 - **Superdesign library entries are mostly design prompts.** They inform a mechanical idea, not a proven accessible implementation or a source-code license. Our demo and source files are independent original work.
 
+## Choreography layer (phase 06)
+Read [Scroll Choreography](scroll-systems/CHOREOGRAPHY.md) for six optional composition recipes, beat-sheet authoring, persistent character direction, deterministic sampling and shared frame coordination. These enrich the existing fifteen systems without expanding the mechanism budget or changing the visual families. The official execution gate now validates canonical scroll decisions and releases, including exact QA SHA and shared evidence. Full designs and motion changes record a scroll decision even when selecting zero systems.
+
 ## Implementation strategy
 
 1. **Document-first.** Write client-accurate headings, paragraphs, media descriptions and links in semantic order. No effect yet.
