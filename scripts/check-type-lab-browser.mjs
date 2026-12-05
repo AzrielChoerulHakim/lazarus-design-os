@@ -74,7 +74,13 @@ try {
     if(!['inline-flex','flex'].includes(mark.display) || mark.overflow) errors.push('catalogue '+width+' monogram glyph layout regression: '+JSON.stringify(mark));
     if((await page.locator('a[href="./type-lab/"]').count())<1) errors.push('catalogue '+width+' missing Type Lab link');
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth > window.innerWidth + 2);
-    if(overflow) errors.push('catalogue '+width+' horizontal document overflow');
+    if(overflow) {
+      const offenders=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+2&&getComputedStyle(el).position!=='absolute').slice(0,12).map(el=>({tag:el.tagName,className:String(el.className),right:Math.round(el.getBoundingClientRect().right)})));
+      errors.push('catalogue '+width+' horizontal document overflow: '+JSON.stringify(offenders));
+    }
+    const nav=page.locator('.mast-nav nav a');
+    if(await nav.count()!==5) errors.push('catalogue '+width+' missing navigation links');
+    for(const link of await nav.all()) if(!(await link.isVisible())) errors.push('catalogue '+width+' hidden navigation link: '+await link.textContent());
     if([320,390,1440].includes(width)) await page.screenshot({path:path.join(shotDir,'catalogue-'+width+'.png'),fullPage:true});
     report.push({width,catalogueOverflow:overflow});
     await page.close();
