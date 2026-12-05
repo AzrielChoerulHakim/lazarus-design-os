@@ -140,9 +140,9 @@ function review() {
   const blockers = issues.filter(i => i.level === 'blocker');
   $('#project-label').textContent = data.project.name || 'Proyek belum diberi nama';
   const started = Object.values(data.project).some(value => value.trim());
-  $('#review-summary').textContent = !started ? 'Mulai dari tugas pembaca dan satu bukti. Tujuh arah menyusul setelahnya.' : blockers.length ? `${blockers.length} isian atau hubungan bukti perlu dilengkapi.` : 'Brief tercatat. Lanjutkan ke spesimen dan penilaian hasil render.';
+  $('#review-summary').textContent = !started ? 'Mulai dari tugas pembaca dan satu bukti. Pilih satu arah resmi lalu jelaskan strukturnya.' : blockers.length ? `${blockers.length} isian atau hubungan bukti perlu dilengkapi.` : 'Brief tercatat. Lanjutkan ke spesimen dan penilaian hasil render.';
   $('#fact-count').textContent = data.facts.filter(f => f.status === 'verified' && f.claim.trim() && f.source.trim()).length;
-  $('#concept-count').textContent = `${data.concepts.filter(c => c.name.trim() && c.contentOrder.length && c.readingGrammar.trim() && c.interaction.trim()).length} / 7`;
+  $('#concept-count').textContent = `${data.concepts.filter(c => c.name.trim() && c.contentOrder.length && c.readingGrammar.trim() && c.interaction.trim()).length} / ${data.concepts.length}`;
   const chosen = data.concepts.find(c => c.id === data.selection.conceptId);
   $('#chosen-label').textContent = chosen ? `${chosen.id} · ${chosen.name || 'Belum diberi nama'}` : 'Belum dipilih';
   $('#issues').replaceChildren();
@@ -162,7 +162,7 @@ function issueText(issue) {
     facts: 'Tambahkan setidaknya satu fakta terverifikasi beserta sumbernya.',
     evidence: `Hubungkan ${location} dengan ID fakta yang sudah terverifikasi dan memiliki sumber.`,
     'content-order': `Tulis urutan informasi untuk ${location}.`,
-    'concept-count': 'Susun tujuh usulan struktur.',
+    'concept-count': 'Susun minimal satu konsep yang dipilih.',
     selection: 'Pilih salah satu konsep yang tersedia.',
     decisions: 'Catat keputusan dominan, bukti, manfaat pembaca dan konsekuensinya.',
     avoid: 'Sebutkan pola yang perlu dihindari beserta alasan khusus proyek ini.',
@@ -199,7 +199,7 @@ $('#import-file').addEventListener('change', async event => {
     if (file.size > 1024 * 1024) throw new Error('Ukuran maksimum JSON adalah 1 MiB.');
     const imported = JSON.parse(await file.text()); const errors = shapeErrors(imported);
     if (errors.length) throw new Error(errors.slice(0, 3).join(' · '));
-    if (imported.concepts.length !== 7 || new Set(imported.concepts.map(c => c.id)).size !== 7 || imported.concepts.some(c => !c.id.trim())) throw new Error('Editor membutuhkan tujuh konsep dengan ID unik.');
+    if (!imported.concepts.length || new Set(imported.concepts.map(c => c.id)).size !== 7 || imported.concepts.some(c => !c.id.trim())) throw new Error('Editor membutuhkan minimal satu konsep dengan ID unik.');
     if (canReplace()) replace(imported, `Dibuka: ${file.name}. Bagian typography dan qa tetap dipertahankan saat diekspor.`);
   } catch (error) { announce(`File tidak dibuka: ${error.message}`, true); }
 });

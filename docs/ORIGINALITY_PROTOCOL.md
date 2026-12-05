@@ -6,11 +6,11 @@ Lazarus's signature is a standard of authorship. It is not a house palette, a se
 
 1. Identify what the visitor needs to **do**, what the client can **prove**, and which material is missing. Keep uncertain facts out of published claims.
 2. Write a thesis that explains why this particular content needs this particular structure. “Premium, modern, elegant” is not a thesis.
-3. For a new design, develop seven client-specific structural proposals mapped to the seven [official visual families](../data/visual-directions.json). For scoped existing-site work follow the [Execution SOP](EXECUTION_SOP.md) instead of repeating discovery. Compare **content order, reading grammar and interaction**, not seven moodboards. Keep recognizable navigation when it helps the reader; difference is not a reason to make a task harder.
+3. For a new design, choose one of the seven [official visual families](../data/visual-directions.json) and develop a client-specific structure. Additional proposals are optional; compare only real alternatives when useful. For scoped existing-site work follow the [Execution SOP](EXECUTION_SOP.md).
 4. Name one signature decision grounded in a verified fact: a way of comparing work, showing a process, annotating an artifact, or reading a body of knowledge. Describe the reader benefit and the usable fallback. A quiet site can have a strong signature.
-5. Select a direction with its cost. Reject the other six for specific reasons. Use the same genuine words in three typographic specimens before building the chosen direction.
+5. Select a direction with its cost. Record the tradeoffs of the chosen direction and any real alternatives considered. Use the same genuine words in three typographic specimens before building the chosen direction.
 
-Record these decisions in [design-contract.json](../templates/design-contract.json). [Direction Room](../direction-room/) helps edit the brief, compare the seven structures and export the record; it does not generate the concepts for you.
+Record these decisions in [design-contract.json](../templates/design-contract.json). [Direction Room](../direction-room/) helps edit the brief, describe the selected structure and optional alternatives and export the record; it does not generate the concepts for you.
 
 ## Voice and mobile identity gates
 Alongside the typographic reading grammar, establish **client tone of voice** from actual wording, profession and audience, with explicit pronouns and approval status ([voice protocol](TONE_OF_VOICE_SYSTEM.md)). Formality is not inferred from the visual concept. At the first desktop and mobile render, inspect actual copy for tone consistency and ungrounded first-person claims.
@@ -34,7 +34,7 @@ Generated imagery may be an explicitly illustrative asset when appropriate. Neve
 
 ## Review at the point where sameness becomes expensive
 
-**Before full build:** compare the seven content orders and reading grammars. If two proposals have the same structure, explain the functional difference or replace one. The contract tool catches exact normalized duplicates; a person must judge semantic duplicates.
+**Before full build:** review the chosen content order and reading grammar; compare optional alternatives when they exist. If two proposals have the same structure, explain the functional difference or replace one. The contract tool catches exact normalized duplicates; a person must judge semantic duplicates.
 
 **After the first real section:** render an opening plus one substantial evidence section on desktop and mobile. Remove brand name, color and custom fonts. Check whether the work and the reader's task still lead. Repair the concept here, before making more sections.
 

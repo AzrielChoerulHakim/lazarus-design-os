@@ -169,3 +169,15 @@ test('release CLI handles nested records and rejects source disguised as evidenc
     git('restore', 'index.html'); fs.writeFileSync(path.join(root, 'new.js'), 'newSource()'); assert.equal(run().status, 2);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
+
+test('one selected client concept passes without mandatory alternatives; historical seven remain valid', () => {
+  assert.equal(createContract().concepts.length, 1);
+  const data = design();
+  assert.equal(blocks(data,'design').length,0);
+  data.concepts = data.concepts.filter(c=>c.id===data.selection.conceptId);
+  assert.equal(data.concepts.length,1);
+  assert.deepEqual(blocks(data,'brief'),[]);
+  assert.deepEqual(blocks(data,'design'),[]);
+  data.concepts = [];
+  assert.ok(codes(blocks(data)).includes('concept-count'));
+});

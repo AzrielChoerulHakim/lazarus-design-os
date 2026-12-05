@@ -6,18 +6,15 @@ List source files / citations and confirmed work. State unknowns.
 ## One-sentence concept thesis
 This website takes the form of ___ because ___.
 
-## Divergent directions considered
-| Direction | Page anatomy | **Typographic/reading grammar** | Imagery | Interaction | Tradeoff |
-|---|---|---|---|---|
-| A | | | | | |
-| B | | | | | |
-| C | | | | | |
-| D | | | | | |
-| E | | | | | |
-| F | | | | | |
-| G | | | | | |
+## Chosen official direction and client-specific structure
+Official catalogue ID: 
+Client evidence and audience benefit: 
 
-Seven directions must differ in **narrative and page structure**, not merely palette or styling. They are not one-to-one adaptations of the seven Atlas studies.
+| Concept ID | Page anatomy | Reading grammar | Imagery | Interaction | Tradeoff |
+|---|---|---|---|---|---|
+| A | | | | | |
+
+Optional alternatives only when needed. Do not invent six rejected proposals. Keep the chosen concept ID mapped to the official family in `execution-plan.json`.
 
 ## Typography specimen gate
 Link the completed [TYPE_SPEC](TYPE_SPEC.md) copied into the client repository: same verified copy in three grayscale alternatives, role hierarchy, typeface rights, responsive measures and text-size fallback. Record **why two specimen alternatives were rejected**. No final UI implementation before this gate.

@@ -26,6 +26,8 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => { if (response.url().startsWith(server.base) && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
     await page.goto(server.base + '/direction-room/');
+    await page.locator('[data-panel="concepts"]').click();
+    assert.equal(await page.locator('[role="tab"]').count(),1,'Fresh brief requires one concept only');
     await page.locator('#load-example').click();
     assert.match(await page.locator('#review-summary').innerText(), /Brief tercatat/);
     for (const panel of ['brief', 'concepts', 'selection']) {
@@ -74,6 +76,14 @@ try {
   const [second] = await Promise.all([page.waitForEvent('download'), page.locator('#export-project').click()]);
   const roundTrip = JSON.parse(fs.readFileSync(await second.path(), 'utf8'));
   assert.deepEqual(roundTrip, exported);
+  const single=structuredClone(exported);single.concepts=single.concepts.filter(c=>c.id===single.selection.conceptId);
+  await page.locator('#import-file').setInputFiles({name:'single.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(single))});
+  await page.waitForFunction(()=>document.querySelector('#notice').textContent.startsWith('Dibuka: single.json'));
+  await page.locator('[data-panel="concepts"]').click();
+  assert.equal(await page.locator('[role="tab"]').count(),1);
+  assert.match(await page.locator('#review-summary').innerText(),/Brief tercatat/);
+  await page.locator('#import-file').setInputFiles({name:'historical.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});
+  await page.waitForFunction(()=>document.querySelector('#notice').textContent.startsWith('Dibuka: historical.json'));
   await page.locator('#import-file').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{invalid') });
   await page.waitForFunction(() => document.querySelector('#notice').textContent.startsWith('File tidak dibuka:'));
   assert.match(await page.locator('#notice').innerText(), /File tidak dibuka/);

@@ -24,9 +24,9 @@ Before choosing a typeface, record:
 
 **Required output:** a one-sentence *typographic thesis*. Example: "The court-administration portfolio uses restrained document labels and readable evidence records because hiring readers need to verify work without deciphering a visual metaphor." This is an illustrative hypothesis; never turn it into an assumed style for all legal clients.
 
-## 3. Explore three typographic grammars inside the seven structural concepts
+## 3. Explore typography within the selected direction
 
-For each of the seven design directions, specify its own typographic **grammar**, not merely a font name:
+For the selected design direction, specify a typographic **grammar**, not merely a font name:
 1. What content leads: name, proof, task, time, publication, artifact, or question?
 2. How does text occupy space: annotated dossier, inline index, long reading column, diagram labels, split narrative, or captioned images?
 3. How do people traverse it: scan, read continuously, filter, compare, expand, or follow a chronology?
@@ -36,7 +36,7 @@ For each of the seven design directions, specify its own typographic **grammar**
 
 Within the final selected direction, prepare **at least three quick typography-only specimens** before full styling: (A) content-neutral / restrained, (B) voice-led, (C) task-density-led. They may share a font when justified. Compare with the same exact real text, grayscale, and **without photography, shadows, or brand colors**. Pick based on audience comprehension, tone and reading performance; do not automatically select the most dramatic.
 
-The three specimens are not three production themes, and seven concepts are not seven typography presets. Distinctness must survive a font replacement test: if changing fonts alone makes two concepts the same, the information architecture is not yet distinct.
+The three specimens are not three production themes; official visual families are not fixed typography presets. Distinctness must survive a font replacement test: if changing fonts alone makes two concepts the same, the information architecture is not yet distinct.
 
 ## 4. Treat every text role as a designed component
 

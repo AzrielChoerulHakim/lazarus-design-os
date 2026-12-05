@@ -1,8 +1,8 @@
 # Use the executable design contract
 
-For new designs the [execution gate](EXECUTION_SOP.md) requires a one-to-one mapping between this contract's seven client-specific concept IDs and the seven locked catalogue IDs, and verifies that their selections agree. The v1 schema and historical contracts stay compatible. Scoped edits need the execution record but do not require rebuilding a historical design contract.
+For new designs the [execution gate](EXECUTION_SOP.md) requires the selected client concept ID to map to its official catalogue ID. One concept and one mapping suffice; additional concepts and mappings are optional. Existing v1 seven-concept records remain readable and valid when they meet the other requirements. Scoped edits use the execution record without recreating historical design evidence.
 
-The contract connects evidence → seven proposals → selected structure → signature decision → type specimens + client voice + mobile composition → rendered QA. It complements the written rationale; it does not replace actual design work.
+The contract connects evidence → one selected structure → signature decision → type specimens + client voice + mobile composition → rendered QA. It complements the written rationale; it does not replace actual design work.
 
 ## Start a client project
 
@@ -19,7 +19,7 @@ The client directory must already exist. `init` refuses to overwrite an existing
 
 | Command stage | Checked | Still requires judgment |
 | --- | --- | --- |
-| `brief` | Source-backed facts, seven proposals, evidence references, voice rationale/pronouns, mobile reading order/sections/risks, selection, signature and tradeoffs | Whether facts are truthful, proposals are meaningfully distinct and the direction helps the audience |
+| `brief` | Source-backed facts, at least one concept, evidence references, voice rationale/pronouns, mobile reading order/sections/risks, selection, signature and tradeoffs | Whether facts are truthful, proposals are meaningfully distinct and the direction helps the audience |
 | `design` | Brief plus three same-copy type specimens, the client voice profile with three real copy samples, and the mobile visual plan files | Actual monochrome rendering, identical rendered copy, font permissions and reading quality |
 | `release` | Design plus reviewed source commit, screenshot coverage, every mobile section at 320/390, voice and mobile QA checks/reviews and evidence files | Authenticity of screenshots, visual quality, real device behavior and the truth of reviewer claims |
 
@@ -28,7 +28,7 @@ The client directory must already exist. `init` refuses to overwrite an existing
 ## Fill the record
 
 - `facts`: stable IDs, real claims, source locations, `verified` or `uncertain`. A concept can cite only verified facts with sources.
-- `concepts`: seven IDs with content order, reading grammar, media treatment, primary interaction, evidence IDs and tradeoff. The checker ignores case, punctuation and cosmetic names when comparing exact structural signatures. It cannot recognize all paraphrases.
+- `concepts`: one or more unique IDs with content order, reading grammar, media treatment, primary interaction, evidence IDs and tradeoff. The checker ignores case, punctuation and cosmetic names when comparing exact structural signatures. It cannot recognize all paraphrases.
 - `selection`, `signature`, `decisions`: selected ID and reason; one specific signature with audience benefit/fallback; dominant decisions with evidence and tradeoffs.
 - `avoid`: contextual defaults and why they hurt this project. Never a universal style blacklist.
 - `comparison`: earlier project structures if available, plus a note explaining differences or unavailable material. Match warnings require a rendered comparison, not a cosmetic rename.

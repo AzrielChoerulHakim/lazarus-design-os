@@ -1,0 +1,15 @@
+# Agent-first foundation roadmap
+The product is the agent's skill integration and executable decision system. Labs are secondary reference instruments. Do not replace client implementation work with development of the OS showcase.
+## Staged implementation
+| Phase | Scope | Exit criterion |
+|---|---|---|
+| 00 | Baseline stability | Existing tests observed passing |
+| 01 | Direct visual selection and skill entrypoint | Single-concept contract passes, wrong family fails, historical contracts round-trip, active rules agree |
+| 02 | Mandatory anti-generic gate | Evidence-linked rubric for palette, purpose, typography, SVG/illustration, composition, motion, copy and noise; actual render review, no aesthetic certification by validator |
+| 03 | Typography engine | Diverse reading grammars, actual-copy specimens, accessible type and font coverage, regression tests |
+| 04 | Mobile integrity | Browser fixtures for geometry, overflow, navigation, motion and section evidence; physical-device limitations explicit |
+| 05 | Reference Engineering | Preserve 12 mechanisms, source and QA compatibility |
+| 06 | Scroll Director | Preserve 15 systems; add only justified techniques with fallbacks and regressions |
+| 07 | Plugin orchestration | Contextual skill routing, conflict resolution and unavailable-tool handling |
+| 08 | Engineering and release | Scope, red-green tests, security, source-bound QA, CI and rollback rules |
+Execute one phase at a time. Record test output, actual commit and unresolved issues. Do not promote an unverified change as ready. No new visual families without owner authorization. Historical demos and research are not active instructions. The repository does not automatically install skills into all agent hosts; load or read the pinned entrypoint explicitly.

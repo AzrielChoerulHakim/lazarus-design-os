@@ -31,13 +31,13 @@ test('maintenance keeps existing direction unless change is explicitly authorize
  r.visual.changeAuthorization='Owner requested Cullet'; assert.deepEqual(validate(r),[]);
  r.visual.directionId='eighth'; assert.ok(validate(r).some(e=>e.code==='direction'));
 });
-test('new design maps all seven directions to the actual contract selection', () => {
+test('historical seven mapped concepts remain compatible with the actual selection', () => {
  const r=fixture(); r.task.type='new-design';r.visual.designContract='design-contract.json';
  r.visual.conceptMap=ids.map((directionId,i)=>({directionId,conceptId:String(i),reason:'Task-specific comparison'}));
  const design={concepts:ids.map((_,i)=>({id:String(i)})),selection:{conceptId:'1'}};
  assert.deepEqual(validate(r,{design}),[]);
  design.selection.conceptId='2';assert.ok(validate(r,{design}).some(e=>e.code==='concept-selection'));
- r.visual.conceptMap[0].directionId='halfmile';assert.ok(validate(r,{design}).some(e=>e.code==='concept-map'));
+ r.visual.conceptMap[0].conceptId=r.visual.conceptMap[1].conceptId;assert.ok(validate(r,{design}).some(e=>e.code==='concept-map'));
 });
 test('release blocks missing, failed and unsafe evidence; motion checks are additive', () => {
  const r=fixture();r.task.surfaces.push('motion');
@@ -52,4 +52,17 @@ test('docs-only maintenance does not force a redesign; duplicate active roles fa
  const r=fixture();r.task.type='maintenance';r.task.surfaces=['docs'];r.visual=createExecutionPlan().visual;
  assert.deepEqual(validate(r),[]);assert.deepEqual(requiredChecks(r),['scope-diff','project-checks','acceptance-review']);
  r.skills.push({name:'other',role:'orchestration',status:'loaded',reason:'Duplicate'});assert.ok(validate(r).some(e=>e.code==='duplicate-role'));
+});
+
+test('direct selection requires one mapped concept, not seven; wrong or unapproved selection fails', () => {
+ const r=fixture();r.task.type='new-design';r.visual.designContract='design-contract.json';
+ const design={concepts:[{id:'A'}],selection:{conceptId:'A'}};
+ r.visual.conceptMap=[{directionId:'halfmile',conceptId:'A',reason:'Client-approved direction'}];
+ assert.deepEqual(validate(r,{design}),[]);
+ r.visual.conceptMap[0].directionId='cullet';
+ assert.ok(validate(r,{design}).some(e=>e.code==='concept-selection'));
+ r.visual.conceptMap[0].directionId='unapproved';
+ assert.ok(validate(r,{design}).some(e=>e.code==='concept-map'));
+ r.visual.conceptMap=[];
+ assert.ok(validate(r,{design}).some(e=>e.code==='concept-map'));
 });

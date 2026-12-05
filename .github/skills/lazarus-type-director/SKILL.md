@@ -13,7 +13,7 @@ Read the client's real content first; then read repo docs/TYPOGRAPHY_SYSTEM.md, 
 ## Before layout or code
 1. Identify reader's job, content density, language and real available words. Distinguish verified facts from editorial hypotheses.
 2. Write the client-specific typographic thesis.
-3. Include a different text/narrative grammar in **each of the seven structural design directions**, rather than seven fonts or palette options.
+3. Define a content-specific text/narrative grammar for the selected official direction; additional concepts are optional.
 4. For the direction selected for build, make **three monochrome specimens using identical actual content**: restrained, voice-led, density-led. Discuss legibility, tone, navigation and tradeoffs.
 5. Choose a font by its legibility, available weights, optical behavior, multilingual glyph coverage, performance and **actual web license**. A single well-chosen family can be best. Never ship Apple font binaries without authorization.
 6. Fill templates/TYPE_SPEC.md with chosen and rejected specimens, role hierarchy, responsive behavior, authentic content examples, rights and fallback.

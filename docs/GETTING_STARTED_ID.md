@@ -1,6 +1,6 @@
 # Alur kerja v4 yang bisa dijalankan
 
-Buka [Direction Room](../direction-room/) untuk menyusun bukti, tujuh struktur dan alasan pilihan. Simpan JSON ke repo klien; lanjutkan dengan [panduan kontrak desain](DESIGN_CONTRACT.md). Pemeriksaan `brief` dilakukan sebelum UI, `design` setelah spesimen tipografi, dan `release` setelah QA. Status lengkap berarti catatannya lengkap; hasil desain tetap harus dilihat dan dinilai. Baca [protokol orisinalitas](ORIGINALITY_PROTOCOL.md) untuk standar copy, aset, interaksi, perbandingan dan koreksi.
+Agent wajib membaca [SOP eksekusi](EXECUTION_SOP.md) dan memilih satu arah resmi dari [katalog terkunci](../data/visual-directions.json). [Direction Room](../direction-room/) hanya alat bantu opsional untuk mencatat bukti dan struktur terpilih. Simpan JSON ke repo klien; lanjutkan dengan [panduan kontrak desain](DESIGN_CONTRACT.md). Pemeriksaan `brief` dilakukan sebelum UI, `design` setelah spesimen tipografi, dan `release` setelah QA. Status lengkap berarti catatannya lengkap; hasil desain tetap harus dilihat dan dinilai. Baca [protokol orisinalitas](ORIGINALITY_PROTOCOL.md) untuk standar copy, aset, interaksi, perbandingan dan koreksi.
 
 # Cara memakai Lazarus Design OS di GitHub
 
@@ -13,8 +13,8 @@ Buka `index.html` (katalog HTML statis), lalu pilih studi berdasarkan **masalah 
 1. Pastikan coding agent punya akses aktual ke repository ini.
 2. Salin `templates/CLIENT_AGENT.md` ke root repository proyek klien dengan nama `AGENTS.md`.
 3. Isi `templates/PROJECT_BRIEF.md` berdasarkan CV, foto, karya dan kebutuhan audiens.
-4. Sebelum membuat UI, baca `docs/TYPOGRAPHY_SYSTEM.md` dan skill `lazarus-type-director`. Tentukan **tujuh grammar tipografi** sesuai tujuh struktur konsep; setelah memilih satu, buat **tiga specimen tipografi grayscale memakai teks asli yang sama**, bandingkan lalu isi `templates/TYPE_SPEC.md`. Pastikan font legal, fallback, teks penting terbaca di HP, zoom 200%, reflow 320px, override spacing dan kontras.
-5. Beri instruksi: "Baca Lazarus Design OS, gunakan  `lazarus-anti-generic`, `lazarus-apple-craft`, `lazarus-type-director`, dan `lazarus-reference-atlas` jika tersedia. Eksplorasi tujuh konsep yang benar-benar berbeda secara struktur (bukan tujuh warna dan bukan menyalin tujuh referensi), pilih satu berdasarkan bukti, kemudian bangun, inspeksi, dan audit."
+4. Sebelum membuat UI, baca `docs/TYPOGRAPHY_SYSTEM.md` dan skill `lazarus-type-director`. Tentukan **grammar tipografi** untuk arah terpilih; buat **tiga specimen tipografi grayscale memakai teks asli yang sama**, bandingkan lalu isi `templates/TYPE_SPEC.md`. Pastikan font legal, fallback, teks penting terbaca di HP, zoom 200%, reflow 320px, override spacing dan kontras.
+5. Beri instruksi: "Baca Lazarus Design OS, gunakan  `lazarus-anti-generic`, `lazarus-apple-craft`, `lazarus-type-director`, dan `lazarus-reference-atlas` jika tersedia. Pilih satu dari tujuh arah resmi berdasarkan bukti atau pilihan klien; alternatif hanya jika diperlukan, kemudian bangun, inspeksi, dan audit."
 6. Simpan `DESIGN_DECISIONS.md`, `TYPE_SPEC.md` serta laporan QA final; jangan menyerahkan hanya screenshot atau build sukses.
 
 ## C. Skills

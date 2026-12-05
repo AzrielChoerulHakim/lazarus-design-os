@@ -6,7 +6,7 @@
 - Final screenshots at 320, 390, **640**, 768, 1024 and 1440 CSS px, plus short viewport; section-by-section 320 and 390 mobile inspection notes; align each screenshot to the exact reviewed commit.
 - Actual project content and client source mapping; client-specific voice profile and approved/draft attribution status.
 - Navigation, keyboard, touch, focus, escape, text zoom 200%, reduced motion.
-- Side-by-side comparison of all seven structurally different concept directions, plus recent Lazarus client work (when available).
+- Review the chosen structure against the verified brief and recent Lazarus client work when available; compare alternative concepts only if actually considered.
 - Completed **[TYPE_SPEC](../templates/TYPE_SPEC.md)** with three grayscale, same-copy type specimens for the selected direction, verified font rights and fallbacks.
 - Evidence from **[Typography QA](TYPOGRAPHY_QA.md)**: 200% text resize, 320px-equivalent reflow, text-spacing override, measured contrast, language/longest-title behavior and font-blocked mode.
 

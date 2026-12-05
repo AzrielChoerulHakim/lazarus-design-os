@@ -10,9 +10,9 @@ Read repo root `AGENTS.md`, `DESIGN.md`, `docs/WORKFLOW.md`, `docs/TYPOGRAPHY_SY
 ## Before coding
 1. List verified client-specific facts and intended audience.
 2. Write a concrete identity thesis.
-3. Explore **seven structurally distinct concept proposals**: each differs in content order, narrative, composition, type treatment, image strategy, and interaction. These are seven original proposals from the client brief, **not seven coded sites** and **not seven one-to-one atlas replicas**. Changing palette alone is not divergence.
-4. Compare and choose one; record **all six rejected directions** and their tradeoffs (seven total, not the former three-concept rule).
-5. For each of the seven directions, establish a distinct **reading and typographic grammar**, not seven font choices. For the selected direction, compare three monochrome, same-copy type specimens and fill `TYPE_SPEC.md` before code.
+3. Choose one locked visual direction from `data/visual-directions.json`, honoring an explicit client choice. Develop a client-specific structure with content order, composition, imagery, interaction and tradeoff. Alternatives are optional.
+4. Record the chosen direction and evidence; compare only real alternatives when they help the decision.
+5. Establish the selected direction's reading and typographic grammar; compare three monochrome, same-copy type specimens and fill `TYPE_SPEC.md` before code.
 6. Name at least two commonly recurring AI defaults that this project intentionally avoids **and why**; don't ban them universally.
 
 ## During implementation
