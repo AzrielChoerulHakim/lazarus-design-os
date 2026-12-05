@@ -16,6 +16,8 @@ Design OS is a skill integration for coding agents, not a website product. Begin
 
 **Reference Engineering:** the twelve existing mechanisms remain intact. The execution gate checks the canonical reference plan, exact source-bound QA and combined two-mechanism budget with Scroll Director. See [Reference Engineering](docs/REFERENCE_ENGINEERING.md).
 
+**Plugin Orchestration:** [contextual routing](docs/PLUGIN_ORCHESTRATION.md) assigns one owner per responsibility, records actual capability discovery and scoped actions in the existing execution plan, and validates it at plan/release. No automatic installation or external handoff.
+
 ## Why it exists
 Most AI-generated websites fail through **structural sameness** as well as visual sameness: identical hero → cards → CTA sequences, default typography, decorative scroll effects, interchangeable copy, and no evidence of the client's identity. Different colors are not different creative directions. This repository turns research, design principles, technique references, and QA into a repeatable workflow.
 

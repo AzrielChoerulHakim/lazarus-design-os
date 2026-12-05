@@ -7,6 +7,7 @@ import { validateExecution } from '../lib/execution-contract.mjs';
 import { ANTI_GENERIC_PATH } from '../lib/anti-generic-contract.mjs';
 import { verifyAuditArtifacts } from '../lib/anti-generic-evidence.mjs';
 import { inspectReferenceExecution } from '../lib/reference-execution.mjs';
+import { validateOrchestration } from '../lib/plugin-orchestration.mjs';
 
 const args = process.argv.slice(2);
 const help = `Lazarus Design Gate (Node 22+)\n\n  node scripts/design-gate.mjs init /path/to/client/design-contract.json\n  node scripts/design-gate.mjs check /path/to/client/design-contract.json --stage brief|design|release [--root /client] [--commit FULL_SHA] [--json]\n\nArtifact paths are relative to --root (default: contract directory).\nBrief checks decisions; design adds type artifacts; release adds recorded QA.\nThis checks evidence completeness, not originality or WCAG conformance.`;
@@ -67,6 +68,9 @@ try {
       verifyAuditArtifacts(repoRoot,audit);
       for(const shot of audit.screenshots)artifacts.add(shot.path);
       for(const check of record.qa.checks.filter(c=>c.status==='pass'))artifacts.add(check.evidence);
+      const routingRegistry=JSON.parse(fs.readFileSync(new URL('../data/plugin-routes.json',import.meta.url),'utf8'));
+      const routingIssues=validateOrchestration(record,routingRegistry);
+      if(routingIssues.length)throw new Error('Invalid plugin orchestration: '+JSON.stringify(routingIssues));
       const referenceReview=inspectReferenceExecution(repoRoot,record,{stage:'release'});
       if(referenceReview.issues.length)throw new Error('Invalid reference execution: '+JSON.stringify(referenceReview.issues));
       for(const p of referenceReview.artifacts)artifacts.add(p);

@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "policy": "Candidates, not installed-plugin assertions. Discover actual host capability and authorization each task.",
+  "providers": [
+    {
+      "id": "lazarus-execution",
+      "role": "orchestration",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Core scope, authority and delivery SOP"
+    },
+    {
+      "id": "lazarus-anti-generic",
+      "role": "visual-review",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Mandatory rendered visual review"
+    },
+    {
+      "id": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Mandatory responsive and interaction evidence"
+    },
+    {
+      "id": "lazarus-type-director",
+      "role": "typography",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Reading grammar, font and type QA"
+    },
+    {
+      "id": "lazarus-voice-director",
+      "role": "voice",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Verified copy and language identity"
+    },
+    {
+      "id": "lazarus-reference-atlas",
+      "role": "reference",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Source-independent reference mechanisms"
+    },
+    {
+      "id": "lazarus-scroll-director",
+      "role": "scroll",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Scroll and choreography decisions"
+    },
+    {
+      "id": "lazarus-apple-craft",
+      "role": "interaction-craft",
+      "kind": "internal",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Purposeful interaction craft"
+    },
+    {
+      "id": "engineering-suite-plan",
+      "role": "planning",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Complex scoped implementation planning"
+    },
+    {
+      "id": "skillquiver-writing-plans",
+      "role": "planning",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Alternative implementation planning"
+    },
+    {
+      "id": "engineering-suite-build",
+      "role": "engineering",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "purpose": "Implement with focused tests"
+    },
+    {
+      "id": "engineering-suite-debug",
+      "role": "engineering",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "purpose": "Reproduce, isolate and fix with regression coverage"
+    },
+    {
+      "id": "skillquiver-tdd",
+      "role": "engineering",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "purpose": "Alternative build/debug workflow"
+    },
+    {
+      "id": "manual-engineering",
+      "role": "engineering",
+      "kind": "manual",
+      "manual": true,
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "purpose": "Native implementation and repository tests"
+    },
+    {
+      "id": "coder",
+      "role": "engineering",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read",
+        "external-transfer"
+      ],
+      "purpose": "Explicit brief handoff only, not a second builder"
+    },
+    {
+      "id": "mobile-app-builder",
+      "role": "engineering",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read",
+        "external-transfer"
+      ],
+      "purpose": "Explicit app brief handoff only"
+    },
+    {
+      "id": "verification-before-completion",
+      "role": "verification",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Fresh test and diff evidence"
+    },
+    {
+      "id": "manual-verification",
+      "role": "verification",
+      "kind": "manual",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Actually run checks with available tools; disclose gaps"
+    },
+    {
+      "id": "engineering-suite-review",
+      "role": "independent-review",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Read-only review, not second implementation"
+    },
+    {
+      "id": "product-design",
+      "role": "ux",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "purpose": "Explore a real product flow when needed"
+    },
+    {
+      "id": "impeccable",
+      "role": "ux",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "purpose": "Focused UX critique; not replacement for Lazarus visual rules"
+    },
+    {
+      "id": "engineering-suite-taste",
+      "role": "visual-consult",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Critique only; no imported aesthetic defaults"
+    },
+    {
+      "id": "engineering-suite-motion-design",
+      "role": "interaction-craft",
+      "kind": "skill",
+      "manual": false,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Technique consultation only; Scroll Director governs"
+    },
+    {
+      "id": "figma",
+      "role": "design-workspace",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read",
+        "external-write",
+        "external-transfer"
+      ],
+      "purpose": "Read or edit a real authorized Figma design"
+    },
+    {
+      "id": "canva",
+      "role": "asset-workspace",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read",
+        "external-write",
+        "external-transfer"
+      ],
+      "purpose": "Requested asset design or edit"
+    },
+    {
+      "id": "context7",
+      "role": "api-docs",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Version-specific public library documentation"
+    },
+    {
+      "id": "public-docs",
+      "role": "api-docs",
+      "kind": "manual",
+      "manual": true,
+      "effects": [
+        "read"
+      ],
+      "purpose": "Official public documentation fallback"
+    },
+    {
+      "id": "github",
+      "role": "repository",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read",
+        "repo-write"
+      ],
+      "purpose": "Inspect actual repo, scoped atomic commit"
+    },
+    {
+      "id": "git-cli",
+      "role": "repository",
+      "kind": "manual",
+      "manual": true,
+      "effects": [
+        "read",
+        "repo-write"
+      ],
+      "purpose": "Verified local Git access; no automatic remote permission"
+    },
+    {
+      "id": "supabase",
+      "role": "database",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read",
+        "data-write",
+        "external-transfer"
+      ],
+      "purpose": "Actual authorized Supabase project only"
+    },
+    {
+      "id": "database-native",
+      "role": "database",
+      "kind": "manual",
+      "manual": true,
+      "effects": [
+        "read",
+        "data-write"
+      ],
+      "purpose": "Existing project database tooling"
+    },
+    {
+      "id": "vercel",
+      "role": "deployment",
+      "kind": "connector",
+      "manual": false,
+      "effects": [
+        "read",
+        "deploy"
+      ],
+      "purpose": "Existing authorized Vercel project"
+    },
+    {
+      "id": "deployment-native",
+      "role": "deployment",
+      "kind": "manual",
+      "manual": true,
+      "effects": [
+        "read",
+        "deploy"
+      ],
+      "purpose": "Existing host workflow, no guessed credentials"
+    }
+  ]
+}

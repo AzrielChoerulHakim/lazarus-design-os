@@ -10,6 +10,7 @@ import { verifyAuditArtifacts } from '../lib/anti-generic-evidence.mjs';
 import { artifactPaths, safeRelativePath } from '../lib/design-contract.mjs';
 import { validateTypographyPlan } from '../lib/typography-engine.mjs';
 import { inspectReferenceExecution } from '../lib/reference-execution.mjs';
+import { validateOrchestration } from '../lib/plugin-orchestration.mjs';
 const [command,file,...args]=process.argv.slice(2);
 const help='Usage: execution-gate.mjs catalog | init FILE | check FILE [--stage plan|release]';
 const git=(root,...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
@@ -42,6 +43,8 @@ try{
      antiGeneric=JSON.parse(fs.readFileSync(auditPath,'utf8'));
    }
    const issues=validateExecution(data,{stage,design,antiGeneric});
+   const routingRegistry=JSON.parse(fs.readFileSync(new URL('../data/plugin-routes.json',import.meta.url),'utf8'));
+   issues.push(...validateOrchestration(data,routingRegistry));
    if(data?.task?.type==='new-design'){
      const typeCatalogue=JSON.parse(fs.readFileSync(new URL('../data/typography-grammars.json',import.meta.url),'utf8'));
      issues.push(...validateTypographyPlan(design?.typography?.grammarPlan,{catalogue:typeCatalogue,typography:design?.typography}));

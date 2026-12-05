@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "orchestrationVersion": 1,
   "project": {
     "repository": "",
     "baseCommit": "",

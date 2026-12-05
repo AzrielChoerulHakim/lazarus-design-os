@@ -59,7 +59,7 @@ Interchangeable headlines; centered hero + two CTAs + repeated rounded cards; al
 These are **diagnostics, not hard aesthetic bans**. A component may be correct if purpose and content justify it. Never replace generic SaaS with generic Apple, generic brutalism, or generic editorial.
 
 ## External skills
-Use [docs/SKILL_REGISTRY.md](docs/SKILL_REGISTRY.md) as a map, not as automatic authority. Apple HIG is primarily platform guidance. GitHub community skills are not official Apple publications. Do not paste their unverified claims, tokens, or code into client projects blindly.
+Apply [Plugin Orchestration](docs/PLUGIN_ORCHESTRATION.md) before implementation. The execution gate checks task-derived active roles, registered providers, actual availability basis and scoped actions. Use [docs/SKILL_REGISTRY.md](docs/SKILL_REGISTRY.md) as a research map, not as automatic authority. Apple HIG is primarily platform guidance. GitHub community skills are not official Apple publications. Do not paste their unverified claims, tokens, or code into client projects blindly.
 
 ## Delivery contract
 Keep decisions, voice, mobile inspection and type QA as internal source-bound evidence; for the Lazarus client handoff, return only the requested live GitHub Lab preview and deployable ZIP unless asked for other reports. Provide working implementation; clear links to actual code; `DESIGN_DECISIONS.md`, a completed `TYPE_SPEC.md`; a candid visual + typography QA report tied to a tested commit SHA, remaining limitations, and steps to reproduce. No dead CTA, lorem ipsum, fake projects, unlicensed assets, or untested claims about accessibility/performance.

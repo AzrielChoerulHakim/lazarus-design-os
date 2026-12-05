@@ -10,6 +10,7 @@ import { createAntiGenericReport,ANTI_GENERIC_PATH } from '../lib/anti-generic-c
 import { CHECKS,REVIEWS,VIEWPORTS,MOBILE_REVIEW_WIDTHS } from '../lib/design-contract.mjs';
 import { exampleContract } from '../direction-room/example.mjs';
 import { typographyFixture } from './fixtures/typography.mjs';
+import { attachRoutingFixture } from './fixtures/orchestration.mjs';
 import { createPlan, RELEASE_CHECKS } from '../lib/reference-engineering.mjs';
 import { createScrollPlan, COMMON_CHECKS } from '../lib/scroll-director.mjs';
 
@@ -37,8 +38,8 @@ function fixture(t,full=false){
  record.task={type:full?'new-design':'bugfix',objective:'Fixture visual change',surfaces:['ui'],paths:['index.html',...(full?['proof/']:[])],preserve:['Fixture content'],acceptance:['Fixture outcome']};
  record.visual={...record.visual,directionId:'halfmile',priorDirectionId:full?'':'halfmile',rationale:'Fixture direction'};
  if(full){record.visual.designContract='design-contract.json';record.visual.conceptMap=[{conceptId:design.selection.conceptId,directionId:'halfmile',reason:'Fixture mapping'}];}
- record.skills=[{name:'lazarus-execution',role:'orchestration',status:'manual',reason:'Fixture'}];
  record.delivery={mode:'branch',authorization:''};
+ attachRoutingFixture(record);
  record.qa={commit,environment:'Fixture',limitations:[],checks:requiredChecks(record).map(id=>({id,status:'pass',notes:'Fixture only',evidence:id==='anti-generic'?ANTI_GENERIC_PATH:'qa/check.txt'}))};
  const report=createAntiGenericReport();
  Object.assign(report,{project:record.project.repository,commit,scope:'Fixture',reviewer:'Fixture',environment:'Fixture',comparison:{status:'unavailable',notes:'Fixture has no previous work'}});
@@ -99,3 +100,5 @@ test('reference release is automatic for full designs, permits zero selection an
 });
 
 test('scroll release requires current SHA and actual observed evidence, including deliberate zero effects',t=>{const f=fixture(t,true);f.pass();fs.unlinkSync(path.join(f.root,'scroll-plan.json'));f.fail(/scroll-plan/);f.write('scroll-plan.json',f.scroll);f.pass();f.scroll.qa.reviewedCommit='d'.repeat(40);f.write('scroll-plan.json',f.scroll);f.fail(/Scroll QA reviewed commit/);f.scroll.qa.reviewedCommit=f.record.qa.commit;f.scroll.qa.checks[0].notes='';f.write('scroll-plan.json',f.scroll);f.fail(/observed notes/);f.scroll.qa.checks[0].notes='Synthetic observed test fixture';f.scroll.qa.checks[0].evidencePath='index.html';f.write('scroll-plan.json',f.scroll);f.fail(/scroll-evidence/);});
+
+test('official release requires valid plugin routing and prevents duplicate builders or unapproved external actions',t=>{const f=fixture(t);f.pass();delete f.record.orchestrationVersion;f.save();f.fail(/routing-version/);f.record.orchestrationVersion=1;f.save();f.pass();f.record.skills.push({name:'engineering-suite-build',role:'engineering',status:'loaded',basis:'Synthetic fixture',reason:'Synthetic fixture',actions:[{kind:'read',target:f.record.project.repository}]});f.save();f.fail(/duplicate-role|routing-duplicate/);f.record.skills.pop();f.record.skills.push({name:'figma',role:'design-workspace',status:'loaded',basis:'Synthetic fixture',reason:'Synthetic fixture',actions:[{kind:'external-transfer',target:'Synthetic fixture workspace'}]});f.save();f.fail(/routing-authorization/);f.record.skills.pop();f.save();f.pass();});
