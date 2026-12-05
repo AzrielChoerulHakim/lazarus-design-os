@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {attachMobileFixture} from './fixtures/mobile.mjs';
 import assert from 'node:assert/strict';
 import { createAntiGenericReport, validateAntiGeneric, ANTI_GENERIC_DIMENSIONS, ANTI_GENERIC_PATH } from '../lib/anti-generic-contract.mjs';
 import { createExecutionPlan, requiredChecks, validateExecution } from '../lib/execution-contract.mjs';
@@ -9,7 +10,7 @@ const fixture = (full=false) => {
  report.screenshots=(full?[320,390,640,768,1024,1440]:[320,390,1440]).map(width=>({width,height:900,surface:'/',path:'qa/visual-'+width+'.png'}));
  report.screenshots.push({width:844,height:390,surface:'/',path:'qa/visual-landscape.png'});
  for(const row of report.dimensions)Object.assign(row,{status:'pass',element:'Fixture '+row.id,observation:'Synthetic observation for validator tests only',rationale:'Synthetic source and reader task',action:'Retain fixture',screenshots:[report.screenshots[0].path,report.screenshots.find(s=>s.width===1440).path]});
- return report;
+ return attachMobileFixture(report);
 };
 const check=(r,full=false)=>validateAntiGeneric(r,{expectedProject:'test/client',expectedCommit:'c'.repeat(40),full});
 const has=(r,code,full=false)=>check(r,full).some(i=>i.code===code);
@@ -21,7 +22,7 @@ test('blank or malformed reports fail closed, with twelve required dimensions',(
 test('full designs require six widths and landscape; scoped work needs three widths and landscape',()=>{
  assert.deepEqual(check(fixture(true),true),[]);
  assert.ok(has(fixture(),'audit-viewport',true));
- const r=fixture();r.screenshots.pop();assert.ok(has(r,'audit-viewport'));
+ const r=fixture();r.screenshots=r.screenshots.filter(s=>!(s.height<=500&&s.width>s.height));assert.ok(has(r,'audit-viewport'));
 });
 test('every dimension is required and any unresolved or untested finding blocks release',()=>{
  for(const status of ['needs-work','critical','not-tested','not-applicable','fail']){

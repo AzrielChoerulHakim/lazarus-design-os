@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {attachMobileFixture} from './fixtures/mobile.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -49,6 +50,8 @@ function fixture(t,full=false){
   for(const p of design.qa.mobileInspections.map(s=>s.path))write(p);
   write('design-contract.json',design);
  }
+ attachMobileFixture(report,design);
+ for(const shot of report.screenshots)write(shot.path);
  const save=()=>{write('execution-plan.json',record);write(ANTI_GENERIC_PATH,report);};
  save();
  const run=()=>spawnSync(process.execPath,[cli,'check',path.join(root,'execution-plan.json'),'--stage','release'],{encoding:'utf8'});
@@ -63,6 +66,8 @@ test('scoped release requires a valid structured report and safe existing screen
  const shot=f.report.screenshots[0].path;fs.unlinkSync(path.join(f.root,shot));f.fail(/ENOENT|Missing/);
  fs.symlinkSync(cli,path.join(f.root,shot));f.fail(/unsafe artifact/i);
  fs.unlinkSync(path.join(f.root,shot));f.write(shot,'Fake screenshot text file');f.fail(/format mismatch/);f.write(shot);f.pass();
+ f.report.mobile.states[0].status='not-tested';f.save();f.fail(/mobile-failed/);
+ f.report.mobile.states[0].status='pass';f.save();f.pass();
  f.report.dimensions[0].status='critical';f.save();f.fail(/audit-status/);
 });
 test('full design release accepts legitimate post-review audit metadata without exempting runtime changes',t=>{

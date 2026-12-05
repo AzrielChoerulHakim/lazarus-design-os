@@ -119,5 +119,16 @@
       "action": "",
       "screenshots": []
     }
-  ]
+  ],
+  "mobile": {
+    "schemaVersion": 1,
+    "device": {
+      "mode": "",
+      "details": "",
+      "limitations": ""
+    },
+    "sections": [],
+    "inspections": [],
+    "states": []
+  }
 }

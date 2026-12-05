@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {attachMobileFixture} from './fixtures/mobile.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { DIRECTION_IDS, validateDirectionCatalogue } from '../lib/visual-direction-lock.mjs';
@@ -49,6 +50,7 @@ test('release blocks missing, failed and unsafe evidence; motion checks are addi
  const audit=createAntiGenericReport();Object.assign(audit,{project:r.project.repository,commit:r.qa.commit,scope:'Synthetic fixture',reviewer:'Fixture',environment:'Fixture',comparison:{status:'unavailable',notes:'Fixture has no prior work'}});
  audit.screenshots=[320,390,1440,844].map(width=>({width,height:width===844?390:900,surface:'/',path:'qa/screen-'+width+'.png'}));
  for(const row of audit.dimensions)Object.assign(row,{status:'pass',element:row.id,observation:'Fixture only',rationale:'Fixture only',action:'Fixture only',screenshots:[audit.screenshots[0].path]});
+ attachMobileFixture(audit);
  r.qa.checks.find(c=>c.id==='anti-generic').evidence=ANTI_GENERIC_PATH;
  assert.deepEqual(validate(r,{stage:'release',antiGeneric:audit}),[]);
  r.qa.checks[0].evidence='qa/../src/a.js';assert.ok(validate(r,{stage:'release'}).some(e=>e.code==='evidence'));

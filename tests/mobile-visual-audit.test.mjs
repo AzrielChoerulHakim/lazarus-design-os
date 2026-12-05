@@ -30,6 +30,8 @@ test('geometry probe records seven viewport screenshots and explicit manual-revi
     assert.equal(result.viewports.length, 7);
     assert.ok(result.viewports.every(v => v.status === 'manual-review-required'));
     assert.equal(result.viewports.find(v => v.width === 320).sectionShots.length, 2);
+    assert.equal(result.viewports.find(v => v.width === 320).normalSamples.length, 5);
+    assert.ok(result.viewports.find(v=>v.width===390).normalSamples.every(s=>fs.existsSync(s.screenshot)));
     assert.ok(fs.existsSync(path.join(out, '320-section-0-opening.png')));
   } finally { fs.rmSync(root, { recursive:true, force:true }); }
 });
