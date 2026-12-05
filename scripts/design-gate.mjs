@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createContract, validateContract, artifactPaths, safeRelativePath } from '../lib/design-contract.mjs';
+import { validateExecution } from '../lib/execution-contract.mjs';
+import { ANTI_GENERIC_PATH } from '../lib/anti-generic-contract.mjs';
+import { verifyAuditArtifacts } from '../lib/anti-generic-evidence.mjs';
 
 const args = process.argv.slice(2);
 const help = `Lazarus Design Gate (Node 22+)\n\n  node scripts/design-gate.mjs init /path/to/client/design-contract.json\n  node scripts/design-gate.mjs check /path/to/client/design-contract.json --stage brief|design|release [--root /client] [--commit FULL_SHA] [--json]\n\nArtifact paths are relative to --root (default: contract directory).\nBrief checks decisions; design adds type artifacts; release adds recorded QA.\nThis checks evidence completeness, not originality or WCAG conformance.`;
@@ -25,7 +28,7 @@ try {
     if (seen.has(option)) throw new Error(`Repeated option: ${option}`);
     seen.add(option);
     if (option === '--json') options.json = true;
-    else if (['--stage', '--root', '--commit'].includes(option)) {
+    else if (['--stage', '--root', '--commit', '--execution-record'].includes(option)) {
       const value = args.shift();
       if (!value || value.startsWith('--')) throw new Error(`Missing value for ${option}`);
       options[option.slice(2)] = value;
@@ -49,6 +52,21 @@ try {
     const artifacts = new Set(artifactPaths(data, options.stage)
       .filter(p => /\.(?:png|jpe?g|webp|pdf|md|txt|log|json)$/i.test(p))
       .map(p => path.relative(repoRoot, path.resolve(root, p)).split(path.sep).join('/')));
+    // Integrated release: exempt only the validated execution record and its QA artifacts.
+    if(options['execution-record']){
+      const execPath=fs.realpathSync(options['execution-record']);
+      if(path.dirname(execPath)!==repoRoot||!execPath.endsWith('.json')||fs.statSync(execPath).size>1024*1024)throw new Error('Execution record must be a root JSON file');
+      const record=JSON.parse(fs.readFileSync(execPath,'utf8'));
+      const auditPath=fs.realpathSync(path.join(repoRoot,ANTI_GENERIC_PATH));
+      if(!auditPath.startsWith(repoRoot+path.sep)||fs.statSync(auditPath).size>1024*1024)throw new Error('Unsafe anti-generic report');
+      const audit=JSON.parse(fs.readFileSync(auditPath,'utf8'));
+      if(record?.task?.type!=='new-design'||record?.qa?.commit!==expectedCommit||path.resolve(repoRoot,record?.visual?.designContract||'')!==path.resolve(file)||validateExecution(record,{stage:'release',design:data,antiGeneric:audit}).length)throw new Error('Invalid integrated execution record');
+      artifacts.add(path.relative(repoRoot,execPath).split(path.sep).join('/'));
+      artifacts.add(ANTI_GENERIC_PATH);
+      verifyAuditArtifacts(repoRoot,audit);
+      for(const shot of audit.screenshots)artifacts.add(shot.path);
+      for(const check of record.qa.checks.filter(c=>c.status==='pass'))artifacts.add(check.evidence);
+    }
     const changed = git('diff', '--name-only', expectedCommit).split('\n').filter(Boolean);
     const untracked = git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean);
     const contractRelative = path.relative(repoRoot, path.resolve(file)).split(path.sep).join('/');

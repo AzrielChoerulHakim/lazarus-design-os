@@ -10,6 +10,8 @@ Design OS is a skill integration for coding agents, not a website product. Begin
 ## Official execution SOP (2026-12-05)
 **Start every coding task with [Execution SOP](docs/EXECUTION_SOP.md)** and the [locked seven visual directions](data/visual-directions.json). The execution gate classifies work, checks scope, prevents unauthorized direction changes, routes skills and requires source-bound QA. Existing design/scroll/reference validators remain in force for relevant tasks; scoped fixes do not restart full design exploration. Use `node scripts/execution-gate.mjs catalog`, `init /client/execution-plan.json` and `check /client/execution-plan.json --stage plan|release`. The concept explorer below is a historical design research instrument, not a second official catalogue.
 
+**Mandatory visual release gate:** for UI/motion tasks, use [the structured anti-generic audit](docs/ANTI_GENERIC_AUDIT.md), [template](templates/anti-generic.json), and official execution release gate. All twelve dimensions must pass with actual screenshot evidence; no numeric aesthetic score or fabricated review.
+
 ## Why it exists
 Most AI-generated websites fail through **structural sameness** as well as visual sameness: identical hero → cards → CTA sequences, default typography, decorative scroll effects, interchangeable copy, and no evidence of the client's identity. Different colors are not different creative directions. This repository turns research, design principles, technique references, and QA into a repeatable workflow.
 

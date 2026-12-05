@@ -13,3 +13,6 @@ The product is the agent's skill integration and executable decision system. Lab
 | 07 | Plugin orchestration | Contextual skill routing, conflict resolution and unavailable-tool handling |
 | 08 | Engineering and release | Scope, red-green tests, security, source-bound QA, CI and rollback rules |
 Execute one phase at a time. Record test output, actual commit and unresolved issues. Do not promote an unverified change as ready. No new visual families without owner authorization. Historical demos and research are not active instructions. The repository does not automatically install skills into all agent hosts; load or read the pinned entrypoint explicitly.
+
+## Baseline verification
+Phase 01 at `e2440af85835bc70a84c8e5c87b548a7ecbdec70`: [Verify Design OS succeeded](https://github.com/AzrielChoerulHakim/lazarus-design-os/actions/runs/47544789643). Phase 02 introduces the structured evidence gate; check its exact CI run before starting phase 03.

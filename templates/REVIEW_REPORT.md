@@ -60,6 +60,10 @@ Unresolved visual overlap, clipping and horizontal scroll:
 Optional geometry probe findings and manually adjudicated false positives:
 
 ## Anti-generic critique
+Mandatory machine-readable record: `qa/anti-generic.json` (all twelve dimensions, screenshot paths, project and reviewed SHA). The narrative below can refer to that record rather than duplicating it.
+Palette and role rationale:
+Purpose/noise removals:
+SVG/illustration provenance and purpose:
 Identity swap:
 Structural skeleton:
 Dominant visual decisions and reasons:

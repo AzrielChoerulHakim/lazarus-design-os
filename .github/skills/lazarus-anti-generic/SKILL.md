@@ -18,5 +18,7 @@ Read repo root `AGENTS.md`, `DESIGN.md`, `docs/WORKFLOW.md`, `docs/TYPOGRAPHY_SY
 ## During implementation
 Build for real content, responsive interaction, clear focus states, screen-reader-friendly semantics and reduced motion. Avoid filler work, meaningless animations and copied visual compositions. Implement every visible CTA.
 
-## Review
+## Review (mandatory release gate)
+Copy `templates/anti-generic.json` to the target repo's `qa/anti-generic.json`. Inspect the actual implementation, including the twelve dimensions in `docs/ANTI_GENERIC_AUDIT.md`: identity, structure, palette, purpose/noise, typography, SVG/illustration, asset rights, motion, cohesion, usability, voice and mobile. Capture required desktop/mobile views, record concrete findings/rationale and disposition, correct failures, and re-inspect at the reviewed commit. Reference existing QA screenshots rather than duplicating them. All dimensions must pass. Missing/untested/failing reports block the official execution gate; no subjective score or file-only check is an artistic certification. Scoped revisions preserve approved identity and assess affected surfaces, without restarting full new-design discovery.
+
 Run the separate typography gate: font licensing, longest true text, 320px/200% resize/reflow, contrast, text spacing overrides, language, font failure and active/focus states. Inspect actual rendering and use Identity Swap, Structural Skeleton, Rationale and Blind Perception tests. Cite observed evidence. Document what was tested and where. A website looking “Apple-like” is not a shortcut to quality.

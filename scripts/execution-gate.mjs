@@ -5,6 +5,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createExecutionPlan, validateExecution } from '../lib/execution-contract.mjs';
 import { validateDirectionCatalogue } from '../lib/visual-direction-lock.mjs';
+import { ANTI_GENERIC_PATH } from '../lib/anti-generic-contract.mjs';
+import { verifyAuditArtifacts } from '../lib/anti-generic-evidence.mjs';
+import { artifactPaths, safeRelativePath } from '../lib/design-contract.mjs';
 const [command,file,...args]=process.argv.slice(2);
 const help='Usage: execution-gate.mjs catalog | init FILE | check FILE [--stage plan|release]';
 const git=(root,...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
@@ -30,7 +33,13 @@ try{
      designPath=inside(root,data.visual.designContract);
      design=JSON.parse(fs.readFileSync(designPath,'utf8'));
    }
-   const issues=validateExecution(data,{stage,design});
+   let antiGeneric=null;
+   if(stage==='release'&&Array.isArray(data?.qa?.checks)&&data.qa.checks.some(c=>c?.id==='anti-generic'&&c.status==='pass'&&c.evidence===ANTI_GENERIC_PATH)){
+     const auditPath=inside(root,ANTI_GENERIC_PATH);
+     if(fs.statSync(auditPath).size>1024*1024)throw new Error('Anti-generic report exceeds 1 MiB');
+     antiGeneric=JSON.parse(fs.readFileSync(auditPath,'utf8'));
+   }
+   const issues=validateExecution(data,{stage,design,antiGeneric});
    if(issues.length){console.error(JSON.stringify({stage,status:'incomplete',issues},null,2));process.exitCode=1;}
    else{
      if(stage==='release'){
@@ -39,6 +48,13 @@ try{
        if(git(root,'rev-parse',reviewed+'^{commit}')!==reviewed||git(root,'rev-parse',base+'^{commit}')!==base)throw new Error('Pinned commits unavailable');
        git(root,'merge-base','--is-ancestor',base,reviewed);
        const evidence=new Set(data.qa.checks.filter(c=>c.status==='pass').map(c=>c.evidence));
+       if(antiGeneric){verifyAuditArtifacts(root,antiGeneric);for(const s of antiGeneric.screenshots)evidence.add(s.path);}
+       // Full-design QA can reuse existing declared screenshots/reports; do not exempt type specs or runtime source.
+       if(designPath){
+         const designRelative=path.relative(root,designPath).split(path.sep).join('/');
+         evidence.add(designRelative);
+         for(const p of artifactPaths(design,'release'))if(safeRelativePath(p)&&p.startsWith('qa/')&&/\.(md|txt|log|json|png|jpe?g|webp|pdf)$/i.test(p))evidence.add(p);
+       }
        for(const p of evidence)inside(root,p);
        const recordPath=path.relative(root,absolute).split(path.sep).join('/');
        const exempt=p=>p===recordPath||evidence.has(p);
@@ -50,7 +66,7 @@ try{
      }
      if(designPath){
        const options=[fileURLToPath(new URL('./design-gate.mjs',import.meta.url)),'check',designPath,'--root',root,'--stage',stage==='release'?'release':'design'];
-       if(stage==='release')options.push('--commit',data.qa.commit);
+       if(stage==='release')options.push('--commit',data.qa.commit,'--execution-record',absolute);
        const result=spawnSync(process.execPath,options,{stdio:'inherit'});
        if(result.error||result.status!==0)throw new Error('Client design gate did not pass');
      }

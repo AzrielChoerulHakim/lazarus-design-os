@@ -50,6 +50,9 @@ No invented personal speech, ungrounded credentials, tone switches, or unapprove
 ## Typography-specific release blockers
 Essential words clipped or illegible; 200% enlargement loses information; reflow requires horizontal reading of ordinary prose; WCAG AA text contrast fails; license or fallback is unknown; artificially tiny captions conceal genuine evidence. Follow [Typography QA](docs/TYPOGRAPHY_QA.md). Apple-native 11pt/44pt tips are not CSS pixel mandates.
 
+## Mandatory anti-generic release gate
+For any UI or motion task, use the [structured audit](docs/ANTI_GENERIC_AUDIT.md) and [report template](templates/anti-generic.json). Record all twelve dimensions against actual render evidence in `qa/anti-generic.json`; the official execution gate blocks absent, incomplete, stale or failing audits. Do not claim visual approval from code alone. Existing identities and approved palette remain binding for scoped fixes. The gate does not require unrelated redesign or seven proposals.
+
 ## Generic-default failure modes
 Interchangeable headlines; centered hero + two CTAs + repeated rounded cards; all-caps eyebrow labels everywhere; arbitrary 01/02/03 numbering; random blur, glow or glass; identical fade-up on every section; repeated portfolio cards with invented accomplishments; scroll-jacking; changing fonts/colors without changing underlying page anatomy.
 

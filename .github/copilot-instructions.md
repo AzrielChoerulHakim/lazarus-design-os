@@ -11,3 +11,5 @@ Scrolling architecture: consult [Scroll Systems](../docs/SCROLL_SYSTEMS.md), [Sc
 Principles: client-specific identity and information architecture; no default hero/card/CTA scaffold; no copied Apple look; meaningful motion only; verified content; accessibility and responsive testing; no false claims of viewing source assets. Refer to [docs/SKILL_REGISTRY.md](../docs/SKILL_REGISTRY.md) for optional external reading.
 
 Use the v4 [originality protocol](../docs/ORIGINALITY_PROTOCOL.md) and [design contract](../docs/DESIGN_CONTRACT.md). Run the brief/design/release gates on the client's actual contract. Cite verified evidence for decisions; compare skeletons before implementation; inspect the first substantial rendered section. A green gate checks records, not artistic originality. Never reuse the studio's surrealist identity as a default client style.
+
+For every UI/motion release complete `qa/anti-generic.json` using `templates/anti-generic.json` and `docs/ANTI_GENERIC_AUDIT.md`. All twelve dimensions require concrete rendered evidence; a plain pass note or standalone design gate cannot approve release.

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "project": "",
+  "commit": "",
+  "scope": "",
+  "reviewer": "",
+  "environment": "",
+  "comparison": {
+    "status": "not-tested",
+    "notes": ""
+  },
+  "screenshots": [],
+  "dimensions": [
+    {
+      "id": "identity",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "structure",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "palette",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "purpose-noise",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "typography",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "svg-illustration",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "asset-rights",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "motion",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "cohesion",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "usability",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "voice",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    },
+    {
+      "id": "mobile",
+      "status": "not-tested",
+      "element": "",
+      "observation": "",
+      "rationale": "",
+      "action": "",
+      "screenshots": []
+    }
+  ]
+}

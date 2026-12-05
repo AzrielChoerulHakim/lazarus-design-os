@@ -14,6 +14,7 @@ jobs:
       - run: node scripts/check-atlas.mjs
       - run: node --test tests/design-contract.test.mjs
       - run: node --test tests/execution-contract.test.mjs
+      - run: node --test tests/anti-generic-contract.test.mjs tests/anti-generic-release.test.mjs
       - run: node --check scripts/execution-gate.mjs
       - run: node --check scripts/mobile-visual-audit.mjs
       - run: node --check scripts/check-type-lab-browser.mjs

@@ -10,20 +10,34 @@
 - Completed **[TYPE_SPEC](../templates/TYPE_SPEC.md)** with three grayscale, same-copy type specimens for the selected direction, verified font rights and fallbacks.
 - Evidence from **[Typography QA](TYPOGRAPHY_QA.md)**: 200% text resize, 320px-equivalent reflow, text-spacing override, measured contrast, language/longest-title behavior and font-blocked mode.
 
-## Seven dimensions: editorial rubric
-Give each a descriptive assessment (**strong / needs work / critical**) and cite an observed element. The assessment is qualitative, not a scientifically calibrated score.
+## Mandatory structured release gate
+
+For every new design, visual revision, or task changing UI/motion, complete `qa/anti-generic.json` using [the blank template](../templates/anti-generic.json). The official execution gate requires this report, not a generic `pass` note. Bind it to the exact `project.repository` and `qa.commit`, describe the inspected scope, reviewer and actual browser/device environment. Each required dimension records a concrete element or surface, observed behavior/appearance, source or audience-task rationale, disposition (what was retained, removed or corrected), and references to actual declared screenshot paths. All twelve dimensions must pass; `needs-work`, `critical`, `not-tested`, missing or duplicate dimensions block release. No average score can compensate for a failure. Inspect absence explicitly for unused SVG or motion, rather than marking the dimension N/A. Never fabricate a review or compare imaginary projects.
+
+For full design record 320/390/640/768/1024/1440 CSS px plus short landscape (height ≤500 px); scoped UI/motion tasks record at least 320/390/1440 and short landscape, covering affected surfaces and adjacent flows. Reuse genuine QA screenshots under `qa/` rather than recapturing them for the report. Every screenshot entry has `width`, `height`, `surface` (route/section/state) and a unique `path`; dimensions reference those paths. Evidence must exist, stay within the client repo, and have a matching PNG/JPEG/WebP file header; capture after committing implementation. The header check does not authenticate the capture or decode its pixels. Report `comparison.status` as `observed` or `unavailable` with concrete notes. Missing prior projects/independent reviewers are disclosed, not a reason to invent evidence. Set the execution plan check `id: anti-generic`, `status: pass`, `evidence: qa/anti-generic.json` only after actual review and correction. Run `node scripts/execution-gate.mjs check /client/execution-plan.json --stage release`. Pure nonvisual maintenance does not trigger this visual gate. The existing design/typography/mobile gates remain additive. A green structured record cannot prove artistic merit, screenshot authenticity or accessibility.
+
+## Twelve dimensions: editorial rubric
+Use the IDs below in the report. Assess actual rendered decisions; stop on unresolved `needs-work`, `critical` or `not-tested`.
 
 | Dimension | Strong evidence | Critical failure |
 |---|---|---|
-| Identity specificity | Layout and language follow verified personal work | Swap the name and the site fits anyone |
-| Information architecture | Page anatomy follows audience tasks | Universal hero → cards → CTA regardless of content |
-| Typography | Same-copy specimen comparison; content-driven type roles; verified font rights, measure, optical spacing, responsive/zoom/fallback QA | Big serif + micro-mono preset; cramped labels, missing glyphs, contrast failure, content clipping |
-| Asset authorship | Meaningful, licensed real imagery / documents | Fake credentials, stock cliché, copied artwork |
-| Interaction purpose | Feedback or meaningful narrative; interruptible | Decorative fades everywhere; scroll blocked |
-| Cohesion | Typographic/image/motion system connected | Attractive fragments that don't make a whole |
-| Usability/craft | Tested devices, keyboard, zoom, motion | Layout overlap, clipped text, dead actions |
-| Tone of voice | Natural, grounded diction and consistent pronouns supported by the reader and client's source material | Generic AI slogans, invented client speech or unsupported professional claims |
-| Mobile visual integrity | Intentional small-screen composition, every section observed at 320/390, art kept clear of content | Illustrations hide headings, clipped CTA, collapsed nav, collisions during motion |
+| `identity` — identity specificity | Layout and language follow verified personal work | Swap the name and the site fits anyone |
+| `structure` — information architecture | Page anatomy follows audience tasks | Universal hero → cards → CTA regardless of content |
+| `typography` — typography | Same-copy specimen comparison; content-driven type roles; verified font rights, measure, optical spacing, responsive/zoom/fallback QA | Big serif + micro-mono preset; cramped labels, missing glyphs, contrast failure, content clipping |
+| `asset-rights` — asset authorship | Meaningful, licensed real imagery / documents | Fake credentials, stock cliché, copied artwork |
+| `motion` — interaction purpose | Feedback or meaningful narrative; interruptible | Decorative fades everywhere; scroll blocked |
+| `cohesion` — cohesion | Typographic/image/motion system connected | Attractive fragments that don't make a whole |
+| `usability` — usability/craft | Tested devices, keyboard, zoom, motion | Layout overlap, clipped text, dead actions |
+| `voice` — tone of voice | Natural, grounded diction and consistent pronouns supported by the reader and client's source material | Generic AI slogans, invented client speech or unsupported professional claims |
+| `mobile` — mobile visual integrity | Intentional small-screen composition, every section observed at 320/390, art kept clear of content | Illustrations hide headings, clipped CTA, collapsed nav, collisions during motion |
+| `palette` — chromatic identity | Surface, text, accent and state roles tied to source/reader; contrast and imagery coherent | Studio-default cream, purple gradient, or other recycled palette without purpose |
+| `purpose-noise` — intentional design | Every decorative and functional element serves content, reading, interaction or specific artistic thesis | Filler labels, empty cards, random outlines, arrows, gratuitous glows or meaningless numbers |
+| `svg-illustration` — visual authorship | Purposeful geometry/illustration, style consistency, clear provenance, responsive placement, accessible semantic treatment | Generic blobs, waves, circuit lines, random icons, copied art or visual clutter without justification |
+
+## Chromatic and illustration adversarial checks
+- Compare dominant surfaces, accents, text roles, contrast and states against the actual client identity and available previous work. For new design follow the three chromatic hypotheses in AGENTS.md (quick color studies, not three website concepts); for scoped edits retain approved palette unless authorized. No color is inherently generic; unexplained repetition is the failure.
+- Remove each decoration, SVG, illustration, label or effect in a temporary review state. If nothing meaningful is lost, remove it unless its client-specific artistic role is demonstrable. Inspect asset provenance, meaningful alternative text or decorative aria-hidden treatment, and mobile placement. Do not ban SVG, illustration, minimalism, cards, or gradients as categories.
+- Compare typography after replacing fonts and removing colors: verify content-driven reading order, distinct role hierarchy, measure and genuine client voice. Use the existing type QA; do not create a universal typography preset.
 
 ## Four adversarial tests
 1. **Identity Swap:** hide name, logo and portrait. Is the profession *and the individual work* still present in the experience?
