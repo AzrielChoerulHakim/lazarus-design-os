@@ -19,7 +19,11 @@ const fixture = () => {
 };
 test('catalogue is exactly the seven approved directions, in order', () => {
  assert.deepEqual(ids, ['foreshore','halfmile','ninth-meridian','cullet','mode','pencil-sketch','orbit-timeline']);
- assert.equal(catalogue.directions[4].name,'MØDE');
+ assert.deepEqual(catalogue.directions.map(d=>d.name), ["Storybook Kartun","Halfmile","Ninth Meridian","Cullet","MØDE","Pencil Sketch Loader","Orbit Timeline"]);
+ assert.deepEqual(catalogue.directions.map(d=>d.repository), ["AzrielChoerulHakim/LAZARUS_StorybookCartoon","AzrielChoerulHakim/LAZARUS_Halfmile","AzrielChoerulHakim/LAZARUS_Ninthmeridian","AzrielChoerulHakim/LAZARUS_Cullet","AzrielChoerulHakim/LAZARUS_Mode","AzrielChoerulHakim/LAZARUS_Pencilsketchloader","AzrielChoerulHakim/LAZARUS_Orbittimeline"]);
+ assert.deepEqual(catalogue.directions.map(d=>d.preview), ["https://lazarus-foreshore.vercel.app/","https://lazarus-halfmile.vercel.app/","https://lazarus-ninthmeridian.vercel.app/","https://lazarus-cullet.vercel.app/","https://lazarus-mode.vercel.app/","https://lazarus-pencilsketchloader.vercel.app/","https://lazarus-orbittimeline.vercel.app/"]);
+ assert.ok(catalogue.directions.every(d=>/^[a-f0-9]{40}$/.test(d.revision)));
+ assert.equal(catalogue.directions[0].route,'desain/foreshore.html'); // Legacy gallery route, not the old Foreshore family.
  assert.ok(catalogue.directions.every((d,i)=>d.order===i+1&&d.route==='desain/'+d.id+'.html'&&d.fallback));
 });
 test('malformed, blank and unauthorized direct-main records fail closed', () => {
@@ -82,6 +86,10 @@ test('locked catalogue rejects additions, reordering, renamed identities, altere
   c=>c.directions.push({...c.directions[0],id:'eighth'}),
   c=>c.directions.reverse(),
   c=>c.directions[0].name='Renamed',
+  c=>c.directions[0].name='Foreshore',
+  c=>c.directions[0].repository='other/repo',
+  c=>c.directions[0].preview='https://example.com/',
+  c=>c.directions[0].revision='main',
   c=>c.directions[0].route='desain/other.html',
   c=>c.directions[0].fallback='',
   c=>c.source.repository='other/repo',

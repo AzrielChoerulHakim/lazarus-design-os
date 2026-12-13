@@ -3,7 +3,7 @@
   "policy": "locked-seven; only owner-authorized changes may alter membership, names or order",
   "source": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "commit": "4449c6d469da5045dc083ef798000ec9453e7c85",
+    "commit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
     "landingPath": "index.html",
     "section": "desain",
     "site": "https://azrielchoerulhakim.github.io/lazarusdev/"
@@ -11,13 +11,16 @@
   "directions": [
     {
       "id": "foreshore",
-      "name": "Foreshore",
+      "name": "Storybook Kartun",
       "order": 1,
-      "character": "Technical environment / evidence",
-      "mechanism": "Procedural field and meaningful data instruments",
-      "use": "Data, research, analytical portfolios",
-      "fallback": "Semantic data and static field; no fictitious telemetry",
-      "route": "desain/foreshore.html"
+      "character": "Illustrated storybook world / handcrafted crayon narrative",
+      "mechanism": "Sequential illustrated scenes with a recurring character and a readable portfolio journey",
+      "use": "Illustration, creative portfolios, children's brands, narrative-led services",
+      "fallback": "Static illustrations, semantic reading order and direct navigation; no character or motion dependency",
+      "route": "desain/foreshore.html",
+      "repository": "AzrielChoerulHakim/LAZARUS_StorybookCartoon",
+      "revision": "85cba80cd9d08c47c83885749da9e2aa576dedab",
+      "preview": "https://lazarus-foreshore.vercel.app/"
     },
     {
       "id": "halfmile",
@@ -27,7 +30,10 @@
       "mechanism": "Scroll-synchronized route and stages",
       "use": "Processes, logistics, journeys, services",
       "fallback": "Linear steps and direct access; no forced scroll",
-      "route": "desain/halfmile.html"
+      "route": "desain/halfmile.html",
+      "repository": "AzrielChoerulHakim/LAZARUS_Halfmile",
+      "revision": "1570ff7cb77b96a45c5c6bfc3464879b338a6b1b",
+      "preview": "https://lazarus-halfmile.vercel.app/"
     },
     {
       "id": "ninth-meridian",
@@ -37,7 +43,10 @@
       "mechanism": "Frame expansion and aperture/iris reveal",
       "use": "Photography, architecture, image-led work",
       "fallback": "Visible images and captions without motion",
-      "route": "desain/ninth-meridian.html"
+      "route": "desain/ninth-meridian.html",
+      "repository": "AzrielChoerulHakim/LAZARUS_Ninthmeridian",
+      "revision": "2c35d33fcd0fb8b468793ff502bf76a1a83128be",
+      "preview": "https://lazarus-ninthmeridian.vercel.app/"
     },
     {
       "id": "cullet",
@@ -47,7 +56,10 @@
       "mechanism": "Shared progress drives contour, curve and readout",
       "use": "Craft, process, fabrication, graphic design",
       "fallback": "Readable stages and manual controls; no invented measurements",
-      "route": "desain/cullet.html"
+      "route": "desain/cullet.html",
+      "repository": "AzrielChoerulHakim/LAZARUS_Cullet",
+      "revision": "b9a92b86182b02624da1dd3d7231e89e93cb2bc0",
+      "preview": "https://lazarus-cullet.vercel.app/"
     },
     {
       "id": "mode",
@@ -57,7 +69,10 @@
       "mechanism": "Media-led collection and explicit modal state",
       "use": "Creative collections, products, editorial portfolios",
       "fallback": "Poster or static gallery, keyboard and focus handling",
-      "route": "desain/mode.html"
+      "route": "desain/mode.html",
+      "repository": "AzrielChoerulHakim/LAZARUS_Mode",
+      "revision": "3bd77c96f1b4e4cc72378ef440e3a879781f35c9",
+      "preview": "https://lazarus-mode.vercel.app/"
     },
     {
       "id": "pencil-sketch",
@@ -67,7 +82,10 @@
       "mechanism": "Draw actual layout geometry; content-first transition",
       "use": "Architecture, illustration, making",
       "fallback": "Immediate content; no artificial loading delay",
-      "route": "desain/pencil-sketch.html"
+      "route": "desain/pencil-sketch.html",
+      "repository": "AzrielChoerulHakim/LAZARUS_Pencilsketchloader",
+      "revision": "36d72ea13433e811b15991c1ae098f6218feb6c0",
+      "preview": "https://lazarus-pencilsketchloader.vercel.app/"
     },
     {
       "id": "orbit-timeline",
@@ -77,7 +95,10 @@
       "mechanism": "Click and scroll share a single chapter state",
       "use": "Milestones, professional histories, narratives",
       "fallback": "Linear semantic chronology and direct chapter navigation",
-      "route": "desain/orbit-timeline.html"
+      "route": "desain/orbit-timeline.html",
+      "repository": "AzrielChoerulHakim/LAZARUS_Orbittimeline",
+      "revision": "ee22d32716dea3ea44a31ce6e7c0164d66ca5b6b",
+      "preview": "https://lazarus-orbittimeline.vercel.app/"
     }
   ]
 }
