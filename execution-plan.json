@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarus-design-os",
+    "baseCommit": "69e51defaf29bdd3b6aa9fb408a36fd3d22be479",
+    "osRevision": "69e51defaf29bdd3b6aa9fb408a36fd3d22be479"
+  },
+  "task": {
+    "type": "feature",
+    "objective": "Test external photo acquisition and video encoding on isolated runner",
+    "surfaces": [
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "labs/cinematic/",
+      ".github/workflows/cinematic-lab.yml",
+      "execution-plan.json"
+    ],
+    "preserve": [
+      "main and website",
+      "locked visual catalogue",
+      "existing CI"
+    ],
+    "acceptance": [
+      "Read-only branch-scoped workflow",
+      "At least six decodable distinct attributed photos",
+      "H.264 MP4 and probe artifact",
+      "Reject restricted licenses and unexpected hosts"
+    ]
+  },
+  "visual": {
+    "directionId": "",
+    "existingIdentity": "",
+    "priorDirectionId": "",
+    "rationale": "Infrastructure proof, not UI or approved creative output",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Scope and authorization",
+      "basis": "Pinned master, AGENTS, SOP, orchestration and release protocol read",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "loaded",
+      "reason": "Focused implementation and regression cases",
+      "basis": "TDD skill read; runner tests planned, local red-green not observed",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect source and runner",
+      "basis": "GitHub Actions and ref reads discovered",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Isolated branch commit",
+      "basis": "Repository read and branch creation confirmed",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarus-design-os",
+          "authorization": "User explicitly requested dedicated branch in Lazarus Design OS"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "branch",
+    "authorization": "User requested isolated lab branch only"
+  },
+  "qa": {
+    "commit": "",
+    "environment": "GitHub-hosted runner planned",
+    "checks": [],
+    "limitations": [
+      "No local pinned checkout or preimplementation gate; plan gate scheduled in CI.",
+      "Final creative film, rights review, independent review and full release gate not yet performed."
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Network failure",
+        "mitigation": "Bounded requests and explicit minimum count"
+      },
+      {
+        "risk": "Unclear rights",
+        "mitigation": "License allowlist and manual review before publication"
+      },
+      {
+        "risk": "Main or deployment changes",
+        "mitigation": "Branch-only trigger and read-only token"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "69e51defaf29bdd3b6aa9fb408a36fd3d22be479",
+      "procedure": "Revert lab commit on branch or abandon branch.",
+      "trigger": "Unexpected side effects or unacceptable acquisition",
+      "dataRecovery": "No production data mutation; artifacts expire."
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Focused unit tests and live proof planned; red-green not observed.",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "Fixed hosts, redirect refusal, byte limits, read-only CI, no secrets; no final rights clearance.",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}

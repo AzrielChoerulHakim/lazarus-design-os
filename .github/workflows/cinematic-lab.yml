@@ -1,0 +1,48 @@
+name: Cinematic asset and render lab
+on:
+  push:
+    branches: [lab/cinematic-production]
+    paths:
+      - 'labs/cinematic/**'
+      - '.github/workflows/cinematic-lab.yml'
+      - 'execution-plan.json'
+permissions:
+  contents: read
+concurrency:
+  group: cinematic-lab
+  cancel-in-progress: true
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate plan against pinned OS
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/os-pin" 69e51defaf29bdd3b6aa9fb408a36fd3d22be479
+          node "$RUNNER_TEMP/os-pin/scripts/execution-gate.mjs" check "$GITHUB_WORKSPACE/execution-plan.json" --stage plan
+      - name: Regression tests
+        run: python3 -m unittest discover -s labs/cinematic -v
+      - name: FFmpeg availability
+        run: command -v ffmpeg && command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Acquire assets and render
+        run: python3 labs/cinematic/pipeline.py --out cinematic-output
+      - name: Save proof and provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-proof
+          path: |
+            cinematic-output/assets/
+            cinematic-output/manifest.json
+            cinematic-output/ATTRIBUTION.md
+            cinematic-output/matchcut-proof.mp4
+            cinematic-output/ffprobe.json
+          if-no-files-found: warn
+          retention-days: 7
