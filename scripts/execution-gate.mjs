@@ -10,7 +10,8 @@ import { verifyAuditArtifacts } from '../lib/anti-generic-evidence.mjs';
 import { artifactPaths } from '../lib/design-contract.mjs';
 import { validateTypographyPlan } from '../lib/typography-engine.mjs';
 import { inspectReferenceExecution } from '../lib/reference-execution.mjs';
-import { validateOrchestration } from '../lib/plugin-orchestration.mjs';
+import { validateAgency } from '../lib/agency-contract.mjs';
+import { requiredRoles, validateOrchestration } from '../lib/plugin-orchestration.mjs';
 import { verifyReleaseSource, verifiedArtifact, safeQAPath, git as checkedGit } from '../lib/release-source.mjs';
 import { validateEngineering } from '../lib/engineering-contract.mjs';
 const [command,file,...args]=process.argv.slice(2);
@@ -52,6 +53,8 @@ try{
    const issues=validateExecution(data,{stage:validationStage,design,antiGeneric,predeploy});
    const routingRegistry=JSON.parse(fs.readFileSync(new URL('../data/plugin-routes.json',import.meta.url),'utf8'));
    issues.push(...validateOrchestration(data,routingRegistry));
+   const agentRegistry=JSON.parse(fs.readFileSync(new URL('../data/agent-registry.json',import.meta.url),'utf8'));
+   issues.push(...validateAgency(data,agentRegistry,routingRegistry,{stage:validationStage,required:requiredRoles(data)}));
    const engineering=validateEngineering(data,{stage});
    issues.push(...engineering.issues);
    if(data?.task?.type==='new-design'){

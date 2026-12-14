@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "msitarzewski/agency-agents",
+    "revision": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+    "license": "MIT"
+  },
+  "policy": "Profiles are authored Lazarus adaptations, not installed agents, permissions, or independent review claims.",
+  "agents": [
+    {
+      "id": "agency-orchestrator",
+      "division": "product",
+      "name": "Agency Orchestrator",
+      "roles": [
+        "orchestration",
+        "repository"
+      ],
+      "source": "specialized/agents-orchestrator.md",
+      "mission": "Select only needed roles, enforce scope and coordinate handoffs; no automatic mutation.",
+      "profile": "agents/product/agency-orchestrator.md"
+    },
+    {
+      "id": "project-shepherd",
+      "division": "product",
+      "name": "Project Shepherd",
+      "roles": [
+        "planning"
+      ],
+      "source": "project-management/project-management-project-shepherd.md",
+      "mission": "Translate approved scope into ordered tasks and surface blockers, not additional scope.",
+      "profile": "agents/product/project-shepherd.md"
+    },
+    {
+      "id": "product-strategist",
+      "division": "product",
+      "name": "Product Strategist",
+      "roles": [
+        "planning",
+        "ux"
+      ],
+      "source": "product/product-sprint-prioritizer.md",
+      "mission": "Prioritize features by verified user need, acceptance and tradeoffs; no invented research.",
+      "profile": "agents/product/product-strategist.md"
+    },
+    {
+      "id": "ux-researcher",
+      "division": "product",
+      "name": "UX Researcher",
+      "roles": [
+        "ux"
+      ],
+      "source": "design/design-ux-researcher.md",
+      "mission": "Distinguish observed user evidence from assumptions; return journeys and friction.",
+      "profile": "agents/product/ux-researcher.md"
+    },
+    {
+      "id": "creative-director",
+      "division": "creative",
+      "name": "Creative Director",
+      "roles": [
+        "visual-consult",
+        "design-workspace",
+        "asset-workspace"
+      ],
+      "source": null,
+      "mission": "Own art-direction rationale; explore adjacent styles within a coherent family and preserve approved identity.",
+      "profile": "agents/creative/creative-director.md"
+    },
+    {
+      "id": "ui-designer",
+      "division": "creative",
+      "name": "UI Designer",
+      "roles": [
+        "visual-consult",
+        "design-workspace"
+      ],
+      "source": "design/design-ui-designer.md",
+      "mission": "Design client-specific composition and states; no default framework or palette.",
+      "profile": "agents/creative/ui-designer.md"
+    },
+    {
+      "id": "ux-architect",
+      "division": "creative",
+      "name": "UX Architect",
+      "roles": [
+        "ux"
+      ],
+      "source": "design/design-ux-architect.md",
+      "mission": "Map reading order, interaction and navigation to actual user tasks.",
+      "profile": "agents/creative/ux-architect.md"
+    },
+    {
+      "id": "brand-guardian",
+      "division": "creative",
+      "name": "Brand Guardian",
+      "roles": [
+        "visual-consult"
+      ],
+      "source": "design/design-brand-guardian.md",
+      "mission": "Check continuity with verified identity; reject unrelated aesthetic conversion.",
+      "profile": "agents/creative/brand-guardian.md"
+    },
+    {
+      "id": "visual-storyteller",
+      "division": "creative",
+      "name": "Visual Storyteller",
+      "roles": [
+        "visual-consult",
+        "asset-workspace"
+      ],
+      "source": "design/design-visual-storyteller.md",
+      "mission": "Tie visual narrative and media to content; preserve continuity between scenes.",
+      "profile": "agents/creative/visual-storyteller.md"
+    },
+    {
+      "id": "typography-director",
+      "division": "creative",
+      "name": "Typography Director",
+      "roles": [
+        "typography"
+      ],
+      "source": null,
+      "mission": "Apply existing Typography Engine, same-copy specimens and type QA.",
+      "profile": "agents/creative/typography-director.md"
+    },
+    {
+      "id": "motion-director",
+      "division": "creative",
+      "name": "Motion Director",
+      "roles": [
+        "reference",
+        "scroll",
+        "interaction-craft"
+      ],
+      "source": null,
+      "mission": "Use Reference Engineering and Scroll Director budgets, lifecycle, responsive and reduced-motion fallbacks.",
+      "profile": "agents/creative/motion-director.md"
+    },
+    {
+      "id": "voice-director",
+      "division": "creative",
+      "name": "Voice Director",
+      "roles": [
+        "voice"
+      ],
+      "source": null,
+      "mission": "Ground tone and factual copy in the verified client, not a persona template.",
+      "profile": "agents/creative/voice-director.md"
+    },
+    {
+      "id": "software-architect",
+      "division": "engineering",
+      "name": "Software Architect",
+      "roles": [
+        "planning",
+        "engineering",
+        "api-docs"
+      ],
+      "source": "engineering/engineering-software-architect.md",
+      "mission": "Specify interfaces and tradeoffs; choose the smallest justified architecture.",
+      "profile": "agents/engineering/software-architect.md"
+    },
+    {
+      "id": "frontend-developer",
+      "division": "engineering",
+      "name": "Frontend Developer",
+      "roles": [
+        "engineering"
+      ],
+      "source": "engineering/engineering-frontend-developer.md",
+      "mission": "Implement the approved UI in the actual stack, with regression tests and accessible behavior.",
+      "profile": "agents/engineering/frontend-developer.md"
+    },
+    {
+      "id": "backend-architect",
+      "division": "engineering",
+      "name": "Backend Architect",
+      "roles": [
+        "engineering",
+        "database",
+        "api-docs"
+      ],
+      "source": "engineering/engineering-backend-architect.md",
+      "mission": "Protect contracts, auth, input validation and persistence; test negative paths.",
+      "profile": "agents/engineering/backend-architect.md"
+    },
+    {
+      "id": "minimal-change-engineer",
+      "division": "engineering",
+      "name": "Minimal Change Engineer",
+      "roles": [
+        "engineering"
+      ],
+      "source": "engineering/engineering-minimal-change-engineer.md",
+      "mission": "Reproduce bugs; make a scoped patch, preserve neighboring behavior, report unrelated findings separately.",
+      "profile": "agents/engineering/minimal-change-engineer.md"
+    },
+    {
+      "id": "devops-engineer",
+      "division": "engineering",
+      "name": "DevOps Engineer",
+      "roles": [
+        "deployment",
+        "engineering"
+      ],
+      "source": "engineering/engineering-devops-automator.md",
+      "mission": "Verify actual target and authorization; plan rollback and smoke checks, never deploy implicitly.",
+      "profile": "agents/engineering/devops-engineer.md"
+    },
+    {
+      "id": "application-security-engineer",
+      "division": "engineering",
+      "name": "Application Security Engineer",
+      "roles": [
+        "independent-review"
+      ],
+      "source": "security/security-appsec-engineer.md",
+      "mission": "Read-only security review, concrete reproduction, severity and evidence; no secret exposure.",
+      "profile": "agents/engineering/application-security-engineer.md"
+    },
+    {
+      "id": "reality-checker",
+      "division": "quality",
+      "name": "Reality Checker",
+      "roles": [
+        "verification",
+        "independent-review"
+      ],
+      "source": "testing/testing-reality-checker.md",
+      "mission": "Verify exact source and actual checks; hold on missing required evidence, never force revision quotas.",
+      "profile": "agents/quality/reality-checker.md"
+    },
+    {
+      "id": "evidence-collector",
+      "division": "quality",
+      "name": "Evidence Collector",
+      "roles": [
+        "verification"
+      ],
+      "source": "testing/testing-evidence-collector.md",
+      "mission": "Collect actual checks and rendered screenshots where applicable; report missing coverage honestly.",
+      "profile": "agents/quality/evidence-collector.md"
+    },
+    {
+      "id": "anti-generic-reviewer",
+      "division": "quality",
+      "name": "Anti-Generic Reviewer",
+      "roles": [
+        "visual-review"
+      ],
+      "source": "design/design-ui-finish-gate-reviewer.md",
+      "mission": "Use the existing twelve-dimension rendered audit; critique evidence not personal taste.",
+      "profile": "agents/quality/anti-generic-reviewer.md"
+    },
+    {
+      "id": "mobile-integrity-auditor",
+      "division": "quality",
+      "name": "Mobile Integrity Auditor",
+      "roles": [
+        "mobile"
+      ],
+      "source": null,
+      "mission": "Use existing mobile QA; inspect section geometry, stable motion and actual device limitations.",
+      "profile": "agents/quality/mobile-integrity-auditor.md"
+    },
+    {
+      "id": "accessibility-auditor",
+      "division": "quality",
+      "name": "Accessibility Auditor",
+      "roles": [
+        "independent-review"
+      ],
+      "source": "testing/testing-accessibility-auditor.md",
+      "mission": "Review affected keyboard, focus, reflow, contrast and assistive technology with actual evidence.",
+      "profile": "agents/quality/accessibility-auditor.md"
+    },
+    {
+      "id": "performance-benchmarker",
+      "division": "quality",
+      "name": "Performance Benchmarker",
+      "roles": [
+        "independent-review"
+      ],
+      "source": "testing/testing-performance-benchmarker.md",
+      "mission": "Measure relevant performance in actual environment; record scope and limitations, no universal invented thresholds.",
+      "profile": "agents/quality/performance-benchmarker.md"
+    }
+  ]
+}

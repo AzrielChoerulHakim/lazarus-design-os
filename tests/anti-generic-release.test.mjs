@@ -64,7 +64,7 @@ function fixture(t,full=false){
  reference.qa={reviewedCommit:commit,environment:'Fixture browser',checks:RELEASE_CHECKS.map(id=>({id,status:'pass',notes:'Synthetic observation for test only',evidencePath:'qa/check.txt'}))};
  const scroll=createScrollPlan();scroll.project={name:'Fixture client',audience:'Fixture readers',readerJobs:['read-longform'],constraints:'Semantic document baseline',baseline:'semantic-document'};scroll.noScrollReason='Normal document flow is enough for this fixture.';scroll.rejected=[{systemId:'sticky-evidence-exchange',reason:'No sticky narrative needed for fixture.'}];scroll.qa={reviewedCommit:commit,environment:'Fixture browser',checks:COMMON_CHECKS.map(id=>({id,status:'pass',notes:'Synthetic observed test fixture',evidencePath:'qa/check.txt'}))};
  if(full){write('reference-engineering-plan.json',reference);write('scroll-plan.json',scroll);}
- const save=()=>{write('execution-plan.json',record);write(ANTI_GENERIC_PATH,report);};
+ const save=()=>{const checkIds=['project-checks'];record.agency.handoffs=[{fromRole:'engineering',toRole:'verification',attempt:1,commit:record.qa.commit,status:'ready',notes:'Synthetic fixture handoff',checkIds}];record.agency.review={status:'pass',commit:record.qa.commit,independence:'self',notes:'Synthetic fixture review',checkIds};if(!record.qa.limitations.some(x=>/independent/i.test(x)))record.qa.limitations.push('Independent reviewer unavailable in fixture');write('execution-plan.json',record);write(ANTI_GENERIC_PATH,report);};
  save();
  const run=(stage='release')=>spawnSync(process.execPath,[cli,'check',path.join(root,'execution-plan.json'),'--stage',stage],{encoding:'utf8'});
  const pass=(stage='release')=>{const r=run(stage);assert.equal(r.status,0,r.stdout+'\n'+r.stderr);};

@@ -10,6 +10,9 @@ The registry is a candidate catalogue, not an installation manifest. It never in
 5. Record scoped actions and targets. Remote repository writes, workspace writes, external transfers, data mutations and deployment require explicit task-scoped authorization. Repo-write must target the execution repo, not local delivery; direct-main also requires base delivery authorization. Data and deployment actions must match declared surfaces. Connection does not authorize mutation.
 6. Resolve overlapping responsibilities before executing. Optional skills may supplement distinct responsibilities, not override the locked visual direction or duplicate implementation. Reuse artifacts and QA. Record changes of route; if required capabilities remain missing, stop that action, continue independent work and disclose the blocker.
 
+## Agency ownership
+[Agency Architecture](AGENCY_ARCHITECTURE.md) adds a separate profile assignment for each existing active role in the same execution record. It is not a second provider registry. Provider IDs, authorization and all conflict checks remain unchanged. See [Handoff Protocol](AGENT_HANDOFF_PROTOCOL.md).
+
 ## Roles
 Core: orchestration, engineering, verification. Nonlocal delivery adds repository. UI/motion adds visual-review and mobile. Full new design adds typography and voice. Full design or motion adds reference and scroll even for zero mechanisms. Data work adds database (native data tooling may suffice for file-based data; no requirement to provision a server). Deployment adds deployment. Planning, independent review, UX, visual consultation, interaction craft, design workspace, asset workspace and API documentation are conditional.
 

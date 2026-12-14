@@ -6,9 +6,10 @@ description: Agent-first creative engineering operating system for implementing,
 This is an agent skill entrypoint, not a website theme. Read this file and [AGENTS.md](AGENTS.md), then [the execution SOP](docs/EXECUTION_SOP.md). Pin the repository revision; do not treat a GitHub URL as an installed skill. If access fails, disclose it and do not claim compliance.
 
 ## 1. Classify the task
-Read the actual target repository and user scope. For a new design or authorized full redesign, choose one of the [seven locked families](data/visual-directions.json). Respect an explicit choice; otherwise select on the basis of verified client facts and audience tasks. Record one real client concept and its mapping. No mandatory alternatives. For revisions and fixes, preserve the existing direction unless the user authorizes conversion.
+Read the actual target repository and user scope. For a new design or authorized full redesign, choose one of the [seven locked families](data/visual-directions.json). Respect an explicit choice; otherwise select on the basis of verified client facts and audience tasks. Record one real client concept and its mapping. No mandatory alternatives. The seven official families remain canonical catalogue anchors, not an aesthetic ceiling. Explore adjacent styles, art movements, media and composition within a coherent selected family or established identity; document the relationship and client-specific rationale in the existing visual record. Do not register a new catalogue identity or convert an established project without explicit owner authorization. For revisions and fixes, preserve the existing direction unless the user authorizes conversion.
 
 ## 2. Load only relevant specialists
+Apply [Lazarus Agency Layer](docs/AGENCY_ARCHITECTURE.md) to assign actual specialist ownership to active provider roles, then follow the existing skills and [handoff protocol](docs/AGENT_HANDOFF_PROTOCOL.md). Do not simulate independent agents or duplicate work.
 | Trigger | Read |
 | --- | --- |
 | New or changed UI, typography, illustration | [Anti-generic](.github/skills/lazarus-anti-generic/SKILL.md), [Type director](.github/skills/lazarus-type-director/SKILL.md), [Mobile integrity](.github/skills/lazarus-mobile-integrity/SKILL.md) |

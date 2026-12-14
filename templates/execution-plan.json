@@ -54,5 +54,12 @@
       "evidence": ""
     },
     "deployment": null
+  },
+  "agency": {
+    "version": 1,
+    "mode": "",
+    "assignments": [],
+    "handoffs": [],
+    "review": null
   }
 }
