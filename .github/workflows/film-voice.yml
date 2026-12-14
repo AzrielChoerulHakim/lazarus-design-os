@@ -1,0 +1,28 @@
+name: Film voice source retrieval
+on:
+  push:
+    branches: [lab/cinematic-production]
+    paths: ['.github/workflows/film-voice.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Download generated voice clips
+        run: |
+          mkdir -p voice
+          curl --fail --location --retry 1 --max-time 25 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/5b1c24d3-6253-4f50-b75c-2b10cfbdf375.mp3' -o voice/01.mp3
+          curl --fail --location --retry 1 --max-time 25 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/a2e3b973-9533-4ac9-89ce-8ef787e2d2ce.mp3' -o voice/02.mp3
+          curl --fail --location --retry 1 --max-time 25 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/e0768813-532e-4f62-a7f9-2a31d678a578.mp3' -o voice/03.mp3
+          curl --fail --location --retry 1 --max-time 25 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/31b32984-d44e-4f39-8478-e2426e594bb1.mp3' -o voice/04.mp3
+          curl --fail --location --retry 1 --max-time 25 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/582bdc87-a23b-4be3-9b13-d2682e7a3c9d.mp3' -o voice/05.mp3
+          curl --fail --location --retry 1 --max-time 25 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/ca5b5d53-cc20-44c1-8416-ceb55e95b929.mp3' -o voice/06.mp3
+          for f in voice/*.mp3; do test -s "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-voice-clips
+          path: voice/
+          retention-days: 1
+          if-no-files-found: error
