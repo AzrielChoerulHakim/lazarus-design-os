@@ -40,6 +40,8 @@ jobs:
           }
           await browser.close();
           JS
+      - name: Install FFmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Acquire candidate photos
         if: always()
         run: python3 labs/cinematic/faridh_assets.py

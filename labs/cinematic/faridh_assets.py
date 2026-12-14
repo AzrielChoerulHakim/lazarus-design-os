@@ -34,3 +34,5 @@ for query in queries:
 (out/"manifest.json").write_text(json.dumps(found,ensure_ascii=False,indent=2))
 (out/"ATTRIBUTION.md").write_text("# Candidate asset credits\n\n"+ "\n".join(f'- {a["title"]} — {a["author"]}; {a["license"]} {a["license_url"]}; {a["source"]}' for a in found))
 print("Total",len(found),flush=True)
+
+if len(found)<12: raise RuntimeError(f'Insufficient photo pool: {len(found)}')
