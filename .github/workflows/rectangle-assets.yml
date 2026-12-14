@@ -1,0 +1,23 @@
+name: Rectangle match cut source pool
+on:
+  push:
+    branches: [lab/cinematic-production]
+    paths: ['labs/cinematic/rectangle_assets.py', '.github/workflows/rectangle-assets.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: python3 labs/cinematic/rectangle_assets.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rectangle-assets
+          path: cinematic-output/
+          retention-days: 7
