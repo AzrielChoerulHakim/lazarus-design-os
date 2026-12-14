@@ -1,0 +1,53 @@
+name: Faridh film source capture
+on:
+  push:
+    branches: [lab/cinematic-production]
+    paths: ['labs/cinematic/faridh_assets.py', '.github/workflows/faridh-film-assets.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: AzrielChoerulHakim/lazarus_faridh-fikri-portofolio
+          ref: 43f1202669c08e1940a2bc30cfff6b8c7ba13b26
+          path: portfolio
+          persist-credentials: false
+      - name: Capture actual portfolio
+        run: |
+          mkdir -p cinematic-output/site
+          cp portfolio/assets/*.webp cinematic-output/site/
+          python3 -m http.server 8765 --directory portfolio > /tmp/portfolio-http.log 2>&1 &
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install chromium
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+          const page=await browser.newPage({viewport:{width:1440,height:810},deviceScaleFactor:1,reducedMotion:'reduce'});
+          await page.goto('http://127.0.0.1:8765',{waitUntil:'networkidle'});
+          await page.evaluate(()=>document.fonts.ready);
+          await page.screenshot({path:'cinematic-output/site/hero.png'});
+          for(const id of ['profil','pengalaman','perspektif','pendidikan','horizon']){
+            await page.locator('#'+id).scrollIntoViewIfNeeded();
+            await page.waitForTimeout(400);
+            await page.screenshot({path:'cinematic-output/site/'+id+'.png'});
+          }
+          await browser.close();
+          JS
+      - name: Acquire candidate photos
+        if: always()
+        run: python3 labs/cinematic/faridh_assets.py
+      - name: Export source pool
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faridh-film-sources
+          path: cinematic-output/
+          retention-days: 7
+          if-no-files-found: error
