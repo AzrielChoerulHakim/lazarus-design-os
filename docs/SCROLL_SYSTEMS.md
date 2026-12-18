@@ -8,6 +8,9 @@ The Scroll Director is an *interaction language selector*, not a visual style li
 
 **One client site ≠ fifteen scroll systems.** At most one dominant plus one supporting pattern are recommended; count high-salience Reference Engineering mechanisms in the same two-pattern project budget. No technique is mandatory. Native scrolling, ordinary content and meaningful anchors are the default.
 
+## Optional engineering recipes
+[Creative Engineering Intelligence](CREATIVE_ENGINEERING.md) supplies scroll-specific research under existing system IDs, exposed by the recommendation command. The original 15 systems, relevance and two-effect budget remain unchanged.
+
 ## Taxonomy: fifteen distinctly motivated systems
 
 | ID | System | Category / role | What it actually solves | When to reject |

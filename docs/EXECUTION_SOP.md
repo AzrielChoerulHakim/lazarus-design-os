@@ -26,6 +26,8 @@ Apply [Plugin Orchestration](PLUGIN_ORCHESTRATION.md), the role and permission-r
 - Debug: Engineering Suite Debug; browser runtime diagnostics when available; avoid changing styles to mask root causes.
 - Review: anti-generic audit, relevant regression suite and verification-before-completion; independent review when available, disclose if not.
 - Integration: GitHub for source and commits, Supabase only for required data/auth, Vercel only for authorized deployment. Coder/Mobile App Builder are optional external brief handoffs, not the default for existing GitHub projects.
+For scoped creative engineering decisions, use [Creative Engineering Intelligence](CREATIVE_ENGINEERING.md) through the existing Reference Atlas/Scroll Director candidates. No extra gate or builder. Record the selected canonical IDs and actual source basis; optional research recipes do not increase the combined mechanism budget.
+
 ## Ordered execution
 Use the mandatory [Engineering & Release Protocol](ENGINEERING_RELEASE_PROTOCOL.md) with the existing execution record. Canonical root filenames, actual OS checkout, risk/rollback record, observed checks and Git source verification are required for official execution. Standalone historical design validators remain documentary tools.
 1. **Inspect:** retrieve actual repository, current branch/head SHA, relevant instructions, source, tests, open issue if named, live site if accessible. Separate observed facts from assumptions. Record current identity and what must not change.

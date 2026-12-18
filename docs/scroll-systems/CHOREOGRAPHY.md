@@ -11,6 +11,8 @@ The fifteen system IDs remain unchanged. These six original composition recipes 
 | Scene Breathing | Read rich illustrations without perpetual movement | depth-parallax-theatre, object-sequence-scrub | Sparse entrance, stable reading hold, exit; idle scenes pause | Static composition; text remains native and unobstructed |
 | Reversible Reveal | Compare meaningful before/after or text changes without losing context | before-after-wipe, typographic-disclosure | Deterministic scrub; both endpoints reachable without animation | Side-by-side or stacked comparison; full text visible |
 
+Use [Creative Engineering Intelligence](../CREATIVE_ENGINEERING.md) to find optional measured holds, finite navigation, depth and camera recipes mapped to the existing systems. These are independent engineering suggestions from public documentation, not source-inspected implementations.
+
 ## Author the beat sheet before animation
 Write real chapter IDs in DOM order. For each beat record: reader question, actual content/evidence, entry condition, what changes, what stays fixed, quiet reading hold, exit condition, static alternative and failure case. Use measured geometry, not an arbitrary vh budget. A beat is not a new paragraph invented to fill an animation. Do not hide headings or claims until the user scrolls to a particular percentage. Refresh, hash navigation, rapid reverse scrolling and restored browser history must land in the right state without a long replay. Never force a scroll position or lock the user's input to finish a scene.
 

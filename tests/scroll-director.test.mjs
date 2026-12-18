@@ -171,3 +171,22 @@ const valid = (p, options = {}) => validateScrollPlan(p, registry, options);
  });
 
 test('malformed selection array, deleted system and invalid registry fail closed',()=>{const p=plan();p.selections=null;p.noScrollReason='No scrolling effects needed for this fixture';assert.equal(valid(p).complete,false);const r=structuredClone(registry);r.systems[0]=null;assert.ok(validateScrollRegistry(r).length);assert.equal(validateScrollPlan(plan(),r).complete,false);});
+
+test('scroll recipes extend canonical systems without new selections or altered relevance', () => {
+  const recipes=registry.systems.flatMap(s=>s.engineeringRecipes||[]);
+  assert.ok(recipes.length>=10);
+  const original=structuredClone(registry);
+  original.systems.forEach(s=>delete s.engineeringRecipes);
+  assert.deepEqual(validateScrollRegistry(original),[]);
+  const input={readerJobs:['read-evidence','explore-portfolio']};
+  const candidates=shortlistScroll(registry,input);
+  assert.ok(candidates.some(c=>c.engineeringRecipes?.length));
+  assert.deepEqual(candidates.map(({engineeringRecipes,...c})=>c),shortlistScroll(original,input).map(({engineeringRecipes,...c})=>c));
+  const bad=structuredClone(registry);
+  bad.systems.find(s=>s.engineeringRecipes?.length).engineeringRecipes[0].mobileStrategy='';
+  assert.ok(validateScrollRegistry(bad).length);
+  const refs=JSON.parse(fs.readFileSync(path.join(root,'data/reference-mechanisms.json'),'utf8'));
+  const all=[...recipes,...refs.mechanisms.flatMap(m=>m.engineeringRecipes||[])];
+  assert.equal(all.length,40);
+  assert.equal(new Set(all.map(r=>r.id)).size,40);
+});

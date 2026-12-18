@@ -182,3 +182,29 @@ test('exact commit and additional unresolved QA block release',t=>{
  plan.qa.checks.push({id:'additional',status:'fail'});assert.equal(validatePlan(plan,reg,{stage:'release',root}).complete,false);
  assert.equal(safeEvidenceFile(root,'proof/../proof/keyboard.txt'),false);
 });
+
+test('creative engineering recipes are discoverable and cannot claim unsupported source rights or validation', () => {
+  const recipes = reg.mechanisms.flatMap(m => m.engineeringRecipes || []);
+  assert.ok(recipes.length >= 20);
+  const candidates = shortlist(reg,{readerJobs:['tell-photo-story'],evidenceTags:[]});
+  assert.ok(candidates.some(c => c.engineeringRecipes?.length));
+  const legacy=structuredClone(reg);
+  for (const m of legacy.mechanisms) delete m.engineeringRecipes;
+  assert.deepEqual(validateRegistry(legacy),[]);
+  const m = reg.mechanisms.find(m=>m.engineeringRecipes?.length);
+  for (const mutate of [
+    r=>{r.verificationStatus='production-validated'},
+    r=>{r.sourceReuse='permitted'},
+    r=>{r.staticFallback=''},
+    r=>{r.source.url='javascript:alert(1)'},
+    r=>{r.compatibleDirections=['eighth']}
+  ]) {
+    const changed=structuredClone(reg);
+    mutate(changed.mechanisms.find(x=>x.id===m.id).engineeringRecipes[0]);
+    assert.ok(validateRegistry(changed).length);
+  }
+  const duplicate=structuredClone(reg);
+  const rs=duplicate.mechanisms.find(x=>x.id===m.id).engineeringRecipes;
+  rs.push(structuredClone(rs[0]));
+  assert.ok(validateRegistry(duplicate).length);
+});

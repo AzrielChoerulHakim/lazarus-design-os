@@ -9,6 +9,9 @@
 3. **Art direction** is determined from a particular client's content, audience and creative decision; neither an animation nor a reference chooses it.
 4. **Acceptance** is based on the actual rendered site, tested behavior, correct data and legal source use. A passing validator only checks recorded requirements.
 
+## Optional engineering recipes
+[Creative Engineering Intelligence](CREATIVE_ENGINEERING.md) extends existing mechanisms with nested `engineeringRecipes`. The shortlist automatically exposes them; use them as researched notes only and keep parent evidence gates and plan IDs unchanged.
+
 ## Structure
 
 | Artifact | Purpose | Usage |

@@ -126,6 +126,83 @@
       ],
       "rejectWhen": [
         "No verified claims exist, or state changes cannot be explained in text."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "media-active-state",
+          "category": "interaction",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/02/02/building-a-scroll-revealed-webgl-gallery-with-gsap-three-js-astro-and-barba-js/",
+            "revision": "2026-02-02",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "halfmile"
+          ],
+          "dependencies": "Native JS",
+          "performanceCost": "low",
+          "purpose": "Keep gallery, captions and links synchronized",
+          "mechanism": "Single work ID controls selection and caption; no shader owns data",
+          "staticFallback": "List of works with links",
+          "mobileStrategy": "Native controls",
+          "reducedMotion": "Disable moving layers and use: List of works with links",
+          "avoidWhen": "No verified work data",
+          "qa": "Keyboard, deep link and active state agreement"
+        },
+        {
+          "id": "drag-alternative",
+          "category": "interaction",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/06/11/building-an-infinite-parallax-grid-with-gsap-and-seamless-tiling/",
+            "revision": "2025-06-11",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "cullet"
+          ],
+          "dependencies": "Pointer events, CSS overflow",
+          "performanceCost": "medium",
+          "purpose": "Explore a visual collection when dragging is useful",
+          "mechanism": "Allow pointer drag only inside track; preserve click, native scrolling and button alternatives",
+          "staticFallback": "Native track and links",
+          "mobileStrategy": "Touch native swipe",
+          "reducedMotion": "Disable moving layers and use: Native track and links",
+          "avoidWhen": "Drag required for any action",
+          "qa": "Pointer cancel, Tab, buttons and page escape"
+        },
+        {
+          "id": "finite-index-wrap",
+          "category": "interaction",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/05/28/the-never-ending-story-building-a-seamless-infinite-scroll-experience-with-gsap-lenis/",
+            "revision": "2026-05-28",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "orbit-timeline",
+            "mode"
+          ],
+          "dependencies": "Native JS",
+          "performanceCost": "low",
+          "purpose": "Browse genuinely repeating/media sequences",
+          "mechanism": "Wrap only explicit previous/next index; retain finite document and position label",
+          "staticFallback": "Ordered list",
+          "mobileStrategy": "Native buttons",
+          "reducedMotion": "Disable moving layers and use: Ordered list",
+          "avoidWhen": "Infinite document has no exit",
+          "qa": "First/last controls, no focus loss"
+        }
       ]
     },
     {
@@ -162,6 +239,233 @@
       ],
       "rejectWhen": [
         "The visual adds no meaning, low-power performance is critical, or assets are unlicensed."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "idle-draw-scheduler",
+          "category": "motion",
+          "source": {
+            "url": "https://github.com/oframe/ogl",
+            "revision": "public README, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "cullet"
+          ],
+          "dependencies": "Native RAF, OGL optional",
+          "performanceCost": "low",
+          "purpose": "Avoid rendering scenes not visible",
+          "mechanism": "Share frame scheduler, gate on intersection and visibility; dispose callbacks on unmount",
+          "staticFallback": "Static poster",
+          "mobileStrategy": "Reduce DPR; pause inactive scenes",
+          "reducedMotion": "Disable moving layers and use: Static poster",
+          "avoidWhen": "Hidden scene uses continuous frames",
+          "qa": "Trace frame count hidden and after unmount"
+        },
+        {
+          "id": "bounded-ripple",
+          "category": "shader",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/10/08/how-to-animate-webgl-shaders-with-gsap-ripples-reveals-and-dynamic-blur-effects/",
+            "revision": "2025-10-08",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "ninth-meridian"
+          ],
+          "dependencies": "WebGL or Canvas",
+          "performanceCost": "high",
+          "purpose": "Demonstrate local surface response",
+          "mechanism": "Compute radial perturbation from normalized pointer, bound amplitude and stop at rest",
+          "staticFallback": "Still texture",
+          "mobileStrategy": "Tap feedback or static",
+          "reducedMotion": "Disable moving layers and use: Still texture",
+          "avoidWhen": "Pointer is sole interaction path",
+          "qa": "Texture seams, touch and idle"
+        },
+        {
+          "id": "vertex-displacement",
+          "category": "shader",
+          "source": {
+            "url": "https://tympanus.net/codrops/2021/07/13/rock-the-stage-with-a-smooth-webgl-shader-transformation-on-scroll/",
+            "revision": "2021-07-13",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "ninth-meridian"
+          ],
+          "dependencies": "WebGL, Three.js optional",
+          "performanceCost": "high",
+          "purpose": "Explain changing surface geometry",
+          "mechanism": "Displace vertices from controlled scalar; cap frequency and geometry subdivisions",
+          "staticFallback": "Before-after rendered stills",
+          "mobileStrategy": "Simplify mesh or still",
+          "reducedMotion": "Disable moving layers and use: Before-after rendered stills",
+          "avoidWhen": "Deformation has no explanatory role",
+          "qa": "Check extremes, clipping and GPU frame timing"
+        },
+        {
+          "id": "bounded-blur-pass",
+          "category": "shader",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/10/08/how-to-animate-webgl-shaders-with-gsap-ripples-reveals-and-dynamic-blur-effects/",
+            "revision": "2025-10-08",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "mode"
+          ],
+          "dependencies": "CSS filter or WebGL",
+          "performanceCost": "high",
+          "purpose": "Focus on active image while preserving legibility",
+          "mechanism": "Limit sample radius and render resolution; never blur text or active controls",
+          "staticFallback": "Sharp image",
+          "mobileStrategy": "No blur on low-end devices",
+          "reducedMotion": "Disable moving layers and use: Sharp image",
+          "avoidWhen": "Blur serves only decoration",
+          "qa": "Frame timing and focus readability"
+        },
+        {
+          "id": "gpu-quality-tiers",
+          "category": "shader",
+          "source": {
+            "url": "https://github.com/oframe/ogl",
+            "revision": "public README, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "cullet"
+          ],
+          "dependencies": "Native WebGL or OGL",
+          "performanceCost": "high",
+          "purpose": "Keep graphics optional on constrained devices",
+          "mechanism": "Cap DPR, measure frame cost, downgrade render scale and handle context loss",
+          "staticFallback": "Poster or CSS composition",
+          "mobileStrategy": "Use lower tier or static",
+          "reducedMotion": "Disable moving layers and use: Poster or CSS composition",
+          "avoidWhen": "No useful static fallback",
+          "qa": "Context loss/restore; inspect resources after dispose"
+        },
+        {
+          "id": "scroll-camera",
+          "category": "spatial",
+          "source": {
+            "url": "https://tympanus.net/codrops/2022/01/05/crafting-scroll-based-animations-in-three-js/",
+            "revision": "2022-01-05",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "orbit-timeline"
+          ],
+          "dependencies": "Three.js optional",
+          "performanceCost": "high",
+          "purpose": "Relate visual position to real chapter",
+          "mechanism": "Derive camera path from measured chapter progress and use stable look target",
+          "staticFallback": "Labeled static views",
+          "mobileStrategy": "Stack chapter images",
+          "reducedMotion": "Disable moving layers and use: Labeled static views",
+          "avoidWhen": "Camera path hides content",
+          "qa": "Seek/reverse and resize projection"
+        },
+        {
+          "id": "depth-image-planes",
+          "category": "spatial",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/03/09/building-a-scroll-reactive-3d-gallery-with-three-js-velocity-and-mood-based-backgrounds/",
+            "revision": "2026-03-09",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "mode"
+          ],
+          "dependencies": "Three.js or CSS perspective",
+          "performanceCost": "high",
+          "purpose": "Expose depth between related images",
+          "mechanism": "Place planes at explicit depth offsets; use one camera and retain DOM equivalents",
+          "staticFallback": "Image sequence",
+          "mobileStrategy": "Native grid",
+          "reducedMotion": "Disable moving layers and use: Image sequence",
+          "avoidWhen": "Depth has no relationship to media",
+          "qa": "Check sorting, clipping and missing texture"
+        },
+        {
+          "id": "pointer-parallax-camera",
+          "category": "spatial",
+          "source": {
+            "url": "https://tympanus.net/codrops/2022/01/05/crafting-scroll-based-animations-in-three-js/",
+            "revision": "2022-01-05",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "foreshore"
+          ],
+          "dependencies": "CSS transform or Three.js",
+          "performanceCost": "medium",
+          "purpose": "Suggest dimensional depth without changing reading order",
+          "mechanism": "Damp bounded camera offset from pointer around stable scroll state",
+          "staticFallback": "Centered scene",
+          "mobileStrategy": "Disable on coarse pointers",
+          "reducedMotion": "Disable moving layers and use: Centered scene",
+          "avoidWhen": "Pointer controls essential content",
+          "qa": "Pointer leave returns to rest, touch unaffected"
+        },
+        {
+          "id": "scene-resource-lifecycle",
+          "category": "spatial",
+          "source": {
+            "url": "https://github.com/oframe/ogl",
+            "revision": "public README, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "cullet"
+          ],
+          "dependencies": "WebGL or OGL",
+          "performanceCost": "high",
+          "purpose": "Maintain scene on navigation without leaks",
+          "mechanism": "Own geometry/texture/program handles per scene; release on teardown; recreate from data on context restore",
+          "staticFallback": "Semantic stills",
+          "mobileStrategy": "Delay load until visible",
+          "reducedMotion": "Disable moving layers and use: Semantic stills",
+          "avoidWhen": "Cannot reliably release resources",
+          "qa": "Repeated mount/unmount and context restoration"
+        }
       ]
     },
     {
@@ -232,6 +536,34 @@
       ],
       "rejectWhen": [
         "Never reject a working linear fallback; reject only if it introduces worse order or hides content."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "live-motion-preference",
+          "category": "motion",
+          "source": {
+            "url": "https://motion.dev/docs/react-use-reduced-motion",
+            "revision": "live documentation, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "foreshore",
+            "mode",
+            "halfmile"
+          ],
+          "dependencies": "matchMedia, Motion optional",
+          "performanceCost": "low",
+          "purpose": "Honor preference changes during interaction",
+          "mechanism": "Subscribe to reduced-motion change; stop timelines, remove pin and commit semantic state",
+          "staticFallback": "Full static content",
+          "mobileStrategy": "No transform animation",
+          "reducedMotion": "Disable moving layers and use: Full static content",
+          "avoidWhen": "Only initial preference checked",
+          "qa": "Toggle setting mid-animation; verify cleanup"
+        }
       ]
     },
     {
@@ -269,6 +601,133 @@
       ],
       "rejectWhen": [
         "Visual source has no provenance or the reveal adds atmosphere but no information."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "viewport-mask",
+          "category": "motion",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/02/02/building-a-scroll-revealed-webgl-gallery-with-gsap-three-js-astro-and-barba-js/",
+            "revision": "2026-02-02",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "cullet"
+          ],
+          "dependencies": "CSS clip-path",
+          "performanceCost": "low",
+          "purpose": "Reveal image evidence in a measured order",
+          "mechanism": "Keep full image semantic; toggle decorative mask only when visible",
+          "staticFallback": "Full unmasked image",
+          "mobileStrategy": "Static crop with full-image link",
+          "reducedMotion": "Disable moving layers and use: Full unmasked image",
+          "avoidWhen": "Mask hides identifying details",
+          "qa": "Keyboard focus and no JS keep image available"
+        },
+        {
+          "id": "uniform-mask-reveal",
+          "category": "shader",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/10/08/how-to-animate-webgl-shaders-with-gsap-ripples-reveals-and-dynamic-blur-effects/",
+            "revision": "2025-10-08",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "mode"
+          ],
+          "dependencies": "CSS mask or WebGL",
+          "performanceCost": "high",
+          "purpose": "Expose an image detail tied to an actual discovery",
+          "mechanism": "Interpolate one normalized mask uniform; clamp endpoints; use real licensed texture",
+          "staticFallback": "Full image",
+          "mobileStrategy": "CSS mask or no motion",
+          "reducedMotion": "Disable moving layers and use: Full image",
+          "avoidWhen": "Masked detail essential but unreadable",
+          "qa": "Check endpoints, texture error and preference"
+        },
+        {
+          "id": "texture-crossfade",
+          "category": "shader",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/10/08/how-to-animate-webgl-shaders-with-gsap-ripples-reveals-and-dynamic-blur-effects/",
+            "revision": "2025-10-08",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "cullet"
+          ],
+          "dependencies": "CSS opacity or WebGL",
+          "performanceCost": "medium",
+          "purpose": "Connect two licensed views of same artifact",
+          "mechanism": "Normalize aspect/crop before interpolating color; avoid shader if opacity suffices",
+          "staticFallback": "Both labeled views",
+          "mobileStrategy": "Stack images",
+          "reducedMotion": "Disable moving layers and use: Both labeled views",
+          "avoidWhen": "Images unrelated or mismatched dates",
+          "qa": "Check load errors and both complete images"
+        },
+        {
+          "id": "geometry-unroll",
+          "category": "spatial",
+          "source": {
+            "url": "https://tympanus.net/codrops/2021/07/13/rock-the-stage-with-a-smooth-webgl-shader-transformation-on-scroll/",
+            "revision": "2021-07-13",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "pencil-sketch"
+          ],
+          "dependencies": "CSS or Three.js",
+          "performanceCost": "high",
+          "purpose": "Show transformation of a material",
+          "mechanism": "Parameterize surface deformation with endpoints representing actual artifact states",
+          "staticFallback": "Paired images with labels",
+          "mobileStrategy": "Static frames",
+          "reducedMotion": "Disable moving layers and use: Paired images with labels",
+          "avoidWhen": "No documented transformation",
+          "qa": "Check endpoint silhouettes and resource cleanup"
+        },
+        {
+          "id": "hover-detail-alternative",
+          "category": "interaction",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/10/08/how-to-animate-webgl-shaders-with-gsap-ripples-reveals-and-dynamic-blur-effects/",
+            "revision": "2025-10-08",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "mode"
+          ],
+          "dependencies": "CSS or pointer events",
+          "performanceCost": "low",
+          "purpose": "Show supplementary material detail",
+          "mechanism": "Treat hover feedback as optional; expose same content through focus and click",
+          "staticFallback": "Visible detail or link",
+          "mobileStrategy": "Tap disclosure",
+          "reducedMotion": "Disable moving layers and use: Visible detail or link",
+          "avoidWhen": "Hover-only essential information",
+          "qa": "Touch, hover, keyboard equivalence"
+        }
       ]
     },
     {
@@ -339,6 +798,133 @@
       ],
       "rejectWhen": [
         "It depends on shrinking meaningful text below readable sizes."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "sliced-display",
+          "category": "typography",
+          "source": {
+            "url": "https://tympanus.net/codrops/2023/12/05/on-scroll-sliced-text-animation/",
+            "revision": "2023-12-05",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "mode"
+          ],
+          "dependencies": "CSS overflow and transform",
+          "performanceCost": "medium",
+          "purpose": "Emphasize a short approved display statement",
+          "mechanism": "Keep one semantic text node; visual-only slices animate to aligned final position",
+          "staticFallback": "Unsplit heading",
+          "mobileStrategy": "Single normal heading",
+          "reducedMotion": "Disable moving layers and use: Unsplit heading",
+          "avoidWhen": "Long prose or mismatch with original text",
+          "qa": "Screen reader single announcement and text zoom"
+        },
+        {
+          "id": "svg-text-mask",
+          "category": "typography",
+          "source": {
+            "url": "https://tympanus.net/codrops/2024/01/10/experimental-on-scroll-text-animations-with-svg-clip-path/",
+            "revision": "2024-01-10",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "pencil-sketch"
+          ],
+          "dependencies": "SVG clip-path or CSS",
+          "performanceCost": "medium",
+          "purpose": "Reveal a short artistic title",
+          "mechanism": "Keep real HTML headline and hide duplicated mask layers from accessibility tree",
+          "staticFallback": "Whole headline",
+          "mobileStrategy": "No clip if reflow changes bounds",
+          "reducedMotion": "Disable moving layers and use: Whole headline",
+          "avoidWhen": "Important text hidden until movement",
+          "qa": "200% zoom, font fallback and no JS"
+        },
+        {
+          "id": "outlined-trail",
+          "category": "typography",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/10/13/scroll-driven-ghost-trails/",
+            "revision": "2026-10-13",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "cullet"
+          ],
+          "dependencies": "Canvas or CSS",
+          "performanceCost": "high",
+          "purpose": "Indicate progression of one short display word",
+          "mechanism": "Cap visual copies and trajectory length; real text remains fixed and selectable",
+          "staticFallback": "Static headline",
+          "mobileStrategy": "Remove repeated trails",
+          "reducedMotion": "Disable moving layers and use: Static headline",
+          "avoidWhen": "Repeated letters obscure body copy",
+          "qa": "Frame profiling; compare semantic text"
+        },
+        {
+          "id": "radial-type-deformation",
+          "category": "typography",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/02/03/building-an-on-scroll-3d-circle-text-animation-with-three-js-and-shaders/",
+            "revision": "2025-02-03",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "orbit-timeline",
+            "cullet"
+          ],
+          "dependencies": "SVG textPath or WebGL",
+          "performanceCost": "high",
+          "purpose": "Represent genuine cyclical labels visually",
+          "mechanism": "Keep ordered text and use bounded decorative transform for radial duplicate",
+          "staticFallback": "Linear labeled list",
+          "mobileStrategy": "Linear order with links",
+          "reducedMotion": "Disable moving layers and use: Linear labeled list",
+          "avoidWhen": "No cyclical concept",
+          "qa": "Keyboard reading order and glyph legibility"
+        },
+        {
+          "id": "measured-type-reflow",
+          "category": "typography",
+          "source": {
+            "url": "https://tympanus.net/codrops/2023/12/05/on-scroll-sliced-text-animation/",
+            "revision": "2023-12-05",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "halfmile"
+          ],
+          "dependencies": "CSS, ResizeObserver",
+          "performanceCost": "low",
+          "purpose": "Prevent animated text clipping when font metrics change",
+          "mechanism": "Measure after fonts ready; rebuild only decorative masks on resize; preserve semantic type",
+          "staticFallback": "Normal responsive text",
+          "mobileStrategy": "No split typography if width insufficient",
+          "reducedMotion": "Disable moving layers and use: Normal responsive text",
+          "avoidWhen": "Text is artificially shrunk to fit",
+          "qa": "Missing font, 320 width, 200% reflow"
+        }
       ]
     },
     {
@@ -410,6 +996,33 @@
       ],
       "rejectWhen": [
         "A modal interrupts a job better served by a stable detail page."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "detail-focus-return",
+          "category": "interaction",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/02/02/building-a-scroll-revealed-webgl-gallery-with-gsap-three-js-astro-and-barba-js/",
+            "revision": "2026-02-02",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "halfmile"
+          ],
+          "dependencies": "Native dialog or normal route",
+          "performanceCost": "low",
+          "purpose": "Offer optional detail without losing browsing context",
+          "mechanism": "Use true dialog for temporary overlay; restore initiating focus, or use proper link navigation",
+          "staticFallback": "Direct detail link",
+          "mobileStrategy": "Full page detail",
+          "reducedMotion": "Disable moving layers and use: Direct detail link",
+          "avoidWhen": "Overlay cannot trap and restore focus correctly",
+          "qa": "Escape, Tab cycle, browser back"
+        }
       ]
     },
     {
@@ -447,6 +1060,58 @@
       ],
       "rejectWhen": [
         "The animation delays access or the measured targets are not stable."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "dom-canvas-alignment",
+          "category": "motion",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/02/02/building-a-scroll-revealed-webgl-gallery-with-gsap-three-js-astro-and-barba-js/",
+            "revision": "2026-02-02",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "ninth-meridian"
+          ],
+          "dependencies": "Canvas or Three.js",
+          "performanceCost": "high",
+          "purpose": "Match overlay to real image geometry",
+          "mechanism": "Measure DOM rectangle and canvas viewport in one batch; update after load and resize",
+          "staticFallback": "Native image and caption",
+          "mobileStrategy": "Use DOM image only",
+          "reducedMotion": "Disable moving layers and use: Native image and caption",
+          "avoidWhen": "Overlay alignment fails under zoom",
+          "qa": "Resize and scroll; compare rectangles"
+        },
+        {
+          "id": "dom-first-parallax-gallery",
+          "category": "interaction",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/02/19/creating-a-smooth-horizontal-parallax-gallery-from-dom-to-webgl/",
+            "revision": "2026-02-19",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "halfmile",
+            "mode"
+          ],
+          "dependencies": "CSS transform; WebGL optional",
+          "performanceCost": "medium",
+          "purpose": "Add motion to a real portfolio without sacrificing links",
+          "mechanism": "Implement native gallery first; only add GPU layer after matching geometry and performance evidence",
+          "staticFallback": "DOM gallery",
+          "mobileStrategy": "Native overflow and controls",
+          "reducedMotion": "Disable moving layers and use: DOM gallery",
+          "avoidWhen": "GPU duplicates semantic content or breaks links",
+          "qa": "No JS, render fallback, keyboard and touch"
+        }
       ]
     },
     {
@@ -483,6 +1148,108 @@
       ],
       "rejectWhen": [
         "It extends a wait for content already available."
+      ],
+      "engineeringRecipes": [
+        {
+          "id": "entry-hold-exit",
+          "category": "motion",
+          "source": {
+            "url": "https://github.com/greensock/GSAP",
+            "revision": "public README, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "halfmile",
+            "foreshore"
+          ],
+          "dependencies": "CSS WAAPI or GSAP",
+          "performanceCost": "low",
+          "purpose": "Stage a meaningful visual reveal without forced playback",
+          "mechanism": "Use explicit phase and cancellation; resolve final state on deep link or skip",
+          "staticFallback": "Final content visible",
+          "mobileStrategy": "Short opacity or none",
+          "reducedMotion": "Disable moving layers and use: Final content visible",
+          "avoidWhen": "Intro delays actual content",
+          "qa": "Interrupt entry with back/forward and skip"
+        },
+        {
+          "id": "flip-layout",
+          "category": "motion",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/07/30/building-an-infinite-gsap-scroll-gallery-with-parallax-and-flip-transitions/",
+            "revision": "2026-07-30",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "halfmile",
+            "mode"
+          ],
+          "dependencies": "WAAPI or GSAP Flip",
+          "performanceCost": "medium",
+          "purpose": "Preserve object identity when layout changes",
+          "mechanism": "Measure before and after bounds, invert transform, play to identity; cancel stale animation",
+          "staticFallback": "Immediate layout change",
+          "mobileStrategy": "No scale if text would distort",
+          "reducedMotion": "Disable moving layers and use: Immediate layout change",
+          "avoidWhen": "Geometry cannot be aligned after reflow",
+          "qa": "Interruption, resize and final bounding box"
+        },
+        {
+          "id": "shared-detail-transition",
+          "category": "motion",
+          "source": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+            "revision": "live documentation, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "halfmile"
+          ],
+          "dependencies": "View Transition API optional",
+          "performanceCost": "medium",
+          "purpose": "Connect a selected work to its detail page",
+          "mechanism": "Use unique transition names tied to same work ID; feature-detect and allow native navigation",
+          "staticFallback": "Normal link navigation",
+          "mobileStrategy": "Turn off transition for reduced motion",
+          "reducedMotion": "Disable moving layers and use: Normal link navigation",
+          "avoidWhen": "Navigation or focus depends on animation",
+          "qa": "Direct URL, back, abort, focus heading"
+        },
+        {
+          "id": "layout-continuity",
+          "category": "motion",
+          "source": {
+            "url": "https://motion.dev/docs/react-layout-animations",
+            "revision": "live documentation, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "halfmile"
+          ],
+          "dependencies": "Motion optional for React",
+          "performanceCost": "medium",
+          "purpose": "Keep meaning during content rearrangement",
+          "mechanism": "Animate measured keyed elements; preserve semantic order and cancel stale layout transition",
+          "staticFallback": "Immediate semantic layout",
+          "mobileStrategy": "Disable transforms on reduced motion",
+          "reducedMotion": "Disable moving layers and use: Immediate semantic layout",
+          "avoidWhen": "Stable keys absent or reordered focus",
+          "qa": "Rapid changes, focus order, resize"
+        }
       ]
     },
     {

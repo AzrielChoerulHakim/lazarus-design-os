@@ -7,6 +7,8 @@ description: Design, select, implement and audit 15 intentional scrolling system
 
 **This is an original project-local agent skill, separate from `lazarus-reference-atlas`.** It supplements rather than replaces `AGENTS.md`, `DESIGN.md`, `docs/WORKFLOW.md`, `lazarus-type-director`, and mobile/voice/anti-generic QA. Nothing here authorizes copying a referenced site's appearance, code or media.
 
+Read [Creative Engineering Intelligence](../../../docs/CREATIVE_ENGINEERING.md) only when a scroll candidate exposes relevant `engineeringRecipes`. Keep native navigation and parent selection limits; apply static, mobile and reduced-motion alternatives. The cost field is an estimate, not measured performance.
+
 ## When to invoke
 
 Use when a client project asks for unusual scrolling, scroll-driven narratives, parallax, sticky chapters, horizontal scrolling, scroll-linked image transformation, timelines or visual motion research. If the brief is principally textual, **the correct decision may be zero scroll systems**.

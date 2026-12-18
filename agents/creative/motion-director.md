@@ -2,6 +2,8 @@
 
 Use Reference Engineering and Scroll Director budgets, lifecycle, responsive and reduced-motion fallbacks.
 
+Load [Creative Engineering Intelligence](../../docs/CREATIVE_ENGINEERING.md) when an existing Reference/Scroll candidate warrants it; use nested notes, not a new selection or provider. Record actual risk, reference basis and fallback.
+
 **Eligible responsibilities:** reference, scroll, interaction-craft. One active owner per responsibility; an agent may cover several only when authorized and actually capable.
 
 **Inputs:** canonical execution-plan scope, preserved behavior, selected art direction if applicable, actual repository and active provider route. Read only the relevant Lazarus standards and observed evidence.

@@ -241,7 +241,34 @@
         "chronology-state"
       ],
       "risks": [],
-      "prototypeStatus": "research-only"
+      "prototypeStatus": "research-only",
+      "engineeringRecipes": [
+        {
+          "id": "single-scroll-clock",
+          "category": "scroll",
+          "source": {
+            "url": "https://github.com/darkroomengineering/lenis",
+            "revision": "public README, retrieved 2026-12-18",
+            "access": "public-documentation",
+            "license": "Documentation/README reference only; exact package/source license must be checked before adoption"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "halfmile",
+            "orbit-timeline"
+          ],
+          "dependencies": "Native scroll; Lenis optional",
+          "performanceCost": "low",
+          "purpose": "Keep chapters and animation in sync",
+          "mechanism": "Use native scroll first; if Lenis justified choose one RAF owner and subscribe existing effects to it",
+          "staticFallback": "Native anchor navigation",
+          "mobileStrategy": "Native scroll, keyboard and touch",
+          "reducedMotion": "Disable moving layers and use: Native anchor navigation",
+          "avoidWhen": "Two competing scroll clocks or forced positions",
+          "qa": "Check hash, back, reduced motion and teardown"
+        }
+      ]
     },
     {
       "id": "native-snap-strip",
@@ -287,7 +314,34 @@
       ],
       "relatedAtlasMechanisms": [],
       "risks": [],
-      "prototypeStatus": "implemented-demo"
+      "prototypeStatus": "implemented-demo",
+      "engineeringRecipes": [
+        {
+          "id": "finite-snap-instead-of-loop",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/05/28/the-never-ending-story-building-a-seamless-infinite-scroll-experience-with-gsap-lenis/",
+            "revision": "2026-05-28",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "halfmile"
+          ],
+          "dependencies": "CSS scroll snap",
+          "performanceCost": "low",
+          "purpose": "Browse finite related artifacts without losing place",
+          "mechanism": "Use proximity snapping on a finite track; expose first and last item instead of looping page",
+          "staticFallback": "All items in normal flow",
+          "mobileStrategy": "Touch native; arrows optional",
+          "reducedMotion": "Disable moving layers and use: All items in normal flow",
+          "avoidWhen": "Infinite page or hard snap traps navigation",
+          "qa": "First/last, Tab escape and browser back"
+        }
+      ]
     },
     {
       "id": "sticky-evidence-exchange",
@@ -339,7 +393,59 @@
         "progressive-chapter"
       ],
       "risks": [],
-      "prototypeStatus": "implemented-demo"
+      "prototypeStatus": "implemented-demo",
+      "engineeringRecipes": [
+        {
+          "id": "sticky-grid-beats",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/03/02/sticky-grid-scroll-building-a-scroll-driven-animated-grid/",
+            "revision": "2026-03-02",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "halfmile",
+            "mode"
+          ],
+          "dependencies": "CSS sticky, GSAP optional",
+          "performanceCost": "medium",
+          "purpose": "Keep a portfolio composition readable through changes",
+          "mechanism": "Measure container and panel; allocate entry, stable hold and release from actual content heights",
+          "staticFallback": "Ordered work images and captions",
+          "mobileStrategy": "Stack cards; disable pin on short heights",
+          "reducedMotion": "Disable moving layers and use: Ordered work images and captions",
+          "avoidWhen": "No related works or panel taller than viewport",
+          "qa": "Reverse and deep-link to each beat; confirm final release"
+        },
+        {
+          "id": "reading-hold",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/03/02/sticky-grid-scroll-building-a-scroll-driven-animated-grid/",
+            "revision": "2026-03-02",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "halfmile",
+            "foreshore"
+          ],
+          "dependencies": "CSS sticky",
+          "performanceCost": "low",
+          "purpose": "Give viewers time to interpret the current visual",
+          "mechanism": "Allocate a quiet progress interval per claim; derive distance from measured available height",
+          "staticFallback": "Inline figure next to claim",
+          "mobileStrategy": "No pin when text needs more height",
+          "reducedMotion": "Disable moving layers and use: Inline figure next to claim",
+          "avoidWhen": "Hold is only decorative waiting",
+          "qa": "Fast wheel and slow touch retain readable claim"
+        }
+      ]
     },
     {
       "id": "data-linked-scrub",
@@ -494,7 +600,59 @@
         "scroll hijack",
         "offscreen focused controls"
       ],
-      "prototypeStatus": "research-only"
+      "prototypeStatus": "research-only",
+      "engineeringRecipes": [
+        {
+          "id": "measured-horizontal-travel",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/02/19/creating-a-smooth-horizontal-parallax-gallery-from-dom-to-webgl/",
+            "revision": "2026-02-19",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "halfmile",
+            "mode"
+          ],
+          "dependencies": "CSS overflow, GSAP optional",
+          "performanceCost": "medium",
+          "purpose": "Present ordered work across a spatial sequence",
+          "mechanism": "Measure scrollWidth minus viewport; map a single clamped progress to track offset",
+          "staticFallback": "Native horizontal overflow with controls",
+          "mobileStrategy": "Native swipe plus previous/next buttons",
+          "reducedMotion": "Disable moving layers and use: Native horizontal overflow with controls",
+          "avoidWhen": "Essential prose requires horizontal reading",
+          "qa": "Resize and focus last item; verify no page overflow"
+        },
+        {
+          "id": "grid-column-stagger",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/03/02/sticky-grid-scroll-building-a-scroll-driven-animated-grid/",
+            "revision": "2026-03-02",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "mode",
+            "cullet"
+          ],
+          "dependencies": "CSS transform, GSAP optional",
+          "performanceCost": "medium",
+          "purpose": "Guide comparisons through staggered columns",
+          "mechanism": "Derive per-column offset from same progress and bounded phase; pause on stable comparison",
+          "staticFallback": "Ordinary grid with labels",
+          "mobileStrategy": "Single-column reading order",
+          "reducedMotion": "Disable moving layers and use: Ordinary grid with labels",
+          "avoidWhen": "Stagger changes reading order",
+          "qa": "Reverse, resize, text zoom and all labels visible"
+        }
+      ]
     },
     {
       "id": "layered-card-stack",
@@ -594,7 +752,84 @@
         "vestibular discomfort",
         "GPU memory"
       ],
-      "prototypeStatus": "research-only"
+      "prototypeStatus": "research-only",
+      "engineeringRecipes": [
+        {
+          "id": "bounded-depth-parallax",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2022/01/05/crafting-scroll-based-animations-in-three-js/",
+            "revision": "2022-01-05",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "foreshore",
+            "ninth-meridian"
+          ],
+          "dependencies": "CSS transform or Three.js",
+          "performanceCost": "medium",
+          "purpose": "Clarify layered spatial context",
+          "mechanism": "Assign layer depths from content; map progress to bounded displacement with no independent clocks",
+          "staticFallback": "Flatten layers to static figure",
+          "mobileStrategy": "Reduce depth and keep text above noninteractive layers",
+          "reducedMotion": "Disable moving layers and use: Flatten layers to static figure",
+          "avoidWhen": "Decorative layers obscure controls",
+          "qa": "Check 320/390 collision and scroll reversal"
+        },
+        {
+          "id": "scroll-velocity-envelope",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/03/09/building-a-scroll-reactive-3d-gallery-with-three-js-velocity-and-mood-based-backgrounds/",
+            "revision": "2026-03-09",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "cullet"
+          ],
+          "dependencies": "Native RAF or Three.js",
+          "performanceCost": "medium",
+          "purpose": "Provide bounded visual feedback for traversing a scene",
+          "mechanism": "Estimate velocity from successive samples; clamp, decay to rest; never drive semantic state from velocity",
+          "staticFallback": "Stable still image",
+          "mobileStrategy": "Disable extra velocity deformation",
+          "reducedMotion": "Disable moving layers and use: Stable still image",
+          "avoidWhen": "Requires continuous movement to read",
+          "qa": "Rapid reversal, idle decay, background resume"
+        },
+        {
+          "id": "viewport-rotation",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2026/06/18/exploring-3d-image-rotations-on-scroll/",
+            "revision": "2026-06-18",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "cullet",
+            "ninth-meridian"
+          ],
+          "dependencies": "CSS perspective",
+          "performanceCost": "medium",
+          "purpose": "Expose another view of a documented object",
+          "mechanism": "Map measured viewport crossing to limited angle and depth; show untransformed endpoint",
+          "staticFallback": "Still object image",
+          "mobileStrategy": "Disable 3D tilt if narrow or short",
+          "reducedMotion": "Disable moving layers and use: Still object image",
+          "avoidWhen": "Backface hides actual information",
+          "qa": "Check reverse, focus visibility and layout stability"
+        }
+      ]
     },
     {
       "id": "aperture-mask-reveal",
@@ -846,7 +1081,34 @@
       "risks": [
         "vestibular discomfort"
       ],
-      "prototypeStatus": "research-only"
+      "prototypeStatus": "research-only",
+      "engineeringRecipes": [
+        {
+          "id": "layered-scale-handoff",
+          "category": "scroll",
+          "source": {
+            "url": "https://tympanus.net/codrops/2025/10/29/building-a-layered-zoom-scroll-effect-with-gsap-scrollsmoother-and-scrolltrigger/",
+            "revision": "2025-10-29",
+            "access": "public-documentation",
+            "license": "Codrops default demo MIT policy; exceptions and asset rights not checked for this item"
+          },
+          "sourceReuse": "notes-only",
+          "verificationStatus": "researched",
+          "compatibleDirections": [
+            "ninth-meridian",
+            "halfmile"
+          ],
+          "dependencies": "CSS transforms, GSAP optional",
+          "performanceCost": "medium",
+          "purpose": "Relate overview and detail of an artifact",
+          "mechanism": "Measure focal anchor and interpolate transform while preserving layout slot; release to normal content",
+          "staticFallback": "Overview and detail adjacent",
+          "mobileStrategy": "Inline detail; no forced zoom",
+          "reducedMotion": "Disable moving layers and use: Overview and detail adjacent",
+          "avoidWhen": "No actual nesting of scales",
+          "qa": "Resize mid-scene and ensure final state aligned"
+        }
+      ]
     },
     {
       "id": "radial-chronology",

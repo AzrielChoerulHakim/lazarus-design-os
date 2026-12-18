@@ -23,7 +23,7 @@ try {
     else {
       const candidates=shortlist(registry,{readerJobs:jobs,evidenceTags:evidence});
       if (!candidates.length) console.log('No task-matched mechanisms. Prefer simple semantic HTML.');
-      for(const c of candidates){ console.log(`\n${c.id} [${c.readiness}] — ${c.matchedJobs.join(', ')}`); console.log(`  Problem: ${c.problem}`); console.log(`  Requires evidence: ${c.missingEvidence.join(', ')||'no additional tagged evidence'}`); console.log(`  Fallback: ${c.fallback}`); }
+      for(const c of candidates){ console.log(`\n${c.id} [${c.readiness}] — ${c.matchedJobs.join(', ')}`); console.log(`  Problem: ${c.problem}`); console.log(`  Requires evidence: ${c.missingEvidence.join(', ')||'no additional tagged evidence'}`); console.log(`  Fallback: ${c.fallback}`); for(const recipe of c.engineeringRecipes||[]) console.log(`  Research recipe: ${recipe.id} — ${recipe.purpose} (notes-only; ${recipe.performanceCost} estimated cost)`); }
       console.log('\nShortlist only: no automatic art-direction selection. Maximum two per project.');
     }
   } else if (cmd === 'init') {

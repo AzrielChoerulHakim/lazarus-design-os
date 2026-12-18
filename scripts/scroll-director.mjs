@@ -23,7 +23,7 @@ try {
     else {
       const options = shortlistScroll(registry,{readerJobs:jobs,evidenceTags:csv(option('--evidence')),role});
       if (!options.length) console.log('No matching systems. Use normal document flow.');
-      for (const item of options) console.log(`${item.id} [${item.role}/${item.complexity}] — ${item.matchedJobs.join(', ')}\n  Evidence needed: ${item.missingEvidence.join(', ') || 'none'}\n  Reject when: ${item.rejectWhen}`);
+      for (const item of options) { console.log(`${item.id} [${item.role}/${item.complexity}] — ${item.matchedJobs.join(', ')}\n  Evidence needed: ${item.missingEvidence.join(', ') || 'none'}\n  Reject when: ${item.rejectWhen}`); for(const recipe of item.engineeringRecipes||[]) console.log(`  Research recipe: ${recipe.id} — ${recipe.purpose} (notes-only; ${recipe.performanceCost} estimated cost)`); }
       console.log('\nCandidates only. The selected art direction and technical pattern need human decision.');
     }
   } else if (action === 'init') {

@@ -12,6 +12,8 @@ description: Evidence-led reference engineering. Use when choosing, implementing
 - Study `data/reference-mechanisms.json` (seven sources, twelve distinct reusable mechanisms). Run `node scripts/reference-engineering.mjs catalog` and `suggest --jobs ... --evidence ...` to *shortlist*, not auto-select.
 - **Select no more than two mechanisms** after checking documented requirements, constraints, source availability, audience benefit and rejection conditions. A plain semantic page is often the correct answer.
 
+When a candidate includes `engineeringRecipes`, read [Creative Engineering Intelligence](../../../docs/CREATIVE_ENGINEERING.md) and the matching nested entries in `data/reference-mechanisms.json`. Use only when justified by actual evidence; a recipe is research, not an additional selection or source reuse authorization.
+
 ## 2. Verify source and rights
 - Every historical source in the PUBLIC Lazarus Design OS is documented in `docs/studies/`; original media/source archives are intentionally not distributed. See `docs/reference-engineering/SOURCE_AUDIT.md` for provenance of the separately supplied historical files inspected during development. A file hash is not a redistribution license.
 - Record `sourceBasis: notes-only` unless an authorized full source was directly inspected in the *current project*. If so, identify it in `sourceDescription`. Do not imply copying or reusing proprietary code/assets is permitted.
