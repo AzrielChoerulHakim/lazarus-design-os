@@ -1,0 +1,1 @@
+PASS: Direction Room at 7 viewports, 3 panels, spacing/long-text checks, keyboard/touch, safe rendering, JSON round trip and state preservation. See report for limits.

@@ -1,0 +1,254 @@
+PASS: atlas, typography tools, Direction Room modules, contract template and integration guards. Browser and editorial QA still required.
+PASS: 7 studies and 12 mechanisms.
+PASS: 15 systems, 19 sources, 5 categories.
+[
+  {
+    "role": "orchestration",
+    "recommended": "agency-orchestrator",
+    "candidates": [
+      "agency-orchestrator"
+    ],
+    "availability": "must-discover"
+  },
+  {
+    "role": "engineering",
+    "recommended": "software-architect",
+    "candidates": [
+      "software-architect",
+      "frontend-developer",
+      "backend-architect",
+      "minimal-change-engineer",
+      "devops-engineer"
+    ],
+    "availability": "must-discover"
+  },
+  {
+    "role": "verification",
+    "recommended": "reality-checker",
+    "candidates": [
+      "reality-checker",
+      "evidence-collector"
+    ],
+    "availability": "must-discover"
+  }
+]
+[
+  {
+    "role": "orchestration",
+    "candidates": [
+      {
+        "id": "lazarus-execution",
+        "kind": "internal",
+        "purpose": "Core scope, authority and delivery SOP"
+      }
+    ],
+    "availability": "must-discover"
+  },
+  {
+    "role": "engineering",
+    "candidates": [
+      {
+        "id": "engineering-suite-build",
+        "kind": "skill",
+        "purpose": "Implement with focused tests"
+      },
+      {
+        "id": "engineering-suite-debug",
+        "kind": "skill",
+        "purpose": "Reproduce, isolate and fix with regression coverage"
+      },
+      {
+        "id": "skillquiver-tdd",
+        "kind": "skill",
+        "purpose": "Alternative build/debug workflow"
+      },
+      {
+        "id": "manual-engineering",
+        "kind": "manual",
+        "purpose": "Native implementation and repository tests"
+      },
+      {
+        "id": "coder",
+        "kind": "connector",
+        "purpose": "Explicit brief handoff only, not a second builder"
+      },
+      {
+        "id": "mobile-app-builder",
+        "kind": "connector",
+        "purpose": "Explicit app brief handoff only"
+      }
+    ],
+    "availability": "must-discover"
+  },
+  {
+    "role": "verification",
+    "candidates": [
+      {
+        "id": "verification-before-completion",
+        "kind": "skill",
+        "purpose": "Fresh test and diff evidence"
+      },
+      {
+        "id": "manual-verification",
+        "kind": "manual",
+        "purpose": "Actually run checks with available tools; disclose gaps"
+      }
+    ],
+    "availability": "must-discover"
+  }
+]
+[
+  {
+    "id": "editorial-column",
+    "name": "Editorial Column",
+    "tasks": [
+      "read",
+      "verify"
+    ],
+    "lead": "Argument first; headline, deck, sustained reading",
+    "composition": "Single fluid measure; subordinate notes",
+    "roles": "Body, heading, citation",
+    "mobile": "Stack notes after anchors",
+    "avoid": "Giant hero, wide prose, tiny citations",
+    "matched": [
+      "read",
+      "verify"
+    ]
+  },
+  {
+    "id": "dialogue-annotation",
+    "name": "Dialogue & Annotation",
+    "tasks": [
+      "read",
+      "verify",
+      "explore"
+    ],
+    "lead": "Source and interpretation",
+    "composition": "Main text with anchored commentary",
+    "roles": "Quote, body, annotation",
+    "mobile": "Interleave notes after passages",
+    "avoid": "Invented quotes and unanchored notes",
+    "matched": [
+      "read",
+      "verify"
+    ]
+  },
+  {
+    "id": "archival-dossier",
+    "name": "Archival Dossier",
+    "tasks": [
+      "verify",
+      "scan",
+      "compare"
+    ],
+    "lead": "Evidence first",
+    "composition": "Indexed records, source and date relationships",
+    "roles": "Record title, metadata, date",
+    "mobile": "Stack labels with values",
+    "avoid": "Decorative stamps and micro-mono",
+    "matched": [
+      "verify"
+    ]
+  },
+  {
+    "id": "technical-instrument",
+    "name": "Technical Instrument",
+    "tasks": [
+      "compare",
+      "verify",
+      "scan"
+    ],
+    "lead": "Data first",
+    "composition": "Aligned units and meaningful density",
+    "roles": "Values, units, annotations",
+    "mobile": "Linear accessible data alternative",
+    "avoid": "Fake telemetry and tiny terminal text",
+    "matched": [
+      "verify"
+    ]
+  },
+  {
+    "id": "manifesto-poster",
+    "name": "Manifesto Poster",
+    "tasks": [
+      "read",
+      "decide"
+    ],
+    "lead": "Grounded claim first",
+    "composition": "Asymmetric scale-led line rhythm",
+    "roles": "Display, argument, action",
+    "mobile": "Recompose lines without cropping",
+    "avoid": "Interchangeable slogans",
+    "matched": [
+      "read"
+    ]
+  },
+  {
+    "id": "chronological-ledger",
+    "name": "Chronological Ledger",
+    "tasks": [
+      "follow",
+      "scan",
+      "verify"
+    ],
+    "lead": "Time first",
+    "composition": "Aligned dates and milestone descriptions",
+    "roles": "Date, event, context",
+    "mobile": "Keep dates attached to events",
+    "avoid": "Invented milestones",
+    "matched": [
+      "verify"
+    ]
+  },
+  {
+    "id": "comparative-spread",
+    "name": "Comparative Spread",
+    "tasks": [
+      "compare",
+      "decide",
+      "verify"
+    ],
+    "lead": "Differences first",
+    "composition": "Aligned attributes and paired reading paths",
+    "roles": "Comparable headings, labels, values",
+    "mobile": "Repeat context in stacked comparisons",
+    "avoid": "False symmetry and missing labels",
+    "matched": [
+      "verify"
+    ]
+  },
+  {
+    "id": "lyrical-narrative",
+    "name": "Lyrical Narrative",
+    "tasks": [
+      "read",
+      "explore",
+      "follow"
+    ],
+    "lead": "Authentic narrative first",
+    "composition": "Breathing spaces and intentional pacing",
+    "roles": "Expressive title, calm body",
+    "mobile": "Maintain sequence without forced breaks",
+    "avoid": "Random italics and filler poetry",
+    "matched": [
+      "read"
+    ]
+  },
+  {
+    "id": "annotated-diagram",
+    "name": "Annotated Diagram",
+    "tasks": [
+      "explore",
+      "verify",
+      "compare"
+    ],
+    "lead": "Relationships first",
+    "composition": "Text anchored to real spatial objects",
+    "roles": "Legend, caption, labels",
+    "mobile": "Linear transcript or list",
+    "avoid": "Floating meaningless labels",
+    "matched": [
+      "verify"
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+M	.github/skills/lazarus-reference-atlas/SKILL.md
+M	.github/skills/lazarus-scroll-director/SKILL.md
+M	AGENTS.md
+M	SKILL.md
+M	agents/creative/motion-director.md
+M	data/reference-mechanisms.json
+M	data/scroll-systems.json
+A	docs/CREATIVE_ENGINEERING.md
+M	docs/EXECUTION_SOP.md
+M	docs/REFERENCE_ENGINEERING.md
+M	docs/SCROLL_SYSTEMS.md
+M	docs/scroll-systems/CHOREOGRAPHY.md
+A	lib/creative-recipes.mjs
+M	lib/reference-engineering.mjs
+M	lib/scroll-director.mjs
+M	scripts/reference-engineering.mjs
+M	scripts/scroll-director.mjs
+M	tests/reference-engineering.test.mjs
+M	tests/scroll-director.test.mjs
+
+No changes to runtime website, catalogue data, locked IDs, or deployment config.

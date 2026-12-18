@@ -1,0 +1,7 @@
+✖ creative engineering recipes are discoverable and cannot claim unsupported source rights or validation (9.716265ms)
+✖ scroll recipes extend canonical systems without new selections or altered relevance (5.48451ms)
+ℹ tests 40
+ℹ pass 38
+ℹ fail 2
+✖ creative engineering recipes are discoverable and cannot claim unsupported source rights or validation (9.716265ms)
+✖ scroll recipes extend canonical systems without new selections or altered relevance (5.48451ms)

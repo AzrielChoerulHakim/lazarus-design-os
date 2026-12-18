@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "agency": {
+    "version": 1,
+    "mode": "single-agent",
+    "assignments": [
+      {
+        "role": "orchestration",
+        "agent": "agency-orchestrator",
+        "provider": "lazarus-execution",
+        "worker": "primary-agent",
+        "basis": "Single agent with actual tools and sequential responsibilities"
+      },
+      {
+        "role": "engineering",
+        "agent": "software-architect",
+        "provider": "manual-engineering",
+        "worker": "primary-agent",
+        "basis": "Single agent with actual tools and sequential responsibilities"
+      },
+      {
+        "role": "verification",
+        "agent": "reality-checker",
+        "provider": "manual-verification",
+        "worker": "primary-agent",
+        "basis": "Single agent with actual tools and sequential responsibilities"
+      },
+      {
+        "role": "repository",
+        "agent": "agency-orchestrator",
+        "provider": "github",
+        "worker": "primary-agent",
+        "basis": "Single agent with actual tools and sequential responsibilities"
+      }
+    ],
+    "handoffs": [
+      {
+        "fromRole": "engineering",
+        "toRole": "verification",
+        "attempt": 1,
+        "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+        "status": "ready",
+        "notes": "Sequential role handoff by the same worker; reviewed source, scope and complete regression evidence.",
+        "checkIds": [
+          "scope-diff",
+          "project-checks",
+          "acceptance-review",
+          "focused-regression"
+        ]
+      }
+    ],
+    "review": {
+      "status": "pass",
+      "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+      "independence": "self",
+      "notes": "Reviewed actual diff and fresh test output; no independent reviewer or client-site GPU measurements.",
+      "checkIds": [
+        "scope-diff",
+        "project-checks",
+        "acceptance-review",
+        "focused-regression"
+      ]
+    }
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Recipe metadata bypasses canonical budgets or implies production validation",
+        "mitigation": "Nested research-only metadata, preserve IDs and plan schema; validate rights and status; keep shortlist eligibility unchanged."
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "procedure": "Revert the scoped source commit using a new commit",
+      "trigger": "Regression or incorrect provenance",
+      "dataRecovery": "No client or persistent application data changed."
+    },
+    "regression": {
+      "mode": "red-green",
+      "reason": "New registry tests before implementation and complete existing suite",
+      "evidence": "qa/tidebreaker/regression.txt"
+    },
+    "commands": [
+      {
+        "command": "node --test tests/reference-engineering.test.mjs tests/scroll-director.test.mjs",
+        "environment": "Node 24.24.0; Playwright 1.56.1; Chromium 141; Linux headless; no physical device",
+        "commit": "f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+        "exitCode": 1,
+        "outcome": "expected-failure",
+        "evidence": "qa/tidebreaker/red.txt",
+        "reason": "Baseline source with new tests uncommitted; two recipe presence tests failed before feature implementation."
+      },
+      {
+        "command": "node --test tests/*.test.mjs",
+        "environment": "Node 24.24.0; Playwright 1.56.1; Chromium 141; Linux headless; no physical device",
+        "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/tidebreaker/regression.txt"
+      },
+      {
+        "command": "node scripts/check-atlas.mjs; node scripts/reference-engineering.mjs registry-check; node scripts/scroll-director.mjs registry-check; agency/plugin/typography suggestions and node --check as recorded",
+        "environment": "Node 24.24.0; Playwright 1.56.1; Chromium 141; Linux headless; no physical device",
+        "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/tidebreaker/project-checks.txt"
+      },
+      {
+        "command": "node scripts/check-type-lab-browser.mjs",
+        "environment": "Node 24.24.0; Playwright 1.56.1; Chromium 141; Linux headless; no physical device",
+        "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/tidebreaker/type-browser.txt"
+      },
+      {
+        "command": "node scripts/check-direction-room-browser.mjs",
+        "environment": "Node 24.24.0; Playwright 1.56.1; Chromium 141; Linux headless; no physical device",
+        "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/tidebreaker/direction-browser.txt"
+      },
+      {
+        "command": "git diff f677027 HEAD --check",
+        "environment": "Node 24.24.0; Playwright 1.56.1; Chromium 141; Linux headless; no physical device",
+        "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/tidebreaker/scope.txt"
+      }
+    ],
+    "security": {
+      "notes": "No external code/assets or client data, no runtime network or new tracked dependency; untrusted source URLs validated as HTTPS and notes-only.",
+      "evidence": "qa/tidebreaker/acceptance.txt"
+    },
+    "deployment": null
+  },
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarus-design-os",
+    "baseCommit": "f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+    "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+  },
+  "task": {
+    "type": "feature",
+    "objective": "Integrate notes-only creative engineering recipes into existing reference and scroll machinery",
+    "surfaces": [
+      "docs",
+      "tooling"
+    ],
+    "paths": [
+      "data/reference-mechanisms.json",
+      "data/scroll-systems.json",
+      "lib/creative-recipes.mjs",
+      "lib/reference-engineering.mjs",
+      "lib/scroll-director.mjs",
+      "scripts/reference-engineering.mjs",
+      "scripts/scroll-director.mjs",
+      "tests/reference-engineering.test.mjs",
+      "tests/scroll-director.test.mjs",
+      "SKILL.md",
+      "AGENTS.md",
+      "docs/EXECUTION_SOP.md",
+      "docs/CREATIVE_ENGINEERING.md",
+      "docs/REFERENCE_ENGINEERING.md",
+      "docs/SCROLL_SYSTEMS.md",
+      "docs/scroll-systems/CHOREOGRAPHY.md",
+      ".github/skills/lazarus-reference-atlas/SKILL.md",
+      ".github/skills/lazarus-scroll-director/SKILL.md",
+      "agents/creative/motion-director.md",
+      "execution-plan.json",
+      "qa/tidebreaker/"
+    ],
+    "preserve": [
+      "Seven locked directions; 12 reference and 15 scroll IDs; existing selection budget; client websites and lab runtime"
+    ],
+    "acceptance": [
+      "40 documented concepts mapped to existing mechanisms; notes-only clear rights boundaries; existing shortlist routes expose recipes; negative and compatibility tests"
+    ]
+  },
+  "visual": {
+    "directionId": "",
+    "existingIdentity": "",
+    "priorDirectionId": "",
+    "rationale": "",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Scoped Tidebreaker implementation orchestration",
+      "basis": "Pinned SOP, actual shell tools and manual verification",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        }
+      ]
+    },
+    {
+      "name": "manual-engineering",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped Tidebreaker implementation engineering",
+      "basis": "Pinned SOP, actual shell tools and manual verification",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Scoped Tidebreaker implementation verification",
+      "basis": "Pinned SOP, actual shell tools and manual verification",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Scoped Tidebreaker implementation repository",
+      "basis": "GitHub connector fetched main and pinned SHA; Git clone verified",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarus-design-os"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarus-design-os",
+          "authorization": "User explicitly requested execution and direct commit to main in this repository."
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "direct-main",
+    "authorization": "User explicitly requested execution and direct commit to main in this repository."
+  },
+  "qa": {
+    "commit": "d3fae3aae156f876f19f1199895f6fd9f12a6d01",
+    "environment": "Node 24.24.0; Playwright 1.56.1; Chromium 141; Linux headless; no physical device",
+    "checks": [
+      {
+        "id": "scope-diff",
+        "status": "pass",
+        "notes": "Reviewed source diff against baseline; 19 scoped files and no runtime or catalogue changes.",
+        "evidence": "qa/tidebreaker/scope.txt"
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "notes": "Registry, Atlas, agency routing, typography routing and syntax checks completed.",
+        "evidence": "qa/tidebreaker/project-checks.txt"
+      },
+      {
+        "id": "acceptance-review",
+        "status": "pass",
+        "notes": "40 notes mapped to existing IDs; research-only limits documented. Self-review only.",
+        "evidence": "qa/tidebreaker/acceptance.txt"
+      },
+      {
+        "id": "focused-regression",
+        "status": "pass",
+        "notes": "Full Node suite: 133 passing, including new positive/negative and compatibility tests.",
+        "evidence": "qa/tidebreaker/regression.txt"
+      }
+    ],
+    "limitations": [
+      "No upstream demo code/asset inspection or individual license clearance; public documentation only.",
+      "No client project changes or production deployment, no new recipe GPU benchmark.",
+      "Direction compatibility and cost are hypotheses, not validated across seven live demos.",
+      "Single agent self-review, no independent review.",
+      "GitHub connector created d3fae3aae156f876f19f1199895f6fd9f12a6d01 with identical tree 9320413c279af0f4d0450497e4c7935d5cfc and baseline parent as tested local commit f3b2343d063370fda3e8213988bc353ea31cf838; Git CLI push has no credentials. QA commands ran on the byte-identical local tree; commit metadata differs."
+    ]
+  }
+}
