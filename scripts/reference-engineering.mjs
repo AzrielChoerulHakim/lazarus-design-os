@@ -7,12 +7,25 @@ const [cmd, ...argv] = process.argv.slice(2);
 const option = (name, defaultValue = '') => { const i=argv.indexOf(name); return i>=0 ? (argv[i+1]??'') : defaultValue; };
 const words = (arg) => arg.split(',').map(s=>s.trim()).filter(Boolean);
 function usage() {
-  console.log(`Lazarus Reference Engineering v1\n\nCommands:\n  catalog\n  suggest --jobs show-chronology,coordinate-ui-state [--evidence verified-chronology]\n  init <path/to/reference-engineering-plan.json>\n  check <plan.json> [--stage decision|release] [--root /client/root] [--json]\n  registry-check\n\nNo operation modifies a client or GitHub project without explicit file writes.`);
+  console.log(`Lazarus Reference Engineering v1\n\nCommands:\n  catalog\n  sources [--jobs layout,cta]\n  suggest --jobs show-chronology,coordinate-ui-state [--evidence verified-chronology]\n  init <path/to/reference-engineering-plan.json>\n  check <plan.json> [--stage decision|release] [--root /client/root] [--json]\n  registry-check\n\nNo operation modifies a client or GitHub project without explicit file writes.`);
 }
 function fail(s, code=2) { console.error(s); process.exitCode=code; }
 try {
   const registry = loadRegistry();
-  if (cmd === 'registry-check') {
+  if (cmd === 'sources') {
+    const data = JSON.parse(fs.readFileSync(new URL('../data/reference-sources.json', import.meta.url), 'utf8'));
+    if (argv.length) {
+      const jobs = [...new Set(words(argv[1] ?? ''))];
+      const known = new Set(data.sources.flatMap(s => s.jobs));
+      if (argv.length !== 2 || argv[0] !== '--jobs' || !jobs.length || jobs.some(j => !known.has(j))) {
+        throw new Error('Expected --jobs with values from: ' + [...known].join(', '));
+      }
+      const score = s => jobs.filter(j => s.jobs.includes(j)).length;
+      data.sources = data.sources.filter(s => s.access === 'public-page' && score(s))
+        .sort((a,b) => score(b) - score(a) || a.jobs.length - b.jobs.length);
+    }
+    console.log(JSON.stringify(data, null, 2));
+  } else if (cmd === 'registry-check') {
     const errors=validateRegistry(registry);
     if(errors.length) fail(errors.join('\n'),1); else console.log(`PASS: ${registry.studies.length} studies and ${registry.mechanisms.length} mechanisms.`);
   } else if (cmd === 'catalog') {

@@ -1,0 +1,98 @@
+{
+  "checked": "2026-12-19",
+  "policy": "Discovery only. Public page text at review time conveys no reuse rights or runtime evidence. Recheck the specific example before citing it. No client uploads.",
+  "sources": [
+    {
+      "url": "https://godly.website",
+      "jobs": [
+        "art"
+      ],
+      "access": "unverified",
+      "question": "Which change in scale establishes the focal point?"
+    },
+    {
+      "url": "https://neaticons.com",
+      "jobs": [
+        "icons"
+      ],
+      "access": "public-page",
+      "question": "Which stroke weight stays clear next to the actual text at mobile size?"
+    },
+    {
+      "url": "https://shotreel.app",
+      "jobs": [
+        "showcase",
+        "motion"
+      ],
+      "access": "public-page",
+      "question": "Which product detail must survive cropping and a static poster?"
+    },
+    {
+      "url": "https://motionin.design",
+      "jobs": [
+        "motion"
+      ],
+      "access": "public-page",
+      "question": "What changes after input and what remains readable without motion?"
+    },
+    {
+      "url": "https://modulify.ai",
+      "jobs": [
+        "structure"
+      ],
+      "access": "public-page",
+      "question": "Which steps help users move from requirements to a page outline?"
+    },
+    {
+      "url": "https://wedoflow.com",
+      "jobs": [
+        "layout",
+        "structure"
+      ],
+      "access": "public-page",
+      "question": "How does the template order proof and services across widths?"
+    },
+    {
+      "url": "https://landdding.com",
+      "jobs": [
+        "layout",
+        "cta"
+      ],
+      "access": "public-page",
+      "question": "What evidence appears before the first commitment?"
+    },
+    {
+      "url": "https://wonderlist.design",
+      "jobs": [
+        "layout"
+      ],
+      "access": "public-page",
+      "question": "Which spacing relationships group content in the public Figma previews?"
+    },
+    {
+      "url": "https://theinternetdesigns.com",
+      "jobs": [
+        "art"
+      ],
+      "access": "public-page",
+      "question": "Which composition device could reinforce the chosen identity? Trace the original creator."
+    },
+    {
+      "url": "https://cta.gallery",
+      "jobs": [
+        "cta"
+      ],
+      "access": "public-page",
+      "question": "Does the verb predict the next screen and the effort involved?"
+    },
+    {
+      "url": "https://modulify.ai/templates",
+      "jobs": [
+        "structure",
+        "layout"
+      ],
+      "access": "public-page",
+      "question": "Which repeated sections can be removed for this audience?"
+    }
+  ]
+}
