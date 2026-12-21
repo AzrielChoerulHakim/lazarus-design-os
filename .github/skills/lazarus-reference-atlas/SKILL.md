@@ -8,7 +8,7 @@ description: Evidence-led reference engineering. Use when choosing, implementing
 **This skill retains the existing `lazarus-reference-atlas` ID for agent compatibility.** It expands the reference atlas from reading material into an engineering selection and verification process. Read `AGENTS.md`, `DESIGN.md`, `docs/WORKFLOW.md`, `docs/REFERENCE_ATLAS.md`, `docs/REFERENCE_ENGINEERING.md` and the matching `docs/studies/*.md` before implementation.
 
 ## 1. Ground the problem
-- For external inspiration use [external discovery](../../../docs/REFERENCE_ENGINEERING.md#external-reference-discovery) and `node scripts/reference-engineering.mjs sources`. Keep discovery jobs separate from mechanism jobs.
+- For external inspiration use [external discovery](../../../docs/REFERENCE_ENGINEERING.md#external-reference-discovery) and `node scripts/reference-engineering.mjs sources`. For UI details append `--jobs text`, `--jobs background,depth`, `--jobs interaction,feedback` or `--jobs discovery` according to the question. Keep discovery jobs separate from mechanism jobs.
 - Read verified client material and define the reader task in ordinary language. Art direction happens elsewhere; do not automatically adopt a study's colors, typography, imagery, hero layout, motion path or source code.
 - Study `data/reference-mechanisms.json` (seven sources, twelve distinct reusable mechanisms). Run `node scripts/reference-engineering.mjs catalog` and `suggest --jobs ... --evidence ...` to *shortlist*, not auto-select.
 - **Select no more than two mechanisms** after checking documented requirements, constraints, source availability, audience benefit and rejection conditions. A plain semantic page is often the correct answer.

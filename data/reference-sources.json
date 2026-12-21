@@ -93,6 +93,74 @@
       ],
       "access": "public-page",
       "question": "Which repeated sections can be removed for this audience?"
+    },
+    {
+      "url": "https://reactbits.dev",
+      "jobs": [
+        "motion",
+        "text",
+        "background"
+      ],
+      "access": "public-page",
+      "question": "Which word needs emphasis, and does it stay legible on a small screen with effects disabled?",
+      "name": "React Bits",
+      "checked": "2026-12-22"
+    },
+    {
+      "url": "https://ui.aceternity.com",
+      "jobs": [
+        "motion",
+        "background",
+        "depth"
+      ],
+      "access": "public-page",
+      "question": "Does lighting separate the foreground from its background without obscuring text or requiring hover?",
+      "name": "Aceternity UI",
+      "checked": "2026-12-22"
+    },
+    {
+      "url": "https://motion-primitives.com/docs/sliding-number",
+      "jobs": [
+        "motion",
+        "feedback"
+      ],
+      "access": "public-page",
+      "question": "Can a reader track a changing number without layout shifts or repeated screen reader announcements?",
+      "name": "Motion Primitives",
+      "checked": "2026-12-22"
+    },
+    {
+      "url": "https://www.cult-ui.com/docs/components/intro-disclosure",
+      "jobs": [
+        "motion",
+        "interaction"
+      ],
+      "access": "public-page",
+      "question": "When details expand, does the trigger remain reachable by touch and keyboard and retain focus?",
+      "name": "Cult UI",
+      "checked": "2026-12-22"
+    },
+    {
+      "url": "https://animate-ui.com",
+      "jobs": [
+        "motion",
+        "interaction",
+        "feedback"
+      ],
+      "access": "public-page",
+      "question": "Can users tell which control changed state immediately, even with reduced motion?",
+      "name": "Animate UI",
+      "checked": "2026-12-22"
+    },
+    {
+      "url": "https://libraries.dev",
+      "jobs": [
+        "discovery"
+      ],
+      "access": "public-page",
+      "question": "Which original project documents this technique, its dependencies and its license?",
+      "name": "Libraries.dev",
+      "checked": "2026-12-22"
     }
   ]
 }
