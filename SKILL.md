@@ -5,6 +5,9 @@ description: Agent-first creative engineering operating system for implementing,
 # Lazarus Design OS
 This is an agent skill entrypoint, not a website theme. Read this file and [AGENTS.md](AGENTS.md), then [the execution SOP](docs/EXECUTION_SOP.md). Pin the repository revision; do not treat a GitHub URL as an installed skill. If access fails, disclose it and do not claim compliance.
 
+## Founder brief and execution approval
+For website creation or full redesign, apply [Master Execution Protocol](docs/MASTER_EXECUTION_PROTOCOL.md): read-only intelligence, one unified project-specific specification, explicit founder approval, then one integrated implementation and verification cycle. For scoped work keep the specification proportionate; explicit existing execution authorization remains binding. This protocol adds no validator and does not override the execution SOP.
+
 ## 1. Classify the task
 Read the actual target repository and user scope. For a new design or authorized full redesign, choose one of the [seven locked families](data/visual-directions.json). Respect an explicit choice; otherwise select on the basis of verified client facts and audience tasks. Record one real client concept and its mapping. No mandatory alternatives. The seven official families remain canonical catalogue anchors, not an aesthetic ceiling. Explore adjacent styles, art movements, media and composition within a coherent selected family or established identity; document the relationship and client-specific rationale in the existing visual record. Do not register a new catalogue identity or convert an established project without explicit owner authorization. For revisions and fixes, preserve the existing direction unless the user authorizes conversion.
 
